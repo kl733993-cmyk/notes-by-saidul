@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photo Frame</title>
+  <title>Avatar</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,41 +12,37 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
-      -webkit-touch-callout: none;
     }
 
     html, body {
       width: 100%;
       height: 100%;
-      background: transparent;
       overflow: hidden;
-      display: grid;
-      place-items: center;
+      background: #0f172a;
     }
 
-    .frame {
+    .avatar-frame {
+      position: relative;
       width: 100%;
       height: 100%;
-      position: relative;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
       border-radius: 50%;
+      overflow: hidden;
       border: 2px solid #38bdf8;
-      background: #131926;
-      cursor: zoom-in;
+      background: #0f172a;
     }
 
-    .frame img {
+    .avatar-frame img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: 50% 20%;
       pointer-events: none;
-      transition: transform 0.2s ease;
+      display: block;
     }
 
-    /* Invisible shield over photo to block direct image interaction */
-    .photo-shield {
+    .shield {
       position: absolute;
       inset: 0;
       z-index: 2;
@@ -54,67 +50,15 @@
     }
 
     .fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-family: system-ui, sans-serif;
       font-weight: 700;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       color: #38bdf8;
-      z-index: 1;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.94);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      cursor: zoom-out;
-      z-index: 999;
-    }
-
-    .modal.open {
-      display: grid;
-    }
-
-    .modal-wrap {
-      position: relative;
-      max-width: 92vw;
-      max-height: 88vh;
-    }
-
-    .modal-wrap img {
-      max-width: 92vw;
-      max-height: 88vh;
-      object-fit: contain;
-      border-radius: 12px;
-      pointer-events: none;
-      display: block;
-    }
-
-    .modal-shield {
-      position: absolute;
-      inset: 0;
-      background: transparent;
-    }
-
-    /* Temporary privacy curtain on PrintScreen / tab switch */
-    .privacy-curtain {
-      position: fixed;
-      inset: 0;
-      background: #070b14;
-      color: #94a3b8;
-      font-family: system-ui, sans-serif;
-      font-size: 0.72rem;
-      font-weight: 600;
-      display: none;
-      place-items: center;
-      text-align: center;
-      padding: 8px;
-      z-index: 9999;
-    }
-
-    .privacy-curtain.active {
-      display: grid;
     }
 
     @media print {
@@ -123,98 +67,22 @@
   </style>
 </head>
 <body oncontextmenu="return false;" ondragstart="return false;">
-
-  <div class="frame" id="frame">
-    <img id="photo" alt="Saidul Laskar" />
-    <div class="photo-shield" aria-hidden="true"></div>
+  <div class="avatar-frame" id="frame">
+    <img id="img" src="profile.jpg" alt="Saidul Laskar" />
+    <div class="shield" aria-hidden="true"></div>
   </div>
-
-  <div class="modal" id="modal">
-    <div class="modal-wrap">
-      <img id="modalImg" alt="Saidul Laskar" />
-      <div class="modal-shield" aria-hidden="true"></div>
-    </div>
-  </div>
-
-  <div class="privacy-curtain" id="curtain">Protected</div>
 
   <script>
-    // ==========================================
-    // YAHAN SE POSITION AUR ZOOM SET KARO:
-    // ==========================================
-    const PHOTO_FILE = "profile.jpg";
-    const ZOOM = 1.15;
-    const POS_X = 50;
-    const POS_Y = 18;
-    // ==========================================
-
-    const params = new URLSearchParams(window.location.search);
-    const src = params.get("src") || PHOTO_FILE;
-    const zoom = parseFloat(params.get("zoom")) || ZOOM;
-    const x = parseFloat(params.get("x")) || POS_X;
-    const y = parseFloat(params.get("y")) || POS_Y;
-
+    const img = document.getElementById("img");
     const frame = document.getElementById("frame");
-    const photo = document.getElementById("photo");
-    const modal = document.getElementById("modal");
-    const modalImg = document.getElementById("modalImg");
-    const curtain = document.getElementById("curtain");
 
-    const pos = `${x}% ${y}%`;
-    photo.src = src;
-    photo.style.objectPosition = pos;
-    photo.style.transformOrigin = pos;
-    photo.style.transform = `scale(${zoom})`;
-
-    let loaded = false;
-    photo.onload = () => (loaded = true);
-    photo.onerror = () => {
-      loaded = false;
-      frame.innerHTML = `<div class="fallback">SL</div><div class="photo-shield"></div>`;
-    };
-
-    frame.onclick = () => {
-      if (!loaded) return;
-      modalImg.src = src;
-      modal.classList.add("open");
-    };
-
-    modal.onclick = (e) => {
-      if (e.target === modal || e.target.classList.contains("modal-shield")) {
-        modal.classList.remove("open");
-      }
-    };
-
-    function triggerPrivacyCurtain(duration = 1400) {
-      curtain.classList.add("active");
-      setTimeout(() => {
-        curtain.classList.remove("active");
-      }, duration);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      const key = e.key.toLowerCase();
-      if (e.key === "Escape") {
-        modal.classList.remove("open");
-      }
-      if (e.key === "PrintScreen") {
-        triggerPrivacyCurtain(1800);
-      }
-      if (
-        e.key === "F12" ||
-        ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p", "a"].includes(key)) ||
-        ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c"].includes(key))
-      ) {
-        e.preventDefault();
-        if (key === "s" || e.key === "PrintScreen") triggerPrivacyCurtain(1500);
-      }
+    img.addEventListener("error", () => {
+      frame.innerHTML = `<div class="fallback">SL</div><div class="shield"></div>`;
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        curtain.classList.add("active");
-      } else {
-        setTimeout(() => curtain.classList.remove("active"), 400);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
       }
     });
   </script>

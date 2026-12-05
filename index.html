@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saidul Laskar | Study Notes</title>
+  <title>Saidul Laskar | Study Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,6 +18,8 @@
       --accent: #38bdf8;
       --accent-bg: rgba(56, 189, 248, 0.12);
       --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #c084fc;
     }
 
     * {
@@ -43,7 +45,7 @@
       margin: 0 auto;
     }
 
-    /* Top Profile + Search Bar */
+    /* Header */
     .top-box {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -64,8 +66,8 @@
 
     .avatar-circle {
       position: relative;
-      width: 84px;
-      height: 84px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       overflow: hidden;
       border: 2px solid var(--accent);
@@ -85,7 +87,6 @@
     .avatar-shield {
       position: absolute;
       inset: 0;
-      background: transparent;
       z-index: 2;
     }
 
@@ -140,7 +141,7 @@
       border-color: var(--accent);
     }
 
-    /* Folder Filter Pills */
+    /* Filter Pills */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -165,7 +166,7 @@
       border-color: var(--accent);
     }
 
-    /* Big Folder Section */
+    /* Folder Sections */
     .folder-block {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -226,7 +227,7 @@
       border-radius: 999px;
     }
 
-    /* Responsive Cards Grid (PC: 3 cols, Tablet: 2 cols, Mobile: 1 col) */
+    /* Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -248,13 +249,33 @@
       border-color: var(--accent);
     }
 
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
     .path-line {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 5px;
+      color: var(--muted);
       word-break: break-word;
     }
+
+    .type-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .type-web { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .type-doc { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
+    .type-media { background: rgba(192, 132, 252, 0.15); color: var(--purple); }
 
     .note-item h3 {
       font-size: 1rem;
@@ -262,14 +283,9 @@
       line-height: 1.38;
     }
 
-    .note-item p {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
     .go-btn {
       display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
       background: var(--accent);
@@ -278,15 +294,64 @@
       font-size: 0.84rem;
       padding: 9px 12px;
       border-radius: 9px;
+      border: none;
+      cursor: pointer;
     }
 
     .empty-msg {
       background: var(--panel);
       border: 1px dashed var(--border);
       border-radius: 14px;
-      padding: 32px 18px;
+      padding: 36px 18px;
       text-align: center;
       color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Media Viewer Modal (for Photos/Videos) */
+    .media-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 15, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .media-modal.open {
+      display: flex;
+    }
+
+    .media-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .media-box img, .media-box video {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .close-modal {
+      margin-top: 10px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     footer {
@@ -297,27 +362,14 @@
     }
 
     @media (max-width: 900px) {
-      .cards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
-      .top-box {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 18px;
-      }
-      .profile-left {
-        flex-direction: column;
-        text-align: center;
-      }
-      .search-box {
-        width: 100%;
-      }
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
+      .top-box { flex-direction: column; align-items: stretch; padding: 18px; }
+      .profile-left { flex-direction: column; text-align: center; }
+      .search-box { width: 100%; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -336,21 +388,29 @@
         <div>
           <div class="role-tag">Class X Study Portal</div>
           <h1>Saidul Laskar</h1>
-          <p>Subject folders &amp; chapter notes for Mobile &amp; PC.</p>
+          <p>Documents, Photos &amp; Videos organized automatically by folders.</p>
         </div>
       </div>
 
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search folder or chapter..." />
+        <input type="text" id="searchInput" placeholder="Search folder or file..." />
       </div>
     </header>
 
     <div class="filter-row" id="filterRow"></div>
-    <main id="foldersContainer"><div class="empty-msg">Loading folders &amp; notes...</div></main>
+    <main id="foldersContainer"><div class="empty-msg">Scanning repository folders...</div></main>
 
     <footer>
-      &copy; 2026 Saidul Laskar &bull; View-Only Study Notes
+      &copy; 2026 Saidul Laskar &bull; Study Resources
     </footer>
+  </div>
+
+  <!-- Popup Viewer for Photos & Videos -->
+  <div class="media-modal" id="mediaModal">
+    <div class="media-box" id="mediaBox">
+      <div id="mediaContent"></div>
+      <button type="button" class="close-modal" id="closeModalBtn">Close</button>
+    </div>
   </div>
 
   <script>
@@ -359,10 +419,19 @@
     const BRANCHES = ["main", "master"];
     const NOTES_ROOT = "notes";
 
-    // Agar koi naya folder/file banaya ho aur instant dikhana ho, ya API block ho, toh yahan bhi add kar sakte hain:
-    // Example: { path: "notes/sst/history/cultural-heritage.html", title: "Cultural Heritage of India and North East Region" }
-    const EXTRA_NOTES = [
-      { path: "notes/cultural-heritage.html", title: "Cultural Heritage of India and North East Region" }
+    // Sirf yeh allowed file extensions hi website par dikhengi (readme.txt ignore hoga)
+    const ALLOWED_EXT = {
+      web: [".html", ".htm"],
+      doc: [".pdf", ".docx", ".doc"],
+      photo: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
+      video: [".mp4", ".webm", ".mov"]
+    };
+
+    const ALL_SUPPORTED = [
+      ...ALLOWED_EXT.web,
+      ...ALLOWED_EXT.doc,
+      ...ALLOWED_EXT.photo,
+      ...ALLOWED_EXT.video
     ];
 
     const mainPhoto = document.getElementById("mainPhoto");
@@ -370,6 +439,9 @@
     const foldersContainer = document.getElementById("foldersContainer");
     const filterRow = document.getElementById("filterRow");
     const searchInput = document.getElementById("searchInput");
+    const mediaModal = document.getElementById("mediaModal");
+    const mediaContent = document.getElementById("mediaContent");
+    const closeModalBtn = document.getElementById("closeModalBtn");
 
     mainPhoto.addEventListener("error", () => {
       avatarCircle.innerHTML = `<div class="avatar-fallback">SL</div><div class="avatar-shield"></div>`;
@@ -378,19 +450,31 @@
     let allItems = [];
     let currentFolder = "ALL";
 
+    function getFileCategory(fileName) {
+      const lower = fileName.toLowerCase();
+      if (ALLOWED_EXT.web.some(ext => lower.endsWith(ext))) return { type: "web", label: "Web Note", cls: "type-web" };
+      if (ALLOWED_EXT.doc.some(ext => lower.endsWith(ext))) return { type: "doc", label: lower.endsWith(".pdf") ? "PDF" : "DOCX", cls: "type-doc" };
+      if (ALLOWED_EXT.photo.some(ext => lower.endsWith(ext))) return { type: "photo", label: "Photo", cls: "type-media" };
+      if (ALLOWED_EXT.video.some(ext => lower.endsWith(ext))) return { type: "video", label: "Video", cls: "type-media" };
+      return null;
+    }
+
     function formatLabel(str) {
       return decodeURIComponent(str)
-        .replace(/\.html$/i, "")
+        .replace(/\.[a-z0-9]+$/i, "")
         .replace(/[-_]+/g, " ")
         .replace(/\s+/g, " ")
         .trim()
         .replace(/\b\w/g, (ch) => ch.toUpperCase());
     }
 
-    function parseNotePath(filePath, customTitle = "") {
+    function parseNotePath(filePath) {
       const cleanPath = filePath.replace(/^\/+/, "");
       const parts = cleanPath.split("/").filter(Boolean);
-      const fileName = parts[parts.length - 1] || "chapter.html";
+      const fileName = parts[parts.length - 1];
+      const cat = getFileCategory(fileName);
+      if (!cat) return null;
+
       const insideNotes = parts[0] === NOTES_ROOT ? parts.slice(1, -1) : parts.slice(0, -1);
 
       const folderLabel = insideNotes.length
@@ -398,19 +482,20 @@
         : "General Notes";
 
       const breadcrumb = insideNotes.length
-        ? ["Notes", ...insideNotes.map(formatLabel)].join(" › ")
+        ? insideNotes.map(formatLabel).join(" › ")
         : "Notes";
 
       return {
         path: cleanPath,
-        title: customTitle || formatLabel(fileName),
+        title: formatLabel(fileName),
         folderLabel,
         breadcrumb,
-        folderPathText: parts.slice(0, -1).join("/") || NOTES_ROOT
+        folderPathText: parts.slice(0, -1).join("/") || NOTES_ROOT,
+        category: cat
       };
     }
 
-    async function fetchRepoHtmlFiles() {
+    async function fetchRepoSupportedFiles() {
       for (const branch of BRANCHES) {
         try {
           const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${branch}?recursive=1`;
@@ -420,13 +505,14 @@
           if (!Array.isArray(data.tree)) continue;
 
           return data.tree
-            .filter(
-              (node) =>
-                node.type === "blob" &&
-                node.path.startsWith(`${NOTES_ROOT}/`) &&
-                node.path.toLowerCase().endsWith(".html")
-            )
-            .map((node) => parseNotePath(node.path));
+            .filter((node) => {
+              if (node.type !== "blob") return false;
+              if (!node.path.startsWith(`${NOTES_ROOT}/`)) return false;
+              const lower = node.path.toLowerCase();
+              return ALL_SUPPORTED.some((ext) => lower.endsWith(ext));
+            })
+            .map((node) => parseNotePath(node.path))
+            .filter(Boolean);
         } catch {
           // try next branch
         }
@@ -434,22 +520,12 @@
       return [];
     }
 
-    function mergeNotes(repoNotes) {
-      const map = new Map();
-      for (const item of repoNotes) {
-        map.set(item.path.toLowerCase(), item);
-      }
-      for (const extra of EXTRA_NOTES) {
-        const parsed = parseNotePath(extra.path, extra.title);
-        if (!map.has(parsed.path.toLowerCase())) {
-          map.set(parsed.path.toLowerCase(), parsed);
-        }
-      }
-      return Array.from(map.values());
-    }
-
     function renderFilters() {
       const folders = ["ALL", ...new Set(allItems.map((i) => i.folderLabel))];
+      if (folders.length <= 1) {
+        filterRow.innerHTML = "";
+        return;
+      }
       filterRow.innerHTML = folders
         .map((folder) => {
           const label = folder === "ALL" ? "All Folders" : folder;
@@ -468,12 +544,12 @@
           !query ||
           item.title.toLowerCase().includes(query) ||
           item.folderLabel.toLowerCase().includes(query) ||
-          item.breadcrumb.toLowerCase().includes(query);
+          item.category.label.toLowerCase().includes(query);
         return folderOk && searchOk;
       });
 
       if (!filtered.length) {
-        foldersContainer.innerHTML = `<div class="empty-msg">Koi folder ya chapter nahi mila.</div>`;
+        foldersContainer.innerHTML = `<div class="empty-msg">Abhi kisi folder mein .html, .pdf, .docx, photo ya video file nahi hai.<br><span style="font-size:0.8rem;">(Sirf readme.txt wale khali folders hide rehte hain)</span></div>`;
         return;
       }
 
@@ -484,21 +560,30 @@
       }
 
       foldersContainer.innerHTML = Array.from(grouped.entries())
-        .map(([folderName, chapters]) => {
-          const badgeChar = folderName.charAt(0).toUpperCase() || "N";
-          const cards = chapters
-            .map(
-              (ch) => `
-              <article class="note-item">
-                <div>
-                  <div class="path-line">${ch.breadcrumb}</div>
-                  <h3>${ch.title}</h3>
-                  <p>Study notes &bull; View-only mode</p>
-                </div>
-                <a class="go-btn" href="./${ch.path}">Open Chapter &rarr;</a>
-              </article>
-            `
-            )
+        .map(([folderName, items]) => {
+          const badgeChar = folderName.charAt(0).toUpperCase() || "F";
+          const cards = items
+            .map((it) => {
+              let actionBtn = "";
+              if (it.category.type === "photo" || it.category.type === "video") {
+                actionBtn = `<button type="button" class="go-btn media-trigger" data-type="${it.category.type}" data-src="./${it.path}">View ${it.category.label} &rarr;</button>`;
+              } else {
+                actionBtn = `<a class="go-btn" href="./${it.path}" target="${it.category.type === 'doc' ? '_blank' : '_self'}">Open ${it.category.label} &rarr;</a>`;
+              }
+
+              return `
+                <article class="note-item">
+                  <div>
+                    <div class="card-top-meta">
+                      <span class="path-line">${it.breadcrumb}</span>
+                      <span class="type-badge ${it.category.cls}">${it.category.label}</span>
+                    </div>
+                    <h3>${it.title}</h3>
+                  </div>
+                  ${actionBtn}
+                </article>
+              `;
+            })
             .join("");
 
           return `
@@ -508,10 +593,10 @@
                   <div class="big-folder-badge">${badgeChar}</div>
                   <div>
                     <h2>${folderName}</h2>
-                    <div class="folder-sub">${chapters[0].folderPathText}</div>
+                    <div class="folder-sub">${items[0].folderPathText}</div>
                   </div>
                 </div>
-                <span class="folder-pill">${chapters.length} Chapter${chapters.length === 1 ? "" : "s"}</span>
+                <span class="folder-pill">${items.length} File${items.length === 1 ? "" : "s"}</span>
               </div>
               <div class="cards-grid">${cards}</div>
             </section>
@@ -519,6 +604,31 @@
         })
         .join("");
     }
+
+    // Media viewer handlers
+    foldersContainer.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".media-trigger");
+      if (!trigger) return;
+      const type = trigger.dataset.type;
+      const src = trigger.dataset.src;
+
+      if (type === "photo") {
+        mediaContent.innerHTML = `<img src="${src}" alt="Preview" />`;
+      } else if (type === "video") {
+        mediaContent.innerHTML = `<video src="${src}" controls controlsList="nodownload" autoplay></video>`;
+      }
+      mediaModal.classList.add("open");
+    });
+
+    function closeMediaModal() {
+      mediaModal.classList.remove("open");
+      mediaContent.innerHTML = "";
+    }
+
+    closeModalBtn.addEventListener("click", closeMediaModal);
+    mediaModal.addEventListener("click", (e) => {
+      if (e.target === mediaModal) closeMediaModal();
+    });
 
     filterRow.addEventListener("click", (e) => {
       const btn = e.target.closest(".pill-btn");
@@ -531,14 +641,14 @@
     searchInput.addEventListener("input", renderFolders);
 
     document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMediaModal();
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
         e.preventDefault();
       }
     });
 
     (async function start() {
-      const repoNotes = await fetchRepoHtmlFiles();
-      allItems = mergeNotes(repoNotes);
+      allItems = await fetchRepoSupportedFiles();
       renderFilters();
       renderFolders();
     })();

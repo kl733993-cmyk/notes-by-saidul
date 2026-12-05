@@ -292,7 +292,7 @@ const pi=$("#pimg"),hideIni=()=>$("#ini").style.display="none";
 pi.addEventListener("error",()=>pi.remove());pi.addEventListener("load",hideIni);if(pi.complete&&pi.naturalWidth)hideIni();
 
 /* rotating hero word */
-const words=["Mathematics","Science","Social Science","English","Bengali","Computer Science];let wi=0;const w=$("#word");
+const words=["Mathematics","Science","Social Science","English","Bengali","Computer Science"];let wi=0;const w=$("#word");
 setInterval(()=>{wi=(wi+1)%words.length;w.classList.remove("swap");void w.offsetWidth;w.textContent=words[wi];w.classList.add("swap")},2600);
 
 /* living constellation background */

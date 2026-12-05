@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,7 +12,6 @@
       --bg: #070b14;
       --panel: #0d1424;
       --card: #131d33;
-      --card-hover: #182542;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -30,16 +29,20 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
+      transition: none !important;
+      animation: none !important;
     }
 
     html, body {
       max-width: 100%;
       overflow-x: hidden;
+      direction: ltr;
+      text-align: left;
     }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #101b33 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 18px 14px 64px;
@@ -53,8 +56,7 @@
 
     /* Top Header */
     .top-header {
-      background: rgba(13, 20, 36, 0.92);
-      backdrop-filter: blur(10px);
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px 22px;
@@ -62,7 +64,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .profile-wrap {
@@ -144,14 +146,35 @@
       border-radius: 12px;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s ease;
+      direction: ltr;
+      text-align: left;
     }
 
     .search-box input:focus {
       border-color: var(--accent);
     }
 
-    /* Folder Grid: Square Boxes on Mobile, Clean Cards on Larger Screens */
+    /* Summary Bar */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .summary-strip strong {
+      color: var(--text);
+    }
+
+    /* Folder Grid: Square Boxes on Mobile */
     .folders-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -168,11 +191,9 @@
       justify-content: space-between;
       gap: 14px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .folder-card:hover {
-      transform: translateY(-3px);
       border-color: var(--accent);
       background: var(--card);
     }
@@ -284,6 +305,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       margin-bottom: 8px;
+      display: inline-block;
     }
 
     .t-web { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
@@ -466,7 +488,7 @@
         <div>
           <div class="kicker">Class X Study Portal</div>
           <h1>Saidul Laskar</h1>
-          <p>Choose a folder to view study notes and media.</p>
+          <p>Ordered subject folders and study files.</p>
         </div>
       </div>
 
@@ -474,6 +496,11 @@
         <input type="text" id="searchInput" placeholder="Search folders or notes..." />
       </div>
     </header>
+
+    <div class="summary-strip" id="summaryStrip">
+      <span>Total Folders: <strong id="folderCountValue">0</strong></span>
+      <span>Total Allowed Files: <strong id="fileCountValue">0</strong></span>
+    </div>
 
     <main id="mainView"></main>
 
@@ -514,6 +541,8 @@
     const avatarRing = document.getElementById("avatarRing");
     const mainView = document.getElementById("mainView");
     const searchInput = document.getElementById("searchInput");
+    const folderCountValue = document.getElementById("folderCountValue");
+    const fileCountValue = document.getElementById("fileCountValue");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalMedia = document.getElementById("modalMedia");
     const modalClose = document.getElementById("modalClose");
@@ -522,7 +551,7 @@
       avatarRing.innerHTML = `<div class="avatar-initials">SL</div><div class="avatar-shield"></div>`;
     });
 
-    let foldersMap = new Map(); // folderKey -> { key, title, items: [] }
+    let foldersMap = new Map();
     let openedFolderKey = null;
 
     function detectFileType(fileName) {
@@ -606,12 +635,32 @@
           }
         }
       }
+
+      // Folders aur unki files ko clean natural/alphabetical order mein sort karo
+      const sortedEntries = Array.from(foldersMap.entries()).sort((a, b) =>
+        a[1].title.localeCompare(b[1].title, undefined, { numeric: true, sensitivity: "base" })
+      );
+
+      foldersMap = new Map();
+      for (const [k, folderObj] of sortedEntries) {
+        folderObj.items.sort((x, y) =>
+          x.title.localeCompare(y.title, undefined, { numeric: true, sensitivity: "base" })
+        );
+        foldersMap.set(k, folderObj);
+      }
+    }
+
+    function updateCounts() {
+      const allFolders = Array.from(foldersMap.values());
+      const totalFiles = allFolders.reduce((sum, f) => sum + f.items.length, 0);
+      folderCountValue.textContent = String(allFolders.length);
+      fileCountValue.textContent = String(totalFiles);
     }
 
     function renderView() {
+      updateCounts();
       const q = searchInput.value.trim().toLowerCase();
 
-      // If user clicked into a specific folder
       if (openedFolderKey && foldersMap.has(openedFolderKey)) {
         const folder = foldersMap.get(openedFolderKey);
         const matchingItems = q
@@ -656,7 +705,6 @@
         return;
       }
 
-      // Main Folders Overview
       let folders = Array.from(foldersMap.values());
       if (q) {
         folders = folders.filter(

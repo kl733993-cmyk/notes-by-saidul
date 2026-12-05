@@ -3,88 +3,509 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avatar</title>
+  <title>Saidul Laskar — Academic Notes Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #080c14;
+      --panel: #0f1623;
+      --card: #131c2e;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --success: #34d399;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
-      -webkit-user-drag: none;
     }
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #0f172a;
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 18px 72px;
+      line-height: 1.6;
     }
 
-    .avatar-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Formal Academic Header */
+    .portal-header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar-holder {
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid #38bdf8;
-      background: #0f172a;
+      flex-shrink: 0;
     }
 
-    .avatar-frame img {
-      position: absolute;
-      inset: 0;
+    .avatar-holder iframe {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: 50% 20%;
-      pointer-events: none;
+      border: none;
       display: block;
     }
 
-    .shield {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: transparent;
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
 
-    .fallback {
+    .portal-header h1 {
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .portal-header p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .search-wrap {
+      min-width: 250px;
+    }
+
+    .search-input {
       width: 100%;
-      height: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Folder Filter Bar */
+    .folder-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Large Folder Group Section */
+    .folder-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .folder-banner {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-family: system-ui, sans-serif;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .folder-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .folder-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .folder-banner h2 {
+      font-size: 1.25rem;
       font-weight: 700;
-      font-size: 1.35rem;
-      color: #38bdf8;
+      letter-spacing: -0.01em;
+    }
+
+    .folder-path {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .folder-count {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--success);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Chapter Cards inside Folder */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .chapter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .crumb {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .chapter-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .chapter-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #06101a;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 9px;
+      transition: opacity 0.18s ease;
+    }
+
+    .open-link:hover {
+      opacity: 0.92;
+    }
+
+    .empty-state {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 44px;
     }
 
     @media print {
       body { display: none !important; }
     }
+
+    @media (max-width: 720px) {
+      .portal-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+      }
+      .identity {
+        flex-direction: column;
+        text-align: center;
+      }
+      .search-wrap {
+        min-width: 100%;
+      }
+    }
   </style>
 </head>
-<body oncontextmenu="return false;" ondragstart="return false;">
-  <div class="avatar-frame" id="frame">
-    <img id="img" src="profile.jpg" alt="Saidul Laskar" />
-    <div class="shield" aria-hidden="true"></div>
+<body oncontextmenu="return false;">
+  <div class="container">
+    <header class="portal-header">
+      <div class="identity">
+        <div class="avatar-holder">
+          <iframe src="./photo.html" title="Saidul Laskar"></iframe>
+        </div>
+        <div>
+          <div class="eyebrow">Academic Study Repository</div>
+          <h1>Saidul Laskar</h1>
+          <p>Structured subject folders &amp; chapters — auto-synced from your notes directory.</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search subject, folder, chapter..." />
+      </div>
+    </header>
+
+    <nav class="folder-bar" id="folderBar"></nav>
+    <main id="contentArea"><div class="empty-state">Loading folders and chapters...</div></main>
+
+    <footer>
+      &copy; 2026 Saidul Laskar &bull; Formal Study Portal
+    </footer>
   </div>
 
   <script>
-    const img = document.getElementById("img");
-    const frame = document.getElementById("frame");
+    const GITHUB_USER = "kl733993-cmyk";
+    const REPO_NAME = "notes-by-saidul";
+    const BRANCH = "main";
+    const ROOT_NOTES_DIR = "notes";
 
-    img.addEventListener("error", () => {
-      frame.innerHTML = `<div class="fallback">SL</div><div class="shield"></div>`;
+    // Agar GitHub API kabhi rate-limit ho toh initial fallback chapter:
+    const FALLBACK_CHAPTERS = [
+      {
+        path: "notes/cultural-heritage.html",
+        title: "Cultural Heritage of India and North East Region",
+        folderPath: "Notes",
+        topFolder: "Notes",
+        trail: "Notes"
+      }
+    ];
+
+    const contentArea = document.getElementById("contentArea");
+    const folderBar = document.getElementById("folderBar");
+    const searchInput = document.getElementById("searchInput");
+
+    let allChapters = [];
+    let selectedFolder = "ALL";
+
+    function prettifyName(raw) {
+      return decodeURIComponent(raw)
+        .replace(/\.html$/i, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+
+    function buildChapterObject(filePath) {
+      // Example: "notes/sst/history/cultural-heritage.html"
+      const parts = filePath.split("/").filter(Boolean);
+      const fileName = parts[parts.length - 1];
+      const subParts = parts.slice(1, -1); // folders inside "notes/"
+
+      const topFolder = subParts.length ? prettifyName(subParts[0]) : "General Notes";
+      const folderPath = subParts.length ? subParts.map(prettifyName).join(" / ") : "Notes";
+      const trail = subParts.length
+        ? ["Notes", ...subParts.map(prettifyName)].join("  →  ")
+        : "Notes";
+
+      return {
+        path: filePath,
+        title: prettifyName(fileName),
+        folderPath,
+        topFolder,
+        trail
+      };
+    }
+
+    async function scanGitHubTree() {
+      const url = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${BRANCH}?recursive=1`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Tree fetch failed");
+
+      const data = await res.json();
+      if (!Array.isArray(data.tree)) throw new Error("Invalid tree");
+
+      const prefix = `${ROOT_NOTES_DIR}/`;
+      const htmlPaths = data.tree
+        .filter(
+          (entry) =>
+            entry.type === "blob" &&
+            entry.path.startsWith(prefix) &&
+            entry.path.toLowerCase().endsWith(".html")
+        )
+        .map((entry) => entry.path);
+
+      if (!htmlPaths.length) return FALLBACK_CHAPTERS;
+      return htmlPaths.map(buildChapterObject);
+    }
+
+    function renderFolderFilters() {
+      const folders = ["ALL", ...new Set(allChapters.map((c) => c.folderPath))];
+      folderBar.innerHTML = folders
+        .map((f) => {
+          const label = f === "ALL" ? "All Folders" : f;
+          const activeClass = selectedFolder === f ? "active" : "";
+          return `<button type="button" class="filter-btn ${activeClass}" data-folder="${encodeURIComponent(f)}">${label}</button>`;
+        })
+        .join("");
+    }
+
+    function renderContent() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = allChapters.filter((ch) => {
+        const matchesFolder = selectedFolder === "ALL" || ch.folderPath === selectedFolder;
+        const matchesQuery =
+          !query ||
+          ch.title.toLowerCase().includes(query) ||
+          ch.folderPath.toLowerCase().includes(query) ||
+          ch.trail.toLowerCase().includes(query);
+        return matchesFolder && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        contentArea.innerHTML = `<div class="empty-state">No matching folders or chapters found.</div>`;
+        return;
+      }
+
+      // Group chapters by folderPath so each folder renders as a prominent section
+      const grouped = new Map();
+      for (const ch of filtered) {
+        if (!grouped.has(ch.folderPath)) grouped.set(ch.folderPath, []);
+        grouped.get(ch.folderPath).push(ch);
+      }
+
+      contentArea.innerHTML = Array.from(grouped.entries())
+        .map(([folderName, chapters]) => {
+          const initial = folderName.charAt(0).toUpperCase() || "F";
+          const cardsHtml = chapters
+            .map(
+              (ch) => `
+              <article class="chapter-card">
+                <div>
+                  <div class="crumb">${ch.trail}</div>
+                  <h3>${ch.title}</h3>
+                  <p>Formal study page &bull; View-only access</p>
+                </div>
+                <a class="open-link" href="./${ch.path}">Open Chapter &rarr;</a>
+              </article>
+            `
+            )
+            .join("");
+
+          return `
+            <section class="folder-section">
+              <div class="folder-banner">
+                <div class="folder-title-group">
+                  <div class="folder-icon">${initial}</div>
+                  <div>
+                    <h2>${folderName}</h2>
+                    <div class="folder-path">Location: ${chapters[0].path.split("/").slice(0, -1).join(" / ")}</div>
+                  </div>
+                </div>
+                <span class="folder-count">${chapters.length} Chapter${chapters.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="chapters-grid">${cardsHtml}</div>
+            </section>
+          `;
+        })
+        .join("");
+    }
+
+    folderBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      selectedFolder = decodeURIComponent(btn.dataset.folder);
+      renderFolderFilters();
+      renderContent();
     });
+
+    searchInput.addEventListener("input", renderContent);
 
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
         e.preventDefault();
       }
     });
+
+    (async function init() {
+      try {
+        allChapters = await scanGitHubTree();
+      } catch {
+        allChapters = FALLBACK_CHAPTERS;
+      }
+      renderFolderFilters();
+      renderContent();
+    })();
   </script>
 </body>
 </html>

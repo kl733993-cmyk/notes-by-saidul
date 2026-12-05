@@ -1,841 +1,367 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saidul Laskar | Study Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #070b14;
-      --panel: #0d1424;
-      --card: #131d33;
-      --card-hover: #17233d;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.13);
-      --emerald: #34d399;
-      --amber: #fbbf24;
-      --violet: #c084fc;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes by Saidul · Class X Study Portal</title>
+<meta name="description" content="Class X chapter notes, PDFs, photos and videos by Saidul Laskar.">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📘%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070a12; --bg2:#0b1020; --surface:#0f1524; --surface2:#151c30; --line:#1f2942; --line2:#2c3a5c;
+  --text:#e8ecf6; --muted:#8f9bb8; --dim:#5d6a8a; --accent:#7aa2ff; --accent2:#f2c66d; --ok:#5fd6a4;
+  --ease:cubic-bezier(0.22,1,0.36,1); --r:16px;
+  --f-head:"Plus Jakarta Sans",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;max-width:100%}
+body{background:radial-gradient(1100px 520px at 12% -10%,#16224a55,transparent 60%),radial-gradient(900px 480px at 100% 0,#2a1d4a40,transparent 60%),var(--bg);
+  color:var(--text);font:400 15px/1.55 var(--f-body);min-height:100vh;direction:ltr;text-align:left;
+  padding-bottom:env(safe-area-inset-bottom,0)}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-user-drag: none;
-      transition: none !important;
-      animation: none !important;
-    }
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:#070a12d9;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0)}
+.bar{display:flex;align-items:center;gap:14px;height:68px}
+.avatar{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:2px;
+  background:conic-gradient(from 210deg,var(--accent),var(--accent2),var(--accent));user-select:none;-webkit-user-select:none}
+.avatar .in{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface2);
+  display:grid;place-items:center;font:800 15px var(--f-head);letter-spacing:.04em;color:var(--accent)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  -webkit-user-drag:none;user-drag:none;pointer-events:none;-webkit-touch-callout:none}
+.avatar .shield{position:absolute;inset:0;z-index:2;border-radius:50%;background:transparent;cursor:default}
+.who{min-width:0;line-height:1.25}
+.who b{display:block;font:800 16px var(--f-head);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who span{font-size:12.5px;color:var(--muted)}
+.sp{flex:1}
+.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:7px;vertical-align:1px}
 
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      direction: ltr;
-      text-align: left;
-    }
+/* hero */
+.hero{padding:44px 0 26px}
+.hero h1{font:800 clamp(30px,6vw,56px)/1.05 var(--f-head);letter-spacing:-.035em;max-width:16ch}
+.hero p{margin-top:14px;color:var(--muted);max-width:52ch;font-size:clamp(14.5px,2vw,17px)}
+.search{margin-top:26px;position:relative;max-width:560px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--dim);pointer-events:none;transition:color .3s var(--ease)}
+.search input{width:100%;height:52px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 44px 0 46px;
+  font-size:15px;direction:ltr;text-align:left;outline:none;transition:border-color .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease)}
+.search input::placeholder{color:var(--dim)}
+.search input:focus{border-color:var(--accent);background:var(--surface2);box-shadow:0 0 0 4px #7aa2ff1a}
+.search:focus-within svg{color:var(--accent)}
+.clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--muted);
+  cursor:pointer;display:none;transition:background .25s var(--ease)}
+.clear:hover{background:var(--line)}
+.search.has .clear{display:block}
+.stats{display:flex;gap:22px;margin-top:20px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.stats b{color:var(--text);font-weight:600}
 
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 18px 14px 64px;
-      line-height: 1.5;
-    }
+/* crumbs */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 0 4px;font-size:13.5px;min-height:44px}
+.crumbs button{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .25s var(--ease),color .25s var(--ease)}
+.crumbs button:hover{background:var(--surface);color:var(--text)}
+.crumbs .cur{color:var(--text);font-weight:600;padding:6px 8px}
+.crumbs .sep{color:var(--dim)}
 
-    .app-shell {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+main{padding-bottom:70px;min-height:50vh}
+.view{animation:rise .5s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.group{margin-top:30px}
+.group h2{font:700 13px var(--f-head);color:var(--muted);letter-spacing:.02em;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.group h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.group h2 em{font-style:normal;color:var(--dim);font-weight:500}
 
-    /* Top Header */
-    .top-header {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:20px;text-align:left;
+  background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:var(--r);cursor:pointer;min-width:0;
+  transition:border-color .35s var(--ease),background .35s var(--ease),transform .35s var(--ease)}
+.card:hover{border-color:var(--line2);background:linear-gradient(180deg,var(--surface2),var(--surface));transform:translateY(-2px)}
+.card:active{transform:scale(.985)}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#7aa2ff14;border:1px solid #7aa2ff2e;color:var(--accent)}
+.ico svg{width:21px;height:21px}
+.ico.html{color:var(--accent2);background:#f2c66d14;border-color:#f2c66d2e}
+.ico.pdf{color:#ff8a8a;background:#ff8a8a14;border-color:#ff8a8a2e}
+.ico.doc{color:#8ab8ff;background:#8ab8ff14;border-color:#8ab8ff2e}
+.ico.img{color:var(--ok);background:#5fd6a414;border-color:#5fd6a42e}
+.ico.vid{color:#c9a2ff;background:#c9a2ff14;border-color:#c9a2ff2e}
+.card h3{font:700 16px/1.25 var(--f-head);letter-spacing:-.01em;overflow-wrap:anywhere;word-break:break-word;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{margin-top:5px;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{position:absolute;top:18px;right:18px;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.files .card{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:14px 16px}
+.files .card>div:last-child{min-width:0;flex:1}
+.files .card h3{-webkit-line-clamp:2;font-size:15px}
+.files{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
 
-    .profile-wrap {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-width: 0;
-    }
+/* empty */
+.empty{min-height:52vh;display:grid;place-items:center;text-align:center}
+.empty>div{max-width:340px;display:grid;justify-items:center;gap:10px}
+.empty .ico{width:64px;height:64px;border-radius:20px}.empty .ico svg{width:28px;height:28px}
+.empty h3{font:700 19px var(--f-head)}.empty p{color:var(--muted);font-size:14px}
+.btn{margin-top:8px;height:42px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);cursor:pointer;font-weight:600;font-size:14px;transition:background .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{background:var(--surface2);border-color:var(--accent)}
+.skel{height:150px;border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(100deg,var(--surface) 30%,var(--surface2) 50%,var(--surface) 70%);background-size:300% 100%;animation:sh 1.6s linear infinite}
+@keyframes sh{to{background-position:-100% 0}}
 
-    .avatar-ring {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--accent);
-      background: var(--card);
-      flex-shrink: 0;
-    }
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:13px}
 
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      pointer-events: none;
-    }
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:#03050bcc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.modal.open{opacity:1;visibility:visible}
+.sheet{position:relative;width:min(960px,100%);max-height:88vh;background:var(--surface);border:1px solid var(--line2);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;transform:translateY(14px) scale(.98);transition:transform .4s var(--ease)}
+.modal.open .sheet{transform:none}
+.sheet header{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line)}
+.sheet header b{flex:1;font:700 14px var(--f-head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet .x{width:38px;height:38px;border-radius:10px;border:0;background:transparent;cursor:pointer;font-size:20px;color:var(--muted);transition:background .25s var(--ease)}
+.sheet .x:hover{background:var(--line);color:var(--text)}
+.stage{display:grid;place-items:center;background:#04060d;min-height:200px;overflow:auto;padding:10px}
+.stage img,.stage video{max-width:100%;max-height:calc(88vh - 80px);display:block;border-radius:8px}
 
-    .avatar-shield {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-    }
+/* protect */
+.protect img,.protect .card{-webkit-user-drag:none}
 
-    .avatar-initials {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--accent);
-    }
-
-    .kicker {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 2px;
-    }
-
-    .top-header h1 {
-      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .top-header p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .search-box {
-      width: 260px;
-      flex-shrink: 0;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      outline: none;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .search-box input:focus {
-      border-color: var(--accent);
-    }
-
-    /* Location-Based Folder Arrangement */
-    .location-groups {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .location-section {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .location-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .location-heading h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-
-    .folders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      gap: 14px;
-    }
-
-    .folder-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-    }
-
-    .folder-card:hover {
-      border-color: var(--accent);
-      background: var(--card-hover);
-    }
-
-    .folder-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .folder-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 1.05rem;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .count-chip {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--emerald);
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .folder-name {
-      font-size: 1.06rem;
-      font-weight: 700;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .folder-trail {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .folder-cta {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    /* Inside Folder View */
-    .folder-view-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-    }
-
-    .back-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .back-btn:hover {
-      border-color: var(--accent);
-    }
-
-    .active-folder-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .files-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .file-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .file-card:hover {
-      border-color: var(--accent);
-    }
-
-    .file-type {
-      align-self: flex-start;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-      display: inline-block;
-    }
-
-    .t-web { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
-    .t-doc { background: rgba(251, 191, 36, 0.15); color: var(--amber); }
-    .t-media { background: rgba(192, 132, 252, 0.15); color: var(--violet); }
-
-    .file-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .open-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #04101a;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-    }
-
-    /* True Center Empty State Inside Opened Folder */
-    .center-empty {
-      min-height: 52vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px 18px;
-      background: rgba(13, 20, 36, 0.65);
-      border: 1px dashed var(--border);
-      border-radius: 20px;
-    }
-
-    .empty-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 1.5rem;
-      font-weight: 800;
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-
-    .center-empty h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .center-empty p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* Media Popup Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 16, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      max-width: 92vw;
-      max-height: 88vh;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .modal-card img, .modal-card video {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 10px;
-      display: block;
-      margin: 0 auto;
-    }
-
-    .modal-close {
-      margin-top: 10px;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 18px;
-      border-radius: 9px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 42px;
-    }
-
-    @media (max-width: 900px) {
-      .files-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    /* Mobile Square Folder Boxes & Zero Clipping */
-    @media (max-width: 640px) {
-      body {
-        padding: 14px 12px 56px;
-      }
-
-      .top-header {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 16px;
-        gap: 14px;
-      }
-
-      .profile-wrap {
-        flex-direction: column;
-        text-align: center;
-      }
-
-      .search-box {
-        width: 100%;
-      }
-
-      .location-section {
-        padding: 14px;
-        border-radius: 16px;
-      }
-
-      .folders-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .folder-card {
-        aspect-ratio: 1 / 1;
-        padding: 14px;
-        border-radius: 14px;
-      }
-
-      .folder-name {
-        font-size: 0.96rem;
-      }
-
-      .files-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media print {
-      body { display: none !important; }
-    }
-  </style>
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .bar{height:62px}.pill{display:none}
+  .hero{padding:30px 0 18px}
+  .grid.folders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .grid.folders .card{aspect-ratio:1/1;min-height:0;padding:16px}
+  .grid.folders .card h3{font-size:15px;-webkit-line-clamp:3}
+  .grid.folders .tag{top:14px;right:14px}
+  .files{grid-template-columns:1fr}
+  .modal{padding:10px}
+}
+@media (min-width:1024px){.hero{padding:70px 0 34px}.grid{gap:18px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body oncontextmenu="return false;" ondragstart="return false;">
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="profile-wrap">
-        <div class="avatar-ring" id="avatarRing">
-          <img src="./profile.jpg" alt="Saidul Laskar" id="profileImg" />
-          <div class="avatar-shield" aria-hidden="true"></div>
-        </div>
-        <div>
-          <div class="kicker">Class X Study Portal</div>
-          <h1>Saidul Laskar</h1>
-          <p>Folders arranged cleanly by section and location.</p>
-        </div>
+<body class="protect">
+
+<header class="top">
+  <div class="wrap bar">
+    <div class="avatar" id="avatar" aria-label="Saidul Laskar">
+      <div class="in"><span id="ini">SL</span>
+        <img src="./profile.jpg" alt="Saidul Laskar" draggable="false" id="pimg">
       </div>
-
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search folders or notes..." />
-      </div>
-    </header>
-
-    <main id="mainView"></main>
-
-    <footer>
-      &copy; 2026 Saidul Laskar &bull; Study Notes
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal-card">
-      <div id="modalMedia"></div>
-      <button type="button" class="modal-close" id="modalClose">Close</button>
+      <div class="shield" aria-hidden="true"></div>
     </div>
+    <div class="who"><b>Saidul Laskar</b><span>Class X Study Portal</span></div>
+    <div class="sp"></div>
+    <div class="pill" id="status"><i></i>Loading</div>
   </div>
+</header>
 
-  <script>
-    const GITHUB_USER = "kl733993-cmyk";
-    const REPO_NAME = "notes-by-saidul";
-    const BRANCHES = ["main", "master"];
-    const NOTES_ROOT = "notes";
+<div class="wrap">
+  <section class="hero">
+    <h1>Every Class X note, in one place.</h1>
+    <p>Chapter pages, PDFs, photos and videos, sorted by subject. Pick a folder or search for what you need.</p>
+    <label class="search" id="sbox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search folders, notes, PDF, video…" autocomplete="off" spellcheck="false" aria-label="Search">
+      <button class="clear" id="clr" type="button" aria-label="Clear search">✕</button>
+    </label>
+    <div class="stats" id="stats"></div>
+  </section>
 
-    // Sirf yeh extensions allow hain; baaki files (jaise readme.txt) hide rahengi
-    const ALLOWED_EXT = {
-      web: [".html", ".htm"],
-      doc: [".pdf", ".docx", ".doc"],
-      photo: [".jpg", ".jpeg", ".png", ".webp", ".gif"],
-      video: [".mp4", ".webm", ".mov"]
-    };
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <main id="main" aria-live="polite"></main>
+</div>
 
-    const ALL_EXT = [
-      ...ALLOWED_EXT.web,
-      ...ALLOWED_EXT.doc,
-      ...ALLOWED_EXT.photo,
-      ...ALLOWED_EXT.video
-    ];
+<footer><div class="wrap">Notes by Saidul Laskar · Class X</div></footer>
 
-    const profileImg = document.getElementById("profileImg");
-    const avatarRing = document.getElementById("avatarRing");
-    const mainView = document.getElementById("mainView");
-    const searchInput = document.getElementById("searchInput");
-    const modalBackdrop = document.getElementById("modalBackdrop");
-    const modalMedia = document.getElementById("modalMedia");
-    const modalClose = document.getElementById("modalClose");
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="sheet">
+    <header><b id="mt"></b><button class="x" id="mx" aria-label="Close preview">✕</button></header>
+    <div class="stage" id="stage"></div>
+  </div>
+</div>
 
-    profileImg.addEventListener("error", () => {
-      avatarRing.innerHTML = `<div class="avatar-initials">SL</div><div class="avatar-shield"></div>`;
-    });
+<script>
+"use strict";
+const REPO="kl733993-cmyk/notes-by-saidul", ROOT="notes", BRANCHES=["main","master"];
+const RAW=b=>`https://raw.githubusercontent.com/${REPO}/${b}/`;
+const TYPES={
+  html:{k:"html",l:"Web note"},htm:{k:"html",l:"Web note"},
+  pdf:{k:"pdf",l:"PDF"},docx:{k:"doc",l:"Document"},doc:{k:"doc",l:"Document"},
+  jpg:{k:"img",l:"Photo"},jpeg:{k:"img",l:"Photo"},png:{k:"img",l:"Photo"},webp:{k:"img",l:"Photo"},gif:{k:"img",l:"Photo"},
+  mp4:{k:"vid",l:"Video"},webm:{k:"vid",l:"Video"},mov:{k:"vid",l:"Video"}
+};
+const ICON={
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  html:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 16h6"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/>',
+  vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',
+  empty:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+const nat=(a,b)=>collator.compare(a,b);
 
-    let foldersMap = new Map();
-    let openedFolderKey = null;
+let folders=new Map(), branch="main", path="", query="";
 
-    function detectFileType(fileName) {
-      const lower = fileName.toLowerCase();
-      if (ALLOWED_EXT.web.some(e => lower.endsWith(e))) return { type: "web", label: "Web Note", cls: "t-web" };
-      if (ALLOWED_EXT.doc.some(e => lower.endsWith(e))) return { type: "doc", label: lower.endsWith(".pdf") ? "PDF" : "DOCX", cls: "t-doc" };
-      if (ALLOWED_EXT.photo.some(e => lower.endsWith(e))) return { type: "photo", label: "Photo", cls: "t-media" };
-      if (ALLOWED_EXT.video.some(e => lower.endsWith(e))) return { type: "video", label: "Video", cls: "t-media" };
-      return null;
+/* clean human titles */
+function pretty(seg){
+  const s=seg.replace(/\.[^.]+$/,"").replace(/[_\-.]+/g," ").replace(/\s+/g," ").trim();
+  return s.split(" ").map(w=>/^(sst|ncert|cbse|mcq|pdf|ai|ict|it)$/i.test(w)?w.toUpperCase():w.charAt(0).toUpperCase()+w.slice(1)).join(" ")||seg;
+}
+const ext=n=>(n.split(".").pop()||"").toLowerCase();
+
+/* data */
+async function loadTree(){
+  let last;
+  for(const b of BRANCHES){
+    try{
+      const r=await fetch(`https://api.github.com/repos/${REPO}/git/trees/${b}?recursive=1`,{cache:"no-store"});
+      if(!r.ok) throw new Error(r.status);
+      const j=await r.json(); branch=b; return j.tree||[];
+    }catch(e){last=e}
+  }
+  throw last||new Error("Tree unavailable");
+}
+function build(tree){
+  folders=new Map(); folders.set("",{path:"",subs:new Set(),files:[]});
+  const ensure=p=>{
+    if(folders.has(p)) return folders.get(p);
+    const parts=p.split("/"), parent=parts.slice(0,-1).join("/");
+    const f={path:p,subs:new Set(),files:[]}; folders.set(p,f);
+    ensure(parent).subs.add(p); return f;
+  };
+  for(const it of tree){
+    if(!it.path.startsWith(ROOT+"/")) continue;
+    const rel=it.path.slice(ROOT.length+1);
+    if(it.type==="tree") ensure(rel);
+    else if(it.type==="blob"){
+      const parts=rel.split("/"), name=parts.pop(), dir=parts.join("/");
+      if(dir) ensure(dir);
+      const t=TYPES[ext(name)];
+      if(t&&dir) folders.get(dir).files.push({name,title:pretty(name),dir,full:it.path,type:t});
+      else if(t&&!dir) folders.get("").files.push({name,title:pretty(name),dir,full:it.path,type:t});
     }
+  }
+  folders.forEach(f=>f.files.sort((a,b)=>nat(a.name,b.name)));
+}
+const deepCount=p=>{const f=folders.get(p);let n=f.files.length;f.subs.forEach(s=>n+=deepCount(s));return n};
+const allFiles=()=>[...folders.values()].flatMap(f=>f.files);
+const crumbLabels=p=>p?p.split("/").map(pretty):[];
+const sectionOf=p=>p?crumbLabels(p).join(" › "):"Main sections";
+const fileUrl=f=>RAW(branch)+f.full.split("/").map(encodeURIComponent).join("/");
+const fileHref=f=>f.full.split("/").map(encodeURIComponent).join("/");
 
-    function cleanTitle(raw) {
-      return decodeURIComponent(raw)
-        .replace(/\.[a-z0-9]+$/i, "")
-        .replace(/[-_]+/g, " ")
-        .replace(/\s+/g, " ")
-        .trim()
-        .replace(/\b\w/g, (c) => c.toUpperCase());
+/* render */
+function setCrumbs(){
+  const parts=path?path.split("/"):[]; let h=`<button data-p="">Home</button>`, acc="";
+  parts.forEach((s,i)=>{acc+=(i?"/":"")+s;h+=`<span class="sep">›</span>`+(i===parts.length-1?`<span class="cur">${esc(pretty(s))}</span>`:`<button data-p="${esc(acc)}">${esc(pretty(s))}</button>`)});
+  const c=$("#crumbs"); c.innerHTML=query?`<button data-p="">Home</button><span class="sep">›</span><span class="cur">Search results</span>`:h;
+}
+const folderCard=p=>{
+  const n=deepCount(p),name=p.split("/").pop(),sub=folders.get(p).subs.size;
+  return `<button class="card" data-p="${esc(p)}" type="button"><span class="tag">${n}</span>
+    <div class="ico">${svg("folder")}</div><div><h3>${esc(pretty(name))}</h3>
+    <div class="meta">${sub?sub+(sub>1?" subfolders":" subfolder"):"Folder"}${p.includes("/")?" · "+esc(crumbLabels(p.split("/").slice(0,-1).join("/")).join(" › ")):""}</div></div></button>`;
+};
+const fileCard=(f,showSec)=>`<a class="card" href="${esc(fileHref(f))}" data-f="${esc(f.full)}" ${["html","pdf","doc"].includes(f.type.k)?'target="_blank" rel="noopener"':""}>
+  <div class="ico ${f.type.k}">${svg(f.type.k)}</div><div><h3>${esc(f.title)}</h3>
+  <div class="meta">${f.type.l}${showSec?" · "+esc(sectionOf(f.dir)):""}</div></div></a>`;
+const emptyState=(t,p,btn)=>`<div class="empty"><div><div class="ico">${svg("empty")}</div><h3>${t}</h3><p>${p}</p>${btn||""}</div></div>`;
+
+function render(){
+  const m=$("#main"); setCrumbs(); let h="";
+  if(query){
+    const q=query.toLowerCase().split(/\s+/).filter(Boolean);
+    const hit=s=>q.every(w=>s.includes(w));
+    const fs=[...folders.keys()].filter(p=>p).filter(p=>hit((pretty(p.split("/").pop())+" "+sectionOf(p)+" folder").toLowerCase()));
+    const fl=allFiles().filter(f=>hit((f.title+" "+f.name+" "+sectionOf(f.dir)+" "+f.type.l+" "+ext(f.name)).toLowerCase()));
+    if(fs.length) h+=`<div class="group"><h2>Folders <em>${fs.length}</em></h2><div class="grid folders">${fs.map(folderCard).join("")}</div></div>`;
+    if(fl.length) h+=`<div class="group"><h2>Files <em>${fl.length}</em></h2><div class="grid files">${fl.map(f=>fileCard(f,true)).join("")}</div></div>`;
+    if(!h) h=emptyState("No matches","Try a subject name, a chapter, or a type like PDF or video.",`<button class="btn" data-clear>Clear search</button>`);
+  }else{
+    const f=folders.get(path), subs=[...f.subs].sort((a,b)=>nat(pretty(a.split("/").pop()),pretty(b.split("/").pop())));
+    if(!subs.length&&!f.files.length){
+      h=path?emptyState("Nothing here yet","No study items are in this folder yet. Check back soon.",`<button class="btn" data-p="${esc(path.split("/").slice(0,-1).join("/"))}">Go back</button>`):emptyState("No notes yet","Notes will appear here once they are added.");
+    }else{
+      if(subs.length) h+=`<div class="group"><h2>${path?"Subfolders":"Main sections"} <em>${subs.length}</em></h2><div class="grid folders">${subs.map(folderCard).join("")}</div></div>`;
+      if(f.files.length) h+=`<div class="group"><h2>Study items <em>${f.files.length}</em></h2><div class="grid files">${f.files.map(x=>fileCard(x,false)).join("")}</div></div>`;
     }
+  }
+  m.innerHTML=`<div class="view">${h}</div>`;
+}
+function go(p,push=true){
+  query="";$("#q").value="";$("#sbox").classList.remove("has");
+  path=folders.has(p)?p:"";
+  if(push) history.pushState({p:path},"",path?"#"+encodeURI(path):location.pathname+location.search);
+  render(); window.scrollTo({top:Math.min(window.scrollY,240),behavior:"smooth"});
+}
 
-    function getOrCreateFolder(partsInsideNotes) {
-      const key = partsInsideNotes.length ? partsInsideNotes.join("/") : "__general__";
-      if (!foldersMap.has(key)) {
-        const cleanParts = partsInsideNotes.map(cleanTitle);
-        const title = cleanParts.length ? cleanParts[cleanParts.length - 1] : "General Notes";
-        const groupName = cleanParts.length > 1
-          ? cleanParts.slice(0, -1).join("  >  ")
-          : "Main Sections";
-        const trailLabel = cleanParts.length ? cleanParts.join("  >  ") : "General";
+/* modal */
+const modal=$("#modal"),stage=$("#stage");
+function openPreview(f){
+  $("#mt").textContent=f.title;
+  stage.innerHTML=f.type.k==="vid"
+    ?`<video src="${esc(fileUrl(f))}" controls autoplay playsinline controlsList="nodownload" disablePictureInPicture oncontextmenu="return false"></video>`
+    :`<img src="${esc(fileUrl(f))}" alt="${esc(f.title)}" draggable="false" oncontextmenu="return false">`;
+  modal.classList.add("open"); document.body.style.overflow="hidden"; $("#mx").focus();
+}
+function closePreview(){modal.classList.remove("open");document.body.style.overflow="";setTimeout(()=>{if(!modal.classList.contains("open"))stage.innerHTML=""},400)}
 
-        foldersMap.set(key, {
-          key,
-          title,
-          groupName,
-          trailLabel,
-          depth: cleanParts.length,
-          items: []
-        });
-      }
-      return foldersMap.get(key);
-    }
+/* events */
+$("#main").addEventListener("click",e=>{
+  if(e.target.closest("[data-clear]")){setQuery("");return}
+  const b=e.target.closest("[data-p]"); if(b){go(b.dataset.p);return}
+  const a=e.target.closest("[data-f]"); if(!a)return;
+  const f=allFiles().find(x=>x.full===a.dataset.f);
+  if(f&&(f.type.k==="img"||f.type.k==="vid")){e.preventDefault();openPreview(f)}
+});
+$("#crumbs").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)go(b.dataset.p)});
+function setQuery(v){query=v.trim();$("#q").value=v;$("#sbox").classList.toggle("has",!!v);render()}
+let raf;$("#q").addEventListener("input",e=>{const v=e.target.value;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>setQuery(v))});
+$("#clr").addEventListener("click",()=>{setQuery("");$("#q").focus()});
+$("#mx").addEventListener("click",closePreview);
+modal.addEventListener("click",e=>{if(e.target===modal)closePreview()});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&modal.classList.contains("open"))closePreview();
+  if((e.ctrlKey||e.metaKey)&&["c","u","s","p"].includes(e.key.toLowerCase())&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) e.preventDefault();
+  if(e.key==="/"&&document.activeElement.id!=="q"){e.preventDefault();$("#q").focus()}
+});
+addEventListener("popstate",()=>{path=decodeURI(location.hash.slice(1));if(!folders.has(path))path="";query="";$("#q").value="";render()});
+/* avatar + page protection */
+const av=$("#avatar");
+["contextmenu","dragstart","selectstart"].forEach(t=>av.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("contextmenu",e=>{if(e.target.closest("img,video,.avatar"))e.preventDefault()});
+$("#pimg").addEventListener("error",e=>e.target.remove());
+$("#pimg").addEventListener("load",()=>$("#ini").style.display="none");
+if($("#pimg").complete&&$("#pimg").naturalWidth)$("#ini").style.display="none";
 
-    async function loadRepoTree() {
-      for (const branch of BRANCHES) {
-        try {
-          const url = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${branch}?recursive=1`;
-          const res = await fetch(url, { cache: "no-store" });
-          if (!res.ok) continue;
-          const data = await res.json();
-          if (Array.isArray(data.tree)) return data.tree;
-        } catch {
-          // try next branch
-        }
-      }
-      return [];
-    }
-
-    function processTree(tree) {
-      foldersMap = new Map();
-      const prefix = `${NOTES_ROOT}/`;
-
-      for (const node of tree) {
-        if (!node.path.startsWith(prefix)) continue;
-        const rel = node.path.slice(prefix.length);
-        const parts = rel.split("/").filter(Boolean);
-        if (!parts.length) continue;
-
-        if (node.type === "tree") {
-          getOrCreateFolder(parts);
-        } else if (node.type === "blob") {
-          const folderParts = parts.slice(0, -1);
-          const fileName = parts[parts.length - 1];
-          if (folderParts.length) {
-            getOrCreateFolder(folderParts);
-          }
-
-          const lower = fileName.toLowerCase();
-          if (ALL_EXT.some((ext) => lower.endsWith(ext))) {
-            const cat = detectFileType(fileName);
-            if (cat) {
-              const folderObj = getOrCreateFolder(folderParts);
-              folderObj.items.push({
-                path: node.path,
-                title: cleanTitle(fileName),
-                category: cat
-              });
-            }
-          }
-        }
-      }
-
-      // Folders ko unke location hierarchy aur clean order mein sort karo
-      const sortedEntries = Array.from(foldersMap.entries()).sort((a, b) => {
-        if (a[1].groupName !== b[1].groupName) {
-          return a[1].groupName.localeCompare(b[1].groupName, undefined, { numeric: true, sensitivity: "base" });
-        }
-        return a[1].title.localeCompare(b[1].title, undefined, { numeric: true, sensitivity: "base" });
-      });
-
-      foldersMap = new Map();
-      for (const [k, folderObj] of sortedEntries) {
-        folderObj.items.sort((x, y) =>
-          x.title.localeCompare(y.title, undefined, { numeric: true, sensitivity: "base" })
-        );
-        foldersMap.set(k, folderObj);
-      }
-    }
-
-    function renderView() {
-      const q = searchInput.value.trim().toLowerCase();
-
-      if (openedFolderKey && foldersMap.has(openedFolderKey)) {
-        const folder = foldersMap.get(openedFolderKey);
-        const matchingItems = q
-          ? folder.items.filter(
-              (it) => it.title.toLowerCase().includes(q) || it.category.label.toLowerCase().includes(q)
-            )
-          : folder.items;
-
-        const bodyContent = matchingItems.length
-          ? `<div class="files-grid">${matchingItems
-              .map((it) => {
-                const action =
-                  it.category.type === "photo" || it.category.type === "video"
-                    ? `<button type="button" class="open-btn media-open" data-type="${it.category.type}" data-src="./${it.path}">Open ${it.category.label}</button>`
-                    : `<a class="open-btn" href="./${it.path}" target="${it.category.type === "doc" ? "_blank" : "_self"}">Open ${it.category.label}</a>`;
-
-                return `
-                  <article class="file-card">
-                    <div>
-                      <span class="file-type ${it.category.cls}">${it.category.label}</span>
-                      <h3>${it.title}</h3>
-                    </div>
-                    ${action}
-                  </article>
-                `;
-              })
-              .join("")}</div>`
-          : `<div class="center-empty">
-               <div class="empty-icon">0</div>
-               <h3>Folder is Empty</h3>
-               <p>No allowed notes, documents, photos, or videos here yet.</p>
-             </div>`;
-
-        mainView.innerHTML = `
-          <div class="folder-view-bar">
-            <button type="button" class="back-btn" id="backToFoldersBtn">&larr; All Folders</button>
-            <h2 class="active-folder-title">${folder.trailLabel}</h2>
-            <span class="count-chip">${matchingItems.length}</span>
-          </div>
-          ${bodyContent}
-        `;
-        return;
-      }
-
-      let folders = Array.from(foldersMap.values());
-      if (q) {
-        folders = folders.filter(
-          (f) =>
-            f.title.toLowerCase().includes(q) ||
-            f.trailLabel.toLowerCase().includes(q) ||
-            f.items.some((it) => it.title.toLowerCase().includes(q))
-        );
-      }
-
-      if (!folders.length) {
-        mainView.innerHTML = `
-          <div class="center-empty">
-            <div class="empty-icon">?</div>
-            <h3>No Folders Found</h3>
-            <p>Try another search or add folders inside your study directory.</p>
-          </div>
-        `;
-        return;
-      }
-
-      // Group folders by their location trail so nested & main sections look cleanly structured
-      const groupedByLocation = new Map();
-      for (const f of folders) {
-        if (!groupedByLocation.has(f.groupName)) {
-          groupedByLocation.set(f.groupName, []);
-        }
-        groupedByLocation.get(f.groupName).push(f);
-      }
-
-      mainView.innerHTML = `<div class="location-groups">${Array.from(groupedByLocation.entries())
-        .map(([groupTitle, groupFolders]) => {
-          const cardsHtml = groupFolders
-            .map((f) => {
-              const badge = f.title.charAt(0).toUpperCase() || "F";
-              return `
-                <article class="folder-card" data-folder-key="${encodeURIComponent(f.key)}">
-                  <div class="folder-top">
-                    <div class="folder-badge">${badge}</div>
-                    <span class="count-chip">${f.items.length}</span>
-                  </div>
-                  <div>
-                    <h3 class="folder-name">${f.title}</h3>
-                    <div class="folder-trail">${f.trailLabel}</div>
-                  </div>
-                  <div class="folder-cta">Open &rarr;</div>
-                </article>
-              `;
-            })
-            .join("");
-
-          return `
-            <section class="location-section">
-              <div class="location-heading">
-                <h2>${groupTitle}</h2>
-              </div>
-              <div class="folders-grid">${cardsHtml}</div>
-            </section>
-          `;
-        })
-        .join("")}</div>`;
-    }
-
-    mainView.addEventListener("click", (e) => {
-      const backBtn = e.target.closest("#backToFoldersBtn");
-      if (backBtn) {
-        openedFolderKey = null;
-        renderView();
-        return;
-      }
-
-      const mediaBtn = e.target.closest(".media-open");
-      if (mediaBtn) {
-        const type = mediaBtn.dataset.type;
-        const src = mediaBtn.dataset.src;
-        modalMedia.innerHTML =
-          type === "photo"
-            ? `<img src="${src}" alt="Study Photo" />`
-            : `<video src="${src}" controls controlsList="nodownload" autoplay></video>`;
-        modalBackdrop.classList.add("open");
-        return;
-      }
-
-      const card = e.target.closest(".folder-card");
-      if (card) {
-        openedFolderKey = decodeURIComponent(card.dataset.folderKey);
-        renderView();
-      }
-    });
-
-    function closeModal() {
-      modalBackdrop.classList.remove("open");
-      modalMedia.innerHTML = "";
-    }
-
-    modalClose.addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) closeModal();
-    });
-
-    searchInput.addEventListener("input", renderView);
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
-      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
-        e.preventDefault();
-      }
-    });
-
-    (async function init() {
-      const tree = await loadRepoTree();
-      processTree(tree);
-      renderView();
-    })();
-  </script>
+/* boot */
+async function init(){
+  $("#main").innerHTML=`<div class="group"><div class="grid folders">${'<div class="skel"></div>'.repeat(6)}</div></div>`;
+  try{
+    build(await loadTree());
+    const total=allFiles().length, nf=folders.size-1;
+    $("#status").innerHTML=`<i></i>Up to date`;
+    $("#stats").innerHTML=`<span><b>${nf}</b> folders</span><span><b>${total}</b> study items</span>`;
+    path=decodeURI(location.hash.slice(1)); if(!folders.has(path))path="";
+    render();
+  }catch(err){
+    $("#status").innerHTML=`<i style="background:#ff8a8a"></i>Offline`;
+    $("#main").innerHTML=emptyState("Couldn’t load the notes","The notes list didn’t load. Check your connection, then try again.",`<button class="btn" onclick="init()">Try again</button>`);
+  }
+}
+init();
+</script>
 </body>
 </html>

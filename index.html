@@ -12,6 +12,7 @@
       --bg: #070b14;
       --panel: #0d1424;
       --card: #131d33;
+      --card-hover: #17233d;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -64,7 +65,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .profile-wrap {
@@ -154,38 +155,48 @@
       border-color: var(--accent);
     }
 
-    /* Summary Bar */
-    .summary-strip {
+    /* Location-Based Folder Arrangement */
+    .location-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .location-section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .location-heading {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
-      padding: 10px 16px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .summary-strip strong {
-      color: var(--text);
+    .location-heading h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
     }
 
-    /* Folder Grid: Square Boxes on Mobile */
     .folders-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
     }
 
     .folder-card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -195,7 +206,7 @@
 
     .folder-card:hover {
       border-color: var(--accent);
-      background: var(--card);
+      background: var(--card-hover);
     }
 
     .folder-top {
@@ -206,14 +217,14 @@
     }
 
     .folder-badge {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid rgba(56, 189, 248, 0.28);
       color: var(--accent);
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -230,10 +241,16 @@
     }
 
     .folder-name {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       line-height: 1.35;
       word-break: break-word;
+    }
+
+    .folder-trail {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .folder-cta {
@@ -452,6 +469,11 @@
         width: 100%;
       }
 
+      .location-section {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
       .folders-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
@@ -460,11 +482,11 @@
       .folder-card {
         aspect-ratio: 1 / 1;
         padding: 14px;
-        border-radius: 16px;
+        border-radius: 14px;
       }
 
       .folder-name {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
       .files-grid {
@@ -488,7 +510,7 @@
         <div>
           <div class="kicker">Class X Study Portal</div>
           <h1>Saidul Laskar</h1>
-          <p>Ordered subject folders and study files.</p>
+          <p>Folders arranged cleanly by section and location.</p>
         </div>
       </div>
 
@@ -496,11 +518,6 @@
         <input type="text" id="searchInput" placeholder="Search folders or notes..." />
       </div>
     </header>
-
-    <div class="summary-strip" id="summaryStrip">
-      <span>Total Folders: <strong id="folderCountValue">0</strong></span>
-      <span>Total Allowed Files: <strong id="fileCountValue">0</strong></span>
-    </div>
 
     <main id="mainView"></main>
 
@@ -541,8 +558,6 @@
     const avatarRing = document.getElementById("avatarRing");
     const mainView = document.getElementById("mainView");
     const searchInput = document.getElementById("searchInput");
-    const folderCountValue = document.getElementById("folderCountValue");
-    const fileCountValue = document.getElementById("fileCountValue");
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalMedia = document.getElementById("modalMedia");
     const modalClose = document.getElementById("modalClose");
@@ -575,12 +590,19 @@
     function getOrCreateFolder(partsInsideNotes) {
       const key = partsInsideNotes.length ? partsInsideNotes.join("/") : "__general__";
       if (!foldersMap.has(key)) {
-        const title = partsInsideNotes.length
-          ? partsInsideNotes.map(cleanTitle).join(" / ")
-          : "General Notes";
+        const cleanParts = partsInsideNotes.map(cleanTitle);
+        const title = cleanParts.length ? cleanParts[cleanParts.length - 1] : "General Notes";
+        const groupName = cleanParts.length > 1
+          ? cleanParts.slice(0, -1).join("  >  ")
+          : "Main Sections";
+        const trailLabel = cleanParts.length ? cleanParts.join("  >  ") : "General";
+
         foldersMap.set(key, {
           key,
           title,
+          groupName,
+          trailLabel,
+          depth: cleanParts.length,
           items: []
         });
       }
@@ -636,10 +658,13 @@
         }
       }
 
-      // Folders aur unki files ko clean natural/alphabetical order mein sort karo
-      const sortedEntries = Array.from(foldersMap.entries()).sort((a, b) =>
-        a[1].title.localeCompare(b[1].title, undefined, { numeric: true, sensitivity: "base" })
-      );
+      // Folders ko unke location hierarchy aur clean order mein sort karo
+      const sortedEntries = Array.from(foldersMap.entries()).sort((a, b) => {
+        if (a[1].groupName !== b[1].groupName) {
+          return a[1].groupName.localeCompare(b[1].groupName, undefined, { numeric: true, sensitivity: "base" });
+        }
+        return a[1].title.localeCompare(b[1].title, undefined, { numeric: true, sensitivity: "base" });
+      });
 
       foldersMap = new Map();
       for (const [k, folderObj] of sortedEntries) {
@@ -650,15 +675,7 @@
       }
     }
 
-    function updateCounts() {
-      const allFolders = Array.from(foldersMap.values());
-      const totalFiles = allFolders.reduce((sum, f) => sum + f.items.length, 0);
-      folderCountValue.textContent = String(allFolders.length);
-      fileCountValue.textContent = String(totalFiles);
-    }
-
     function renderView() {
-      updateCounts();
       const q = searchInput.value.trim().toLowerCase();
 
       if (openedFolderKey && foldersMap.has(openedFolderKey)) {
@@ -697,8 +714,8 @@
         mainView.innerHTML = `
           <div class="folder-view-bar">
             <button type="button" class="back-btn" id="backToFoldersBtn">&larr; All Folders</button>
-            <h2 class="active-folder-title">${folder.title}</h2>
-            <span class="count-chip">${matchingItems.length} ${matchingItems.length === 1 ? "Item" : "Items"}</span>
+            <h2 class="active-folder-title">${folder.trailLabel}</h2>
+            <span class="count-chip">${matchingItems.length}</span>
           </div>
           ${bodyContent}
         `;
@@ -710,6 +727,7 @@
         folders = folders.filter(
           (f) =>
             f.title.toLowerCase().includes(q) ||
+            f.trailLabel.toLowerCase().includes(q) ||
             f.items.some((it) => it.title.toLowerCase().includes(q))
         );
       }
@@ -719,24 +737,49 @@
           <div class="center-empty">
             <div class="empty-icon">?</div>
             <h3>No Folders Found</h3>
-            <p>Try another search or add folders inside your notes directory.</p>
+            <p>Try another search or add folders inside your study directory.</p>
           </div>
         `;
         return;
       }
 
-      mainView.innerHTML = `<div class="folders-grid">${folders
-        .map((f) => {
-          const badge = f.title.charAt(0).toUpperCase() || "F";
+      // Group folders by their location trail so nested & main sections look cleanly structured
+      const groupedByLocation = new Map();
+      for (const f of folders) {
+        if (!groupedByLocation.has(f.groupName)) {
+          groupedByLocation.set(f.groupName, []);
+        }
+        groupedByLocation.get(f.groupName).push(f);
+      }
+
+      mainView.innerHTML = `<div class="location-groups">${Array.from(groupedByLocation.entries())
+        .map(([groupTitle, groupFolders]) => {
+          const cardsHtml = groupFolders
+            .map((f) => {
+              const badge = f.title.charAt(0).toUpperCase() || "F";
+              return `
+                <article class="folder-card" data-folder-key="${encodeURIComponent(f.key)}">
+                  <div class="folder-top">
+                    <div class="folder-badge">${badge}</div>
+                    <span class="count-chip">${f.items.length}</span>
+                  </div>
+                  <div>
+                    <h3 class="folder-name">${f.title}</h3>
+                    <div class="folder-trail">${f.trailLabel}</div>
+                  </div>
+                  <div class="folder-cta">Open &rarr;</div>
+                </article>
+              `;
+            })
+            .join("");
+
           return `
-            <article class="folder-card" data-folder-key="${encodeURIComponent(f.key)}">
-              <div class="folder-top">
-                <div class="folder-badge">${badge}</div>
-                <span class="count-chip">${f.items.length}</span>
+            <section class="location-section">
+              <div class="location-heading">
+                <h2>${groupTitle}</h2>
               </div>
-              <h2 class="folder-name">${f.title}</h2>
-              <div class="folder-cta">Open Folder &rarr;</div>
-            </article>
+              <div class="folders-grid">${cardsHtml}</div>
+            </section>
           `;
         })
         .join("")}</div>`;

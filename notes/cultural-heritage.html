@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultural Heritage of India & North East Region | Saidul Laskar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.85);
+      --solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 70px;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .back-link {
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .header-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .photo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .photo-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .header-info span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 6px;
+    }
+
+    .header-info h1 {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .header-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab {
+      background: var(--solid);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab.active {
+      background: var(--cyan);
+      color: #04101c;
+      border-color: var(--cyan);
+    }
+
+    .search {
+      background: var(--solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      width: 230px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--cyan);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .qa-card::after {
+      content: "Saidul Laskar";
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(148, 163, 184, 0.14);
+      pointer-events: none;
+    }
+
+    .qa-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .question {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .answer {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--cyan);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media print {
+      body { display: none !important; }
+    }
+
+    @media (max-width: 580px) {
+      .header-card { flex-direction: column; text-align: center; }
+      .search { width: 100%; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="../index.html" class="back-link">&larr; All Chapters</a>
+      <span style="font-size:0.78rem;color:var(--muted);">View-Only Notes</span>
+    </div>
+
+    <header class="header-card">
+      <div class="photo-box">
+        <iframe src="../photo.html" title="Saidul Laskar"></iframe>
+      </div>
+      <div class="header-info">
+        <span>History &bull; Class X (SEBA)</span>
+        <h1>Cultural Heritage of India and North East Region</h1>
+        <p>Author: Saidul Laskar &bull; Complete 83 Q&amp;A Study Guide</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="ALL">All (83)</button>
+        <button class="tab" data-cat="VSA">Very Short (30)</button>
+        <button class="tab" data-cat="SA">Short Answer (33)</button>
+        <button class="tab" data-cat="LA">Long Answer (10)</button>
+        <button class="tab" data-cat="SN">Short Notes (10)</button>
+      </div>
+      <input type="text" class="search" id="search" placeholder="Search question or keyword..." />
+    </div>
+
+    <main class="list" id="list"></main>
+  </div>
+
+  <script>
+    const notesData = [
+      // VERY SHORT ANSWER (1-30)
+      { cat: "VSA", num: "VSA 1", q: "What was the eastern border of the Indus Valley civilization extended up to Ganga Valley?", a: "The eastern border of the Indus Valley civilization extended up to Meerut in the Ganga Valley." },
+      { cat: "VSA", num: "VSA 2", q: "When was the town culture developed during the Indus Valley civilization?", a: "The town culture of the Indus Valley civilization developed around 4000 BC." },
+      { cat: "VSA", num: "VSA 3", q: "What was the presumed time of writing of the Rig Veda?", a: "The Rig Veda was presumably written between 1500 BC and 1000 BC, in the early-Vedic era." },
+      { cat: "VSA", num: "VSA 4", q: "The term Satyameva Jayate in the National symbol was taken from which book?", a: "The term 'Satyameva Jayate' was taken from the Mundak Upanishad." },
+      { cat: "VSA", num: "VSA 5", q: "Which book did establish the term 'unity in diversity'?", a: "Jawaharlal Nehru's book 'Discovery of India' established the term 'unity in diversity'." },
+      { cat: "VSA", num: "VSA 6", q: "Greek-Roman techniques were used in which style of sculptures of India?", a: "Greek-Roman techniques were used in the Gandhara style of sculpture." },
+      { cat: "VSA", num: "VSA 7", q: "What is the name of the famous book on political science written in ancient India?", a: "The famous book on political science written in ancient India is Kautilya's 'Arthashastra'." },
+      { cat: "VSA", num: "VSA 8", q: "When was the Natyashastra by Bharat Muni written?", a: "The Natyashastra by Bharat Muni was written between 200 BC and the 2nd century AD." },
+      { cat: "VSA", num: "VSA 9", q: "How many slokas are there in the Natyashastra?", a: "The Natyashastra contains around 6,000 slokas." },
+      { cat: "VSA", num: "VSA 10", q: "What is Heraka movement?", a: "The Heraka movement was launched by freedom fighter Rani Gaidinliu to revive and preserve the traditional religious beliefs and cultural heritage of the Naga tribes." },
+      { cat: "VSA", num: "VSA 11", q: "Hornbill festival of Nagaland is based on which name of organism?", a: "The Hornbill festival of Nagaland is named after the hornbill, a bird that the Nagas believe to be sacred." },
+      { cat: "VSA", num: "VSA 12", q: "The traditional festival Chapchar Kut belong to which state?", a: "The traditional festival Chapchar Kut belongs to Mizoram." },
+      { cat: "VSA", num: "VSA 13", q: "What is the meaning of the word Mizo?", a: "The word 'Mizo' means 'inhabitants of the hills'." },
+      { cat: "VSA", num: "VSA 14", q: "Which state of the North East has a matriarchal society?", a: "Meghalaya has a matriarchal society." },
+      { cat: "VSA", num: "VSA 15", q: "What is the main theme of Manipuri dance?", a: "The main theme of Manipuri dance is the childhood of saint Chaitanya and the life of Lord Krishna." },
+      { cat: "VSA", num: "VSA 16", q: "What is the ancient name of Assam?", a: "The ancient names of Assam were Pragjyotishpur and Kamrup." },
+      { cat: "VSA", num: "VSA 17", q: "From which Bodo word the name Assam is considered to be derived?", a: "The name Assam is considered to be derived from the Bodo word 'ha-chom'." },
+      { cat: "VSA", num: "VSA 18", q: "What is Charyapada?", a: "Charyapada is a collection of songs, which is the earliest written Assamese literature." },
+      { cat: "VSA", num: "VSA 19", q: "When was the Charyapada written?", a: "The Charyapada was written between the 10th and 14th centuries." },
+      { cat: "VSA", num: "VSA 20", q: "Under whose patronage did Madhab Kandali translate the Saptakanda Ramayana?", a: "Madhab Kandali translated the Saptakanda Ramayana under the patronage of the Barahi king Mahamanikya." },
+      { cat: "VSA", num: "VSA 21", q: "Who was the first to introduce prose literature in Assamese?", a: "Bhattadeva was the first to introduce real prose writing in Assamese literature." },
+      { cat: "VSA", num: "VSA 22", q: "Who composed Zikir and Zari?", a: "Zikir and Zari were composed by Ajan Peer (Sah Milan)." },
+      { cat: "VSA", num: "VSA 23", q: "Who is Ajan Peer?", a: "Ajan Peer (Sah Milan) was a Muslim saint who composed the popular religious songs Zikir and Zari." },
+      { cat: "VSA", num: "VSA 24", q: "When did Ajan Peer come to Assam?", a: "Ajan Peer came to Assam during the reign of Ahom king Gadadhar Singha (17th century)." },
+      { cat: "VSA", num: "VSA 25", q: "When was the stone gate of Da-Parbatia made?", a: "The stone gate of Da-Parbatia was made in the 6th century AD (Gupta period)." },
+      { cat: "VSA", num: "VSA 26", q: "Who was awarded Padma Shri for contribution in folk song?", a: "Pratima Pande Baruah, the famous Goalparia folk song artiste, was awarded the Padma Shri." },
+      { cat: "VSA", num: "VSA 27", q: "What is the name of the first Assamese newspaper?", a: "The first Assamese newspaper was 'Orunodoi', published in 1846 by the American Baptist Missionaries." },
+      { cat: "VSA", num: "VSA 28", q: "Which organization published the first Assamese newspaper?", a: "The American Baptist Missionaries published Orunodoi in 1846 from Sibsagar, Assam." },
+      { cat: "VSA", num: "VSA 29", q: "Which tribe of North East is a part of the Austric ethnic group?", a: "The Khasi tribe of Meghalaya belongs to the Austric ethnic group." },
+      {
+        cat: "VSA",
+        num: "VSA 30",
+        q: "Name the writers of the books: Arthashastra, Hastibidyarnava, Kirtan, Namghosha, Chordhora aru Pimpara Guchowa, Kaliya Daman, Ramvijoy, Katha Geeta, Rajtarangini, Bharat Sambhed.",
+        a: `The books and their writers are given below:
+          <table>
+            <thead><tr><th>Name of the Book</th><th>Name of the Writer</th></tr></thead>
+            <tbody>
+              <tr><td>Arthashastra</td><td>Kautilya</td></tr>
+              <tr><td>Hastibidyarnava</td><td>Sukumar Borkaith</td></tr>
+              <tr><td>Kirtan</td><td>Sankardeva</td></tr>
+              <tr><td>Namghosha</td><td>Madhabdeva</td></tr>
+              <tr><td>Chordhara aru Pimpara Guchowa</td><td>Madhabdeva</td></tr>
+              <tr><td>Kaliya Daman</td><td>Sankardeva</td></tr>
+              <tr><td>Ram Bijay (Ramvijoy)</td><td>Sankardeva</td></tr>
+              <tr><td>Katha Geeta</td><td>Bhattadeva</td></tr>
+              <tr><td>Rajtarangini</td><td>Kalhana</td></tr>
+              <tr><td>Bharat Sambhed</td><td>Jawaharlal Nehru (Assamese translation of 'Discovery of India' by Kamaleswar Chaliha and Surendramohan Choudhury)</td></tr>
+            </tbody>
+          </table>`
+      },
+
+      // SHORT ANSWER (1-33)
+      { cat: "SA", num: "SA 1", q: "Write the names of two foreign communities which came to India after 6th century.", a: "The Greeks and the Huns came to India after the 6th century BC." },
+      { cat: "SA", num: "SA 2", q: "Name two statues used for worshipping and which were discovered during Indus Valley civilisation.", a: "The statues of Pashupati and the Mother Goddess were discovered during the Indus Valley civilization and were used for worship." },
+      { cat: "SA", num: "SA 3", q: "Mention two contributions of the Austrics to Indian culture.", a: "Two contributions of the Austrics are the cultivation of rice and the making of cloth from cotton. They also gave India the use of sindoor and turmeric, molasses from sugarcane and the taming of elephants." },
+      { cat: "SA", num: "SA 4", q: "How does the geography of India play a role in creating cultural diversity of India?", a: "India's geography is very diverse. Areas with fertile land and good communication became economically and culturally advanced, while areas without these facilities gave their people a hard life and distinct ways of living. In this way, geographical diversity created cultural diversity." },
+      { cat: "SA", num: "SA 5", q: "Write the names of the four Samhitas of the Vedas.", a: "The four Samhitas of the Vedas are the Rigveda, Yajurveda, Samaveda and Atharvaveda." },
+      { cat: "SA", num: "SA 6", q: "What is written about religious tolerance in the 12th main stone carvings of Ashoka?", a: "The 12th main stone writing of Ashoka at Girnar (3rd century BC) says that no one should consider his own religion superior to others. People should follow a path of unity by acquiring the essence of other religions. It is the oldest witness of religious tolerance of Indian rulers." },
+      { cat: "SA", num: "SA 7", q: "What is multiculturalism?", a: "Multiculturalism refers to the respect that different groups of people of a country have for each other's cultural heritage and traditions." },
+      { cat: "SA", num: "SA 8", q: "What are the divisions in the ancient Indian culture?", a: "Ancient Indian culture is divided into (i) the Indus Valley (Sindhu) culture of about 4000 BC, (ii) the early-Vedic culture of 1500-1000 BC and (iii) the later-Vedic culture of 1000-600 BC." },
+      { cat: "SA", num: "SA 9", q: "Write names of two scientists in ancient India.", a: "Two scientists of ancient India were Aryabhatta and Barahmihir." },
+      { cat: "SA", num: "SA 10", q: "Write names of two medical books written in ancient India.", a: "Two medical books of ancient India are the Charaka (Sarak) Samhita and the Susruta Samhita." },
+      { cat: "SA", num: "SA 11", q: "Write names of two Moghul emperors who patronized arts.", a: "Akbar and Jahangir were two Mughal emperors who patronised arts." },
+      { cat: "SA", num: "SA 12", q: "Write names of two pictorial books written in 'Sanchipat' in Assam.", a: "Two pictorial books written on Sanchipat in Assam are Hastibidyarnava and Chitra Bhagawat." },
+      { cat: "SA", num: "SA 13", q: "Write the names of the two painters of Hastibidyarnava.", a: "The two painters of Hastibidyarnava were Dilbar and Dosai." },
+      { cat: "SA", num: "SA 14", q: "What is jhum cultivation?", a: "Jhum cultivation is the traditional shifting cultivation of the hill states of the North East, in which a forest patch is cleared and burnt for farming and then left for a new patch." },
+      { cat: "SA", num: "SA 15", q: "What is Zeng bihu?", a: "Zeng (Jeng) Bihu is a typical form of Bohag Bihu performed by the women of Upper Assam." },
+      { cat: "SA", num: "SA 16", q: "Write two divisions of Ojhapali.", a: "The two divisions of Ojapali are Byash Oja, in which stories of the Ramayana and Mahabharata are sung, and Sukannani Oja, in which a story is sung to appease Goddess Manasa." },
+      { cat: "SA", num: "SA 17", q: "Write names of two philosophers of ancient India.", a: "Two philosophers of ancient India were Kapil and Patanjali." },
+      { cat: "SA", num: "SA 18", q: "Write names of two histories written during the Ahom era.", a: "Two histories written during the Ahom era are the Deodhai history and the Tungkhungiya history." },
+      { cat: "SA", num: "SA 19", q: "Write the names of two homogenous festivals of Bihu celebrated in lower Assam.", a: "Two festivals homogenous to Bohag Bihu in lower Assam are Bhatheli (undivided Kamrup) and Baash Puja (Goalpara)." },
+      { cat: "SA", num: "SA 20", q: "Write names of two folk dances of Darrang.", a: "Two folk dances of Darrang are Deodhani and Bordhulia." },
+      { cat: "SA", num: "SA 21", q: "What are the main ethnic groups of India?", a: "The main ethnic groups of India are the Proto-Australoids, Negroids, Austrics, Dravidians (Mediterraneans), Mongoloids, Nordic Aryans and Western Brachycephalics." },
+      { cat: "SA", num: "SA 22", q: "Write three factors that create unity among cultural diversity in India.", a: "Three factors that create unity in India's diversity are (i) the multiculturalism of Hinduism, (ii) the political unity created by the empires of different ages and (iii) the religious and cultural generosity of rulers. The Ramayana and Mahabharata and cultural exchange among groups also unite the people." },
+      { cat: "SA", num: "SA 23", q: "What are the main divisions made for the Indian architectural setup?", a: "Ancient Indian stone temples have three architectural styles: Nagar in North India, Dravid in South India and Vesara between the Vindhya mountain and the Krishna river, which is a mixture of Nagar and Dravid." },
+      { cat: "SA", num: "SA 24", q: "Write names of three architectural setup of India which are declared as World Heritage Site by the UNESCO.", a: "Three architectural sites declared World Heritage Sites by UNESCO are the Taj Mahal, the Ajanta caves and the Sanchi Stupa." },
+      { cat: "SA", num: "SA 25", q: "What statues were mainly created in the field of Indian sculptures?", a: "Indian sculptors mainly created statues of Gautam Buddha, Mahavir, Hindu Gods and Goddesses, fairies and animals related to Buddhism." },
+      { cat: "SA", num: "SA 26", q: "What are the three main styles of Indian Sculptures?", a: "The three main styles of Indian sculpture are the Gandhara, Mathura and Amaravati styles." },
+      { cat: "SA", num: "SA 27", q: "Name three pictorial books of Moghul age.", a: "Three pictorial books of the Mughal age are the Padshahnama, Tutinama and Jahangirnama." },
+      { cat: "SA", num: "SA 28", q: "What are the six skills (sorangas) of paintings?", a: "The six skills (saranga) of painting are (1) shape, (2) measurement, (3) feelings-expressing techniques, (4) artistic presentation, (5) knowledge of similarity and (6) rule of using the brush." },
+      { cat: "SA", num: "SA 29", q: "Write about three places of India having ancient wall paintings.", a: "Three places with ancient wall paintings are the Ajanta caves (Maharashtra), the Bagh caves (Madhya Pradesh) and the Chittanavachal caves (Tamil Nadu). Their paintings show Buddhist, Jain and Hindu subjects, and the Ajanta paintings are world famous." },
+      { cat: "SA", num: "SA 30", q: "Write briefly on the culture of Yoga in India.", a: "Yoga is a traditional Indian culture and a gift to all humanity. Indians were experts in yoga even in the Indus Valley era, and it was widely practised in the Vedic era. Maharshi Patanjali standardised it in his book Yogasutra as a way of physical, mental and spiritual well-being. Its eight limbs (Astanga) are Yama, Niyama, Asana, Pranayama, Pratyahar, Dharana, Dhyan and Samadhi, and the UN declared 21 June as International Yoga Day." },
+      { cat: "SA", num: "SA 31", q: "By what names the first seven days of Rongali Bihu are commonly known?", a: "The first seven days of Rongali Bihu are commonly known as Garu Bihu, Manuh Bihu, Gosain Bihu, Kutum Bihu, Senehi Bihu, Mela Bihu and Chera Bihu." },
+      { cat: "SA", num: "SA 32", q: "What are the main subject matters of Kamrupi and Goalparia folk songs?", a: "Marriage songs (biya naam) and appeasing songs (nisukani geet) are among the popular Kamrupi and Goalparia folk songs. In general, Kamrupi songs deal with marriage, devotion and rural life, while Goalparia songs deal with love, separation and the life of mahouts and boatmen." },
+      { cat: "SA", num: "SA 33", q: "Name three books where the ancient names of Assam-Kamrup and Pragjyotishpur are mentioned.", a: "The ancient names Kamrup and Pragjyotishpur are mentioned in the Ramayana, Mahabharata and Kalika Purana." },
+
+      // LONG ANSWER (1-10)
+      { cat: "LA", num: "LA 1", q: "Write briefly on the source and development of multi-culturalism in India.", a: "Multiculturalism in India began with the Indus Valley civilization (about 4000 BC) and the Vedic culture (about 1500 BC). Many ethnic groups, such as the Proto-Australoids, Austrics, Dravidians, Mongoloids and Nordic Aryans, settled in India and blended their customs, beliefs and languages. Religious tolerance of rulers like Ashoka and the later arrival of Greeks, Turks, Mughals and Europeans enriched this blending. Mutual respect for each other's heritage gave India its unity in diversity." },
+      { cat: "LA", num: "LA 2", q: "The soul of Indian culture and civilization is regarded to be existed in the Sanskrit literature of ancient India- discuss the meaning of the sentence.", a: "Ancient Sanskrit literature preserves India's thoughts, values and knowledge, so it is called the soul of Indian culture. (i) The Vedas, Upanishads, epics, Gita and Puranas shaped religion and philosophy. (ii) The Arthashastra, Charaka and Susruta Samhita and the works of Aryabhatta show knowledge of politics, medicine and science. (iii) Messages like 'Satyameva Jayate' and 'Ahimsa param dharma' became the base of the Indian value system. Translated into other Indian languages, these works brought cultural unity." },
+      { cat: "LA", num: "LA 3", q: "Write about religious traditions in India.", a: "India's religious tradition is based on tolerance, co-existence and assimilation. The Indus Valley people worshipped many deities, while the Vedic system also believed in one supreme power. Hindus, Buddhists and Jains lived without conflict, and Emperor Ashoka urged respect for all religions. Later, Christianity, Islam and Judaism entered India, and many local ethnic faiths are also practised. Spirituality influences Indian art, literature, music, festivals and lifestyle." },
+      { cat: "LA", num: "LA 4", q: "Write how the common and separate identity of the North-East is developed.", a: "The common identity of the North-East comes from its unique geography: the Brahmaputra and Barak valleys lie in the middle, the other states lie around them, and Bhutan, China, Myanmar and Bangladesh surround the region. Kingdoms were linked through marriages, military help, messengers (dut) and barter, and the Government formed the North Eastern Council. The separate identity comes from each state's own tribes, languages, festivals and political history, such as the Hornbill festival of Nagaland and Chapchar Kut of Mizoram." },
+      { cat: "LA", num: "LA 5", q: "Write briefly about the religious environment in the North-East.", a: "The North-East has a mixed religious environment. Hinduism took root in Assam, Manipur and Tripura in ancient times, and the Manipuris follow Chaitanya's Vaishnavism. During British rule, missionaries spread Christianity in the hill states; in Meghalaya more than 70 percent of the people are Christians, and in Mizoram the majority. Islam, Buddhism and Sikhism are also followed in Assam. Many tribes still follow Animist traditions, such as the worship of Doney Polo (Sun and Moon) in Arunachal Pradesh." },
+      { cat: "LA", num: "LA 6", q: "Assam has a mixed culture due to assimilation of Aryan and non Aryan cultures- discuss briefly this aspect.", a: "Different groups of people came to Assam as traders, pilgrims and invaders, and some stayed back. Through cultural assimilation, the Arya and Anarya cultures blended into a mixed Assamese culture. Even the old names show this mixture: Pragjyotishpur and Kamrup are Sanskrit words linked to Hindu mythology, but Banikanta Kakati believed that they came from Austric words. The name Assam is said to come from 'a-cham' (Ahom) and 'ha-chom' (Bodo)." },
+      { cat: "LA", num: "LA 7", q: "Write briefly on the heritage of paintings in Assam.", a: "Painting in Assam took proper shape from the 17th century under the patronage of kings, and pictorial books developed in the satras. The pictures were drawn on Sanchipat with natural colours, mostly red, green, yellow and black. Famous pictorial books include Hastibidyarnava, Ananda Lahari, Chitra Bhagawat and Geet Govinda. Hastibidyarnava, written by Sukumar Borkaith and illustrated by Dilbar and Dosai, has many pictures of elephants." },
+      { cat: "LA", num: "LA 8", q: "Write about religious unity and diversity in Assam.", a: "Most people of Assam are Hindus (Sakta, Shaiva, Vaishnav and Sourya cults); the Kamakhya temple is world famous and many follow Neo-Vaishnavism. Islam reached Assam in the 13th century, Poa Macca of Hajo is a holy place, and Ajan Peer's Zikir and Zari are popular songs. Descendants of Sikh soldiers became Assamese by culture, and Tai Phake, Khamti and other eastern tribes follow Buddhism. The Ahom kings had a secular outlook and patronised the places of worship of all religions." },
+      { cat: "LA", num: "LA 9", q: "Why the cultural diversity, assimilation and change are taking place more rapidly in Assam than the other states of the region?", a: "Assam has the most varied cultural traditions among the North-East states. Its fertile Brahmaputra valley and rich natural resources attracted many people. Assam was connected with China by the Silk Route, and groups came as traders, pilgrims and invaders, and some stayed back. As the neighbouring states are all hilly, Assam is used by them as the central place for transport connection. This constant contact and mixing made cultural diversity, assimilation and change faster in Assam." },
+      { cat: "LA", num: "LA 10", q: "Really the society is like a book for studying the folk culture - provide your views on this issue.", a: "Folk culture is the natural feeling and expression of a society, and people acquire it without any formal training. It can be understood only by carefully observing the activities and behaviour of common people, so the society itself is like a book for studying it. In Assam, Bihu, folk songs, Ojapali and other folk dances, food, dress and customs of every tribe reflect its rich heritage. Hence, the statement is true." },
+
+      // SHORT NOTES (1-10)
+      { cat: "SN", num: "Short Note 1", q: "Sculptures of ancient India", a: "Indian sculpture reached its glory in ancient days, from the Indus Valley civilization onwards, using soil, stone, bronze, copper, silver and gold. Statues of Buddha, Mahavir, Hindu deities and animals (as on the Ashoka Pillars) were made. The three main styles are the Gandhara style (North-West Pakistan and East Afghanistan, with Greek-Roman influence), the Mathura style (peak in the Gupta era) and the Amaravati style (patronised by the Satavahanas). Sculpture declined in the medieval period." },
+      { cat: "SN", num: "Short Note 2", q: "Indian paintings", a: "Ancient Indian paintings are of two types: big wall paintings and smaller paintings. The wall paintings of Ajanta, Bagh and other caves show Buddhist, Jain and Hindu subjects, and Ajanta is world famous. From about the 10th century, smaller paintings were made on Sanchipat and silk. They follow the six skills (saranga) and use natural colours. In the Mughal era, Akbar, Jahangir and Shah Jahan patronised pictorial books like the Padshahnama and Jahangirnama." },
+      { cat: "SN", num: "Short Note 3", q: "Traditions of songs and dances in India", a: "The Sam Veda slokas were sung by priests called Udgata, and the Guru-Sishya tradition keeps classical music alive. Important instruments include the sitar, tabla, flute, beena and shehnai. Bharat Muni's Natyashastra (about 6000 slokas) outlined the rules of drama, music and dance. Eight dances are recognised as classical: Kathakali, Mohiniyattam, Bharatnatyam, Kuchipudi, Odissi, Kathak, Manipuri and Satriya (Assam)." },
+      { cat: "SN", num: "Short Note 4", q: "Sculptures of Assam", a: "Assam has many sculptures, mainly on its temples, which are either two-dimensional wall figures or three-dimensional statues. They were made of stone, gold, silver, copper, wood and ivory, and mostly show Shiva, Vishnu, Ganesha and Surya, along with lions, elephants and horses. Notable sites are Da-Parbatia (Tezpur), Bamuni Pahar, Madan Kamdev, Surya Pahar and Numaligarh. The Da-Parbatia sculptures were made in the 6th century under Gupta influence." },
+      { cat: "SN", num: "Short Note 5", q: "Architectures of Assam", a: "Most old architecture of Assam was built in the medieval period under the Ahom and Koch kings. Famous Ahom structures are the Rong Ghar (boat-shaped roof, built to enjoy Bihu), the multi-storied Talatal Ghar (begun by Rudra Singha and completed by Rajeshwar Singha), the Kareng Ghar and temples like Kamakhya, Shiva Doul and Umananda in Nagara or Vesara style. The stone bridges at Namdang, Darika and Dinjoy are still in use, and bricks were joined with a mix of eggs, rice (bora) and catfish." },
+      { cat: "SN", num: "Short Note 6", q: "Vaishnavite literature of Assam", a: "The Vaishnavite movement of Sankardeva and Madhabdeva in the 15th century influenced Assamese literature in all aspects, with themes from the Ramayana, Mahabharata and Puranas. Popular works are Sankardeva's Kirtan, Madhabdeva's Namghosha, the Borgeets and the Ankiya Naats such as Kaliya Daman and Patniprasad, performed at Namghars and Satras. Bhattadeva later introduced Assamese prose with Katha Geeta." },
+      { cat: "SN", num: "Short Note 7", q: "Folk songs of Assam", a: "Assam has a rich tradition of folk songs sung on different occasions. Popular ones are marriage songs (biya naam), appeasing songs (nisukani geet), Kamrupi and Goalparia songs, Aainam, Dhainaam, Dotara songs, Nangeli geet and Chiyageet. Khagen Mahanta, Rameswar Pathak and Pratima Pande Baruah received Sangeet Natak Akademi awards, and Pratima Pande Baruah also received the Padma Shri." },
+      { cat: "SN", num: "Short Note 8", q: "Religious unity in Assam", a: "Assam shows religious unity amid diversity, as Hindus, Muslims, Christians, Buddhists, Jains and Sikhs live together. The Neo-Vaishnavite movement drew many people into one faith, and Ajan Peer's Zikir and Zari are loved by all. Kamakhya and Poa Macca (Hajo) are holy places. Descendants of Sikh soldiers became Assamese by culture, and the secular Ahom kings patronised the places of worship of all religions." },
+      { cat: "SN", num: "Short Note 9", q: "Historical literature of Assam", a: "The histories written under the patronage of the Ahom kings enriched Assamese literature. They were first written in the Ahoms' own language, and from the 16th century also in Assamese. During British rule, many were restored, preserved and printed, such as the Deodhai, Tungkhungiya, Kachari, Jayantiya, Tripura, Padya and Padshyah histories. The histories of the Changrung Phukan's activities are also important." },
+      { cat: "SN", num: "Short Note 10", q: "Bihu festival", a: "Bihu is the community festival of Assam and has three forms: Bohag (Rangali) in Bohag, Kati (Kongali) in Kartik and Magh (Bhogali) in Magh. Bohag Bihu begins with Garu Bihu and Manuh Bihu, with Bihu naam (Huchari) and Bihu dance. Kati Bihu is marked by fasting and by lamps lit under Tulsi and in paddy fields. Magh Bihu is marked by the Uruka feast and the burning of the meji. All tribes celebrate it in their own style." }
+    ];
+
+    const list = document.getElementById("list");
+    const search = document.getElementById("search");
+    let activeCat = "ALL";
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const items = notesData.filter(item =>
+        (activeCat === "ALL" || item.cat === activeCat) &&
+        (item.q.toLowerCase().includes(q) || item.a.toLowerCase().includes(q) || item.num.toLowerCase().includes(q))
+      );
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">No matching questions found.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <article class="qa-card">
+          <div class="qa-meta">${item.num}</div>
+          <div class="question">${item.q}</div>
+          <div class="answer">${item.a}</div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", e => {
+      if (!e.target.classList.contains("tab")) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      e.target.classList.add("active");
+      activeCat = e.target.dataset.cat;
+      render();
+    });
+
+    search.addEventListener("input", render);
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

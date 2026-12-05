@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Saidul Laskar | Class X Study Notes</title>
+  <title>Saidul Laskar | Study Notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #070b14;
-      --surface: #0f172a;
+      --panel: #0f172a;
+      --card: #162033;
       --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --emerald: #10b981;
+      --accent: #38bdf8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
     }
 
     * {
@@ -24,249 +26,509 @@
       padding: 0;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 64px;
-      line-height: 1.6;
+      padding: 20px 14px 64px;
+      line-height: 1.55;
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
-    .hero {
-      background: var(--surface);
+    /* Top Profile + Search Bar */
+    .top-box {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 18px;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
-      gap: 20px;
-      margin-bottom: 22px;
-    }
-
-    .photo-box {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .photo-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--cyan);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.4rem, 3vw, 1.85rem);
-      font-weight: 800;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 4px;
-    }
-
-    .bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       justify-content: space-between;
-      align-items: center;
+      gap: 18px;
       margin-bottom: 18px;
     }
 
-    .info {
-      font-size: 0.86rem;
-      color: var(--muted);
+    .profile-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
     }
 
-    .search {
-      background: var(--surface);
+    .avatar-circle {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--card);
+      flex-shrink: 0;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .avatar-shield {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      z-index: 2;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--accent);
+    }
+
+    .role-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .top-box h1 {
+      font-size: clamp(1.3rem, 2.8vw, 1.75rem);
+      font-weight: 800;
+    }
+
+    .top-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .search-box {
+      width: 270px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
-      width: 240px;
+      font-size: 0.9rem;
       outline: none;
     }
 
-    .search:focus {
-      border-color: var(--cyan);
+    .search-box input:focus {
+      border-color: var(--accent);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
+    /* Folder Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
-    .card {
-      background: var(--surface);
+    .pill-btn {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Big Folder Section */
+    .folder-block {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .folder-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .folder-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .big-folder-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .folder-head h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .folder-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .folder-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Responsive Cards Grid (PC: 3 cols, Tablet: 2 cols, Mobile: 1 col) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .note-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      gap: 14px;
     }
 
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--cyan);
+    .note-item:hover {
+      border-color: var(--accent);
     }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
+    .path-line {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 5px;
+      word-break: break-word;
+    }
+
+    .note-item h3 {
+      font-size: 1rem;
       font-weight: 700;
-      text-transform: uppercase;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      line-height: 1.38;
     }
 
-    .card h2 {
-      font-size: 1.06rem;
-      font-weight: 700;
-    }
-
-    .card p {
-      font-size: 0.84rem;
+    .note-item p {
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
-    .btn {
+    .go-btn {
       display: block;
       text-align: center;
       text-decoration: none;
-      background: var(--cyan);
-      color: #04101c;
+      background: var(--accent);
+      color: #04101a;
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 10px 14px;
-      border-radius: 10px;
+      font-size: 0.84rem;
+      padding: 9px 12px;
+      border-radius: 9px;
     }
 
-    .btn:hover {
-      opacity: 0.92;
+    .empty-msg {
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 32px 18px;
+      text-align: center;
+      color: var(--muted);
     }
 
     footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.8rem;
-      margin-top: 44px;
+      margin-top: 38px;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+      }
+      .profile-left {
+        flex-direction: column;
+        text-align: center;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media print {
       body { display: none !important; }
     }
-
-    @media (max-width: 580px) {
-      .hero { flex-direction: column; text-align: center; }
-      .search { width: 100%; }
-    }
   </style>
 </head>
-<body oncontextmenu="return false;">
+<body oncontextmenu="return false;" ondragstart="return false;">
   <div class="wrap">
-    <header class="hero">
-      <div class="photo-box">
-        <iframe src="./photo.html" title="Saidul Laskar"></iframe>
+    <header class="top-box">
+      <div class="profile-left">
+        <div class="avatar-circle" id="avatarCircle">
+          <img src="./profile.jpg" alt="Saidul Laskar" id="mainPhoto" />
+          <div class="avatar-shield" aria-hidden="true"></div>
+        </div>
+        <div>
+          <div class="role-tag">Class X Study Portal</div>
+          <h1>Saidul Laskar</h1>
+          <p>Subject folders &amp; chapter notes for Mobile &amp; PC.</p>
+        </div>
       </div>
-      <div>
-        <span class="badge">Class X (SEBA) &bull; Study Notes</span>
-        <h1>Saidul Laskar</h1>
-        <p>Select any chapter below to open its notes webpage.</p>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search folder or chapter..." />
       </div>
     </header>
 
-    <div class="bar">
-      <div class="info" id="countText">1 Chapter Available</div>
-      <input type="text" class="search" id="searchInput" placeholder="Search chapter..." />
-    </div>
-
-    <main class="grid" id="grid"></main>
+    <div class="filter-row" id="filterRow"></div>
+    <main id="foldersContainer"><div class="empty-msg">Loading folders &amp; notes...</div></main>
 
     <footer>
-      &copy; 2026 Saidul Laskar &bull; View-Only Notes
+      &copy; 2026 Saidul Laskar &bull; View-Only Study Notes
     </footer>
   </div>
 
   <script>
-    // Future mein naya chapter add karna ho toh bas is list mein ek naya item add karein
-    const pages = [
-      {
-        subject: "History",
-        title: "Cultural Heritage of India and North East Region",
-        summary: "83 Q&As: Very Short, Short Answer, Long Answer & Short Notes.",
-        url: "notes/cultural-heritage.html"
-      }
+    const GITHUB_USER = "kl733993-cmyk";
+    const REPO_NAME = "notes-by-saidul";
+    const BRANCHES = ["main", "master"];
+    const NOTES_ROOT = "notes";
+
+    // Agar koi naya folder/file banaya ho aur instant dikhana ho, ya API block ho, toh yahan bhi add kar sakte hain:
+    // Example: { path: "notes/sst/history/cultural-heritage.html", title: "Cultural Heritage of India and North East Region" }
+    const EXTRA_NOTES = [
+      { path: "notes/cultural-heritage.html", title: "Cultural Heritage of India and North East Region" }
     ];
 
-    const grid = document.getElementById("grid");
+    const mainPhoto = document.getElementById("mainPhoto");
+    const avatarCircle = document.getElementById("avatarCircle");
+    const foldersContainer = document.getElementById("foldersContainer");
+    const filterRow = document.getElementById("filterRow");
     const searchInput = document.getElementById("searchInput");
-    const countText = document.getElementById("countText");
 
-    function render() {
-      const q = searchInput.value.trim().toLowerCase();
-      const filtered = pages.filter(
-        (p) => p.title.toLowerCase().includes(q) || p.subject.toLowerCase().includes(q)
-      );
+    mainPhoto.addEventListener("error", () => {
+      avatarCircle.innerHTML = `<div class="avatar-fallback">SL</div><div class="avatar-shield"></div>`;
+    });
 
-      countText.textContent = `${filtered.length} Chapter${filtered.length === 1 ? "" : "s"} Available`;
+    let allItems = [];
+    let currentFolder = "ALL";
 
-      if (!filtered.length) {
-        grid.innerHTML = `<p style="color:var(--muted);">Koi chapter nahi mila.</p>`;
-        return;
+    function formatLabel(str) {
+      return decodeURIComponent(str)
+        .replace(/\.html$/i, "")
+        .replace(/[-_]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/\b\w/g, (ch) => ch.toUpperCase());
+    }
+
+    function parseNotePath(filePath, customTitle = "") {
+      const cleanPath = filePath.replace(/^\/+/, "");
+      const parts = cleanPath.split("/").filter(Boolean);
+      const fileName = parts[parts.length - 1] || "chapter.html";
+      const insideNotes = parts[0] === NOTES_ROOT ? parts.slice(1, -1) : parts.slice(0, -1);
+
+      const folderLabel = insideNotes.length
+        ? insideNotes.map(formatLabel).join(" / ")
+        : "General Notes";
+
+      const breadcrumb = insideNotes.length
+        ? ["Notes", ...insideNotes.map(formatLabel)].join(" › ")
+        : "Notes";
+
+      return {
+        path: cleanPath,
+        title: customTitle || formatLabel(fileName),
+        folderLabel,
+        breadcrumb,
+        folderPathText: parts.slice(0, -1).join("/") || NOTES_ROOT
+      };
+    }
+
+    async function fetchRepoHtmlFiles() {
+      for (const branch of BRANCHES) {
+        try {
+          const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${REPO_NAME}/git/trees/${branch}?recursive=1`;
+          const res = await fetch(apiUrl, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (!Array.isArray(data.tree)) continue;
+
+          return data.tree
+            .filter(
+              (node) =>
+                node.type === "blob" &&
+                node.path.startsWith(`${NOTES_ROOT}/`) &&
+                node.path.toLowerCase().endsWith(".html")
+            )
+            .map((node) => parseNotePath(node.path));
+        } catch {
+          // try next branch
+        }
       }
+      return [];
+    }
 
-      grid.innerHTML = filtered
-        .map(
-          (p) => `
-          <article class="card">
-            <div>
-              <span class="tag">${p.subject}</span>
-              <h2>${p.title}</h2>
-              <p>${p.summary}</p>
-            </div>
-            <a class="btn" href="${p.url}">Open Notes &rarr;</a>
-          </article>
-        `
-        )
+    function mergeNotes(repoNotes) {
+      const map = new Map();
+      for (const item of repoNotes) {
+        map.set(item.path.toLowerCase(), item);
+      }
+      for (const extra of EXTRA_NOTES) {
+        const parsed = parseNotePath(extra.path, extra.title);
+        if (!map.has(parsed.path.toLowerCase())) {
+          map.set(parsed.path.toLowerCase(), parsed);
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function renderFilters() {
+      const folders = ["ALL", ...new Set(allItems.map((i) => i.folderLabel))];
+      filterRow.innerHTML = folders
+        .map((folder) => {
+          const label = folder === "ALL" ? "All Folders" : folder;
+          const active = currentFolder === folder ? "active" : "";
+          return `<button type="button" class="pill-btn ${active}" data-folder="${encodeURIComponent(folder)}">${label}</button>`;
+        })
         .join("");
     }
 
-    searchInput.addEventListener("input", render);
+    function renderFolders() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = allItems.filter((item) => {
+        const folderOk = currentFolder === "ALL" || item.folderLabel === currentFolder;
+        const searchOk =
+          !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.folderLabel.toLowerCase().includes(query) ||
+          item.breadcrumb.toLowerCase().includes(query);
+        return folderOk && searchOk;
+      });
+
+      if (!filtered.length) {
+        foldersContainer.innerHTML = `<div class="empty-msg">Koi folder ya chapter nahi mila.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      for (const item of filtered) {
+        if (!grouped.has(item.folderLabel)) grouped.set(item.folderLabel, []);
+        grouped.get(item.folderLabel).push(item);
+      }
+
+      foldersContainer.innerHTML = Array.from(grouped.entries())
+        .map(([folderName, chapters]) => {
+          const badgeChar = folderName.charAt(0).toUpperCase() || "N";
+          const cards = chapters
+            .map(
+              (ch) => `
+              <article class="note-item">
+                <div>
+                  <div class="path-line">${ch.breadcrumb}</div>
+                  <h3>${ch.title}</h3>
+                  <p>Study notes &bull; View-only mode</p>
+                </div>
+                <a class="go-btn" href="./${ch.path}">Open Chapter &rarr;</a>
+              </article>
+            `
+            )
+            .join("");
+
+          return `
+            <section class="folder-block">
+              <div class="folder-head">
+                <div class="folder-title-wrap">
+                  <div class="big-folder-badge">${badgeChar}</div>
+                  <div>
+                    <h2>${folderName}</h2>
+                    <div class="folder-sub">${chapters[0].folderPathText}</div>
+                  </div>
+                </div>
+                <span class="folder-pill">${chapters.length} Chapter${chapters.length === 1 ? "" : "s"}</span>
+              </div>
+              <div class="cards-grid">${cards}</div>
+            </section>
+          `;
+        })
+        .join("");
+    }
+
+    filterRow.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      currentFolder = decodeURIComponent(btn.dataset.folder);
+      renderFilters();
+      renderFolders();
+    });
+
+    searchInput.addEventListener("input", renderFolders);
 
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && ["c", "u", "s", "p"].includes(e.key.toLowerCase())) {
@@ -274,7 +536,12 @@
       }
     });
 
-    render();
+    (async function start() {
+      const repoNotes = await fetchRepoHtmlFiles();
+      allItems = mergeNotes(repoNotes);
+      renderFilters();
+      renderFolders();
+    })();
   </script>
 </body>
 </html>

@@ -144,7 +144,7 @@ img,video{-webkit-user-drag:none}
 </div></header>
 <div class="wrap">
   <section class="hero">
-    <h1><span class="l">Study smarter with</span><span class="l"><span class="word" id="word">Maths</span> notes.</span></h1>
+    <h1><span class="l">Study smarter with</span><span class="l"><span class="word" id="word">Mathematics</span> notes.</span></h1>
     <p>Chapter pages, PDFs, photos and videos, all in one place. Pick a folder or search for a topic.</p>
     <label class="search" id="sbox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -292,7 +292,7 @@ const pi=$("#pimg"),hideIni=()=>$("#ini").style.display="none";
 pi.addEventListener("error",()=>pi.remove());pi.addEventListener("load",hideIni);if(pi.complete&&pi.naturalWidth)hideIni();
 
 /* rotating hero word */
-const words=["Maths","Science","History","Geography","English","Civics"];let wi=0;const w=$("#word");
+const words=["Mathematics","Science","Social Science","English","Bengali","Computer Science];let wi=0;const w=$("#word");
 setInterval(()=>{wi=(wi+1)%words.length;w.classList.remove("swap");void w.offsetWidth;w.textContent=words[wi];w.classList.add("swap")},2600);
 
 /* living constellation background */

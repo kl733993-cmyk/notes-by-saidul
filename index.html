@@ -19,7 +19,7 @@ main{max-width:1180px;margin:auto;padding:26px 22px 100px}.hero{background:radia
 .page{display:none}.page.active{display:block}.back{border:0;background:#e9edfa;color:#435078;border-radius:12px;padding:10px 14px;font-weight:800;margin:2px 0 18px}.crumb{font-size:12px;color:var(--muted);margin:0 0 7px}.page-title{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
 .item-list{display:grid;gap:11px}.item{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 15px;display:flex;align-items:center;gap:13px;min-width:0}.fileicon{width:43px;height:43px;flex:none;border-radius:13px;background:#edf0ff;color:#526dff;display:grid;place-items:center;font-size:19px}.item-info{min-width:0;flex:1}.item-info strong{display:block;font-size:13px;overflow-wrap:anywhere}.item-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.openbtn{border:0;background:#17264d;color:white;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:800;white-space:nowrap}
 .empty,.loading{padding:35px 18px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d9deeb;border-radius:18px;font-size:13px}.spinner{width:34px;height:34px;border:3px solid #e4e8f4;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
-.reader{position:fixed;inset:0;background:#101522;z-index:50;display:none;flex-direction:column}.reader.show{display:flex}.readerbar{height:58px;background:#18213a;color:white;display:flex;align-items:center;gap:12px;padding:0 14px;flex:none}.readerbar strong{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.readerbar button{border:0;background:#303d5c;color:white;border-radius:10px;padding:9px 12px;font-weight:800}.reader iframe{border:0;background:#303030;width:100%;height:100%;flex:1}.reader-note{color:#cbd3e7;font-size:11px;padding:7px 14px;background:#202b45}
+body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset:0;width:100%;height:100%;height:100dvh;background:#111827;z-index:9999;display:none;flex-direction:column;overflow:hidden;overscroll-behavior:contain}.reader.show{display:flex}.readerbar{min-height:56px;background:#111b34;color:white;display:flex;align-items:center;gap:9px;padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top));flex:none;border-bottom:1px solid #ffffff16}.readerbar strong{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.readerbar button{border:0;background:#2b3a5c;color:white;border-radius:11px;min-width:38px;min-height:38px;padding:8px 10px;font-weight:800}.reader-tools{display:flex;gap:6px;align-items:center}.reader-tools button{min-width:38px}.reader-stage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 8px 35px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#252b38}.pdf-page{display:block;background:white;max-width:100%;height:auto;box-shadow:0 3px 15px #0005}.reader-frame{border:0;background:#303030;width:100%;height:100%;flex:1;display:none}.reader-progress{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111827ed;color:#fff;gap:13px}.progress-ring{width:88px;height:88px;position:relative}.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.progress-ring circle{fill:none;stroke-width:7}.progress-ring .track{stroke:#34415e}.progress-ring .value{stroke:#8294ff;stroke-linecap:round;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .2s}.progress-number{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.progress-label{font-size:12px;color:#d3dbef}.reader-error{color:#fff;text-align:center;padding:28px;max-width:420px;line-height:1.6}.reader-error button{margin-top:12px;border:0;background:#526dff;color:white;border-radius:10px;padding:11px 16px;font-weight:800}.reader-note{display:none}
 .bottomnav{display:none}.footer{text-align:center;color:#929bb0;font-size:11px;padding:30px 0 8px}
 @media(max-width:760px){.topbar{height:62px;padding:0 17px}.brandmark{width:37px;height:37px}.status{font-size:10px;padding:8px 10px}main{padding:17px 15px 100px}.hero{border-radius:23px;padding:27px 22px 24px}.hero p{font-size:13px}.section-head{margin-top:27px}.section-head h2{font-size:19px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.subject{min-height:145px;padding:15px;border-radius:18px}.subject h3{font-size:14px;margin-top:13px}.subject p{font-size:11px}.subject-icon{width:39px;height:39px}.bottomnav{position:fixed;bottom:0;left:0;right:0;height:67px;padding:7px 20px calc(7px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30}.bottomnav button{border:0;background:none;color:#8490a9;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:65px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:#526dff}.item{padding:12px}.openbtn{padding:10px 11px}.page-title{font-size:24px}.footer{padding-bottom:10px}}
 @media(min-width:761px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -59,12 +59,17 @@ main{max-width:1180px;margin:auto;padding:26px 22px 100px}.hero{background:radia
   <button id="subjectsNav"><span>▦</span>Subjects</button>
   <button id="searchNav"><span>⌕</span>Search</button>
 </nav>
-<div class="reader" id="reader">
-  <div class="readerbar"><button id="closeReader">✕</button><strong id="readerTitle">Reading note</strong><button id="openExternal">↗</button></div>
-  <div class="reader-note">If a document does not display in the in-app viewer, use ↗ to open it in your browser.</div>
-  <iframe id="readerFrame" title="Study note viewer" allow="fullscreen"></iframe>
+<div class="reader" id="reader" aria-label="Full-screen notes reader">
+  <div class="readerbar">
+    <button id="closeReader" aria-label="Close reader">✕</button>
+    <strong id="readerTitle">Reading note</strong>
+    <div class="reader-tools"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fullscreenBtn" aria-label="Toggle full screen">⛶</button></div>
+  </div>
+  <div class="reader-stage" id="readerStage"><div class="reader-progress" id="readerProgress"><div class="progress-ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"></circle><circle class="value" id="progressArc" cx="50" cy="50" r="40"></circle></svg><div class="progress-number" id="progressNumber">0%</div></div><div class="progress-label" id="progressLabel">Preparing your notes…</div></div></div>
+  <iframe class="reader-frame" id="readerFrame" title="Document preview" allow="fullscreen"></iframe>
 </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 /* Notes by Saidul — update these values if your GitHub repository changes. */
 const CONFIG={owner:"kl733993-cmyk",repo:"notes-by-saidul",branch:"main",fallbackBranch:"master",root:"library/Notes"};
@@ -140,18 +145,70 @@ function openFolder(path,name){
  $("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase()+"  /  "+name.toUpperCase();
  $("browseTitle").textContent=name;showItems(items,name);
 }
-function openFile(path,name){
- lastOpened=rawUrl(path);$("readerTitle").textContent=name;$("readerFrame").src=lastOpened;$("reader").classList.add("show");
+let pdfDocument=null,pdfScale=1,pdfRenderToken=0;
+function setReaderProgress(percent,label){
+ const p=Math.max(0,Math.min(100,percent));
+ $("progressNumber").textContent=Math.round(p)+"%";
+ $("progressArc").style.strokeDashoffset=String(251.2-(251.2*p/100));
+ $("progressLabel").textContent=label||"Loading notes…";
 }
+function showReaderError(message){
+ $("readerProgress").innerHTML='<div class="reader-error">'+escapeHtml(message)+'<br><button id="retryReader">Try again</button></div>';
+ $("retryReader").addEventListener("click",()=>{if(lastOpened)loadPdf(lastOpened)});
+}
+async function loadPdf(url){
+ const token=++pdfRenderToken;pdfDocument=null;
+ $("readerFrame").style.display="none";$("readerStage").style.display="flex";
+ $("readerStage").innerHTML='<div class="reader-progress" id="readerProgress"><div class="progress-ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"></circle><circle class="value" id="progressArc" cx="50" cy="50" r="40"></circle></svg><div class="progress-number" id="progressNumber">0%</div></div><div class="progress-label" id="progressLabel">Loading PDF…</div></div>';
+ try{
+  if(!window.pdfjsLib)throw Error("The PDF reader could not load. Check your internet connection and try again.");
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const task=pdfjsLib.getDocument({url,withCredentials:false});
+  task.onProgress=({loaded,total})=>{if(token===pdfRenderToken&&total)setReaderProgress(loaded/total*35,"Downloading PDF…")};
+  pdfDocument=await task.promise;if(token!==pdfRenderToken)return;
+  const total=pdfDocument.numPages;
+  for(let pageNo=1;pageNo<=total;pageNo++){
+   if(token!==pdfRenderToken)return;
+   const page=await pdfDocument.getPage(pageNo);
+   const stageWidth=Math.max(280,$("readerStage").clientWidth-18);
+   const base=page.getViewport({scale:1});
+   const scale=Math.min(2.4,Math.max(.55,(stageWidth/base.width)*pdfScale));
+   const viewport=page.getViewport({scale});
+   const canvas=document.createElement("canvas");canvas.className="pdf-page";canvas.setAttribute("aria-label","PDF page "+pageNo);
+   const ctx=canvas.getContext("2d",{alpha:false});
+   const dpr=Math.min(window.devicePixelRatio||1,2);
+   canvas.width=Math.floor(viewport.width*dpr);canvas.height=Math.floor(viewport.height*dpr);
+   canvas.style.width=Math.floor(viewport.width)+"px";canvas.style.height=Math.floor(viewport.height)+"px";
+   $("readerStage").appendChild(canvas);
+   await page.render({canvasContext:ctx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;
+   setReaderProgress(35+(pageNo/total*65),`Rendering page ${pageNo} of ${total}…`);
+  }
+  if(token===pdfRenderToken){$("readerProgress").remove();$("readerStage").scrollTop=0;}
+ }catch(err){if(token===pdfRenderToken)showReaderError(err&&err.message?err.message:"Unable to display this PDF.")}
+}
+function openFile(path,name){
+ lastOpened=rawUrl(path);pdfScale=1;$("readerTitle").textContent=name;$("reader").classList.add("show");document.body.classList.add("reader-open");
+ const ext=name.split(".").pop().toLowerCase();
+ if(ext==="pdf")loadPdf(lastOpened);
+ else{$("readerStage").style.display="none";$("readerFrame").style.display="block";$("readerFrame").src=lastOpened;}
+ const el=$("reader");if(el.requestFullscreen){el.requestFullscreen().catch(()=>{});} 
+}
+function closeReader(){pdfRenderToken++;$("reader").classList.remove("show");document.body.classList.remove("reader-open");$("readerFrame").src="about:blank";$("readerStage").innerHTML="";if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}
+function changeZoom(delta){if(!pdfDocument)return;pdfScale=Math.max(.65,Math.min(2.2,pdfScale+delta));const currentUrl=lastOpened;loadPdf(currentUrl)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function goHome(){$("browsePage").classList.remove("active");$("homePage").classList.add("active");$("homeNav").classList.add("active");$("subjectsNav").classList.remove("active")}
 $("backBtn").addEventListener("click",goHome);
-$("closeReader").addEventListener("click",()=>{$("reader").classList.remove("show");$("readerFrame").src="about:blank"});
-$("openExternal").addEventListener("click",()=>{if(lastOpened)window.open(lastOpened,"_blank","noopener")});
+$("closeReader").addEventListener("click",closeReader);
+$("zoomIn").addEventListener("click",()=>changeZoom(.15));
+$("zoomOut").addEventListener("click",()=>changeZoom(-.15));
+$("fullscreenBtn").addEventListener("click",()=>{const el=$("reader");if(!document.fullscreenElement&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});else if(document.exitFullscreen)document.exitFullscreen().catch(()=>{});});
 $("searchInput").addEventListener("input",e=>renderSubjects(e.target.value));
 $("homeNav").addEventListener("click",goHome);
 $("subjectsNav").addEventListener("click",()=>{goHome();$("searchInput").scrollIntoView({behavior:"smooth",block:"center"})});
 $("searchNav").addEventListener("click",()=>{$("searchInput").focus();$("searchInput").scrollIntoView({behavior:"smooth",block:"center"})});
+document.addEventListener("contextmenu",e=>{if($("reader").classList.contains("show"))e.preventDefault()});
+document.addEventListener("copy",e=>{if($("reader").classList.contains("show"))e.preventDefault()});
+document.addEventListener("selectstart",e=>{if($("reader").classList.contains("show"))e.preventDefault()});
 loadTree();
 </script>
 </body>

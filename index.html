@@ -1,592 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fc">
-  <meta name="description" content="Class X notes, PDFs, photos and videos by Saidul Laskar.">
-  <title>Notes by Saidul · Class X</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg:#f6f7fc; --surface:#fff; --surface-2:#f0f1fa; --text:#17182b;
-      --muted:#74788f; --line:#e8e9f2; --accent:#594ce5; --accent-2:#8176f5;
-      --accent-soft:#eeecff; --shadow:0 12px 34px rgba(31,35,85,.07);
-      --radius:20px; --font-head:"Plus Jakarta Sans",system-ui,sans-serif;
-      --font-body:"DM Sans",system-ui,sans-serif;
-    }
-    [data-theme="dark"] {
-      color-scheme:dark;
-      --bg:#0c1020; --surface:#141a2d; --surface-2:#1b2340; --text:#f1f2ff;
-      --muted:#a0a8c3; --line:#28314d; --accent:#a39aff; --accent-2:#8277f5;
-      --accent-soft:#28264d; --shadow:0 14px 38px rgba(0,0,0,.22);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--font-body);min-height:100vh}
-    button,input{font:inherit}
-    button{color:inherit}
-    a{color:inherit;text-decoration:none}
-    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
-    .app{min-height:100vh}
-    .sidebar{
-      position:fixed;inset:0 auto 0 0;width:258px;padding:25px 18px;
-      background:var(--surface);border-right:1px solid var(--line);z-index:20;
-      display:flex;flex-direction:column;gap:28px
-    }
-    .brand{display:flex;align-items:center;gap:12px;padding:0 8px}
-    .brand-mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-size:21px;box-shadow:0 8px 18px #594ce533}
-    .brand strong{font:800 15px var(--font-head);display:block;letter-spacing:-.3px}
-    .brand small{color:var(--muted);font-size:12px}
-    .nav-label{padding:0 12px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
-    .nav-list{display:grid;gap:6px}
-    .nav-link{border:0;background:transparent;border-radius:12px;min-height:46px;padding:0 12px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--muted);cursor:pointer;transition:.2s}
-    .nav-link:hover,.nav-link.active{background:var(--accent-soft);color:var(--accent)}
-    .nav-link.active{font-weight:700}
-    .nav-link svg{width:19px;height:19px;flex:none}
-    .sidebar-bottom{margin-top:auto}
-    .profile-mini{display:flex;align-items:center;gap:11px;padding:14px 10px;border-top:1px solid var(--line)}
-    .avatar{width:39px;height:39px;border-radius:50%;border:2px solid var(--accent);background:var(--accent-soft);display:grid;place-items:center;overflow:hidden;color:var(--accent);font-weight:800;flex:none}
-    .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%}.avatar img + span{display:none}
-    .profile-mini strong{display:block;font:700 13px var(--font-head)}
-    .profile-mini small{color:var(--muted);font-size:11px}
-    .main-shell{margin-left:258px;min-height:100vh}
-    .topbar{height:76px;position:sticky;top:0;z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,54px)}
-    .topbar-left{display:flex;align-items:center;gap:12px}
-    .topbar-label{font-weight:700;font-family:var(--font-head);font-size:14px}
-    .top-actions{display:flex;align-items:center;gap:9px}
-    .icon-btn{width:43px;height:43px;border:1px solid var(--line);background:var(--surface);border-radius:13px;display:grid;place-items:center;cursor:pointer;transition:.2s}
-    .icon-btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
-    .icon-btn svg{width:19px;height:19px}
-    .mobile-brand{display:none}
-    .content{width:min(1200px,100%);margin:0 auto;padding:34px clamp(20px,4vw,54px) 70px}
-    .welcome{position:relative;overflow:hidden;border-radius:26px;padding:clamp(25px,4vw,42px);background:linear-gradient(115deg,#24205f 0%,#5145c9 58%,#8176f5 100%);color:#fff;box-shadow:0 18px 42px rgba(65,56,180,.18)}
-    .welcome:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-155px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}
-    .eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#d7d4ff;font-weight:700}
-    .welcome h1{font:800 clamp(26px,4vw,39px)/1.18 var(--font-head);letter-spacing:-1.3px;margin:10px 0 9px;max-width:650px}
-    .welcome p{margin:0;color:#e3e1ff;max-width:560px;font-size:14px}
-    .welcome-bottom{margin-top:25px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-    .welcome-pill{border:1px solid #ffffff35;background:#ffffff17;padding:7px 12px;border-radius:999px;font-size:12px;color:#fff}
-    .search-row{display:flex;align-items:center;gap:12px;margin:25px 0 22px}
-    .searchbox{position:relative;flex:1;max-width:660px}
-    .searchbox svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--muted);pointer-events:none}
-    .searchbox input{width:100%;height:53px;padding:0 75px 0 47px;border:1px solid var(--line);border-radius:15px;background:var(--surface);color:var(--text);outline:none;box-shadow:0 3px 12px rgba(30,35,80,.025)}
-    .searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-    .shortcut{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
-    .clear-search{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);width:34px;height:34px;cursor:pointer;display:none}
-    .searchbox.has-value .clear-search{display:block}
-    .searchbox.has-value .shortcut{display:none}
-    .crumbs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:38px;color:var(--muted);font-size:13px;margin-bottom:12px}
-    .crumbs button{border:0;background:none;color:var(--muted);padding:5px 0;cursor:pointer}
-    .crumbs button:hover{color:var(--accent)}
-    .crumbs .current{color:var(--text);font-weight:700}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:20px 0 13px}
-    .section-head h2{font:800 17px var(--font-head);margin:0;letter-spacing:-.4px}
-    .section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
-    .count{font-size:12px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
-    .card{min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding:18px;min-height:166px;border:1px solid var(--line);border-radius:18px;background:var(--surface);text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(30,35,80,.025);transition:transform .2s,border-color .2s,box-shadow .2s;animation:rise .35s both}
-    .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
-    .card:active{transform:scale(.985)}
-    .card-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .file-icon{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
-    .file-icon svg{width:22px;height:22px}
-    .card-tag{font-size:10px;color:var(--muted);background:var(--surface-2);padding:5px 8px;border-radius:999px}
-    .card h3{font:700 14px/1.4 var(--font-head);margin:0;overflow-wrap:anywhere}
-    .card-meta{font-size:11px;color:var(--muted);margin-top:4px}
-    .file-card{min-height:90px;flex-direction:row;align-items:center;gap:13px;padding:13px 15px}
-    .file-card .file-icon{width:43px;height:43px;flex:none}
-    .file-card .file-info{min-width:0;flex:1}
-    .file-card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .file-card .card-tag{flex:none}
-    .empty,.loading{min-height:230px;display:grid;place-items:center;text-align:center;padding:30px;color:var(--muted)}
-    .empty-inner{max-width:330px}
-    .empty-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:18px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
-    .empty-icon svg{width:27px;height:27px}
-    .empty h3{font:700 17px var(--font-head);color:var(--text);margin:0 0 5px}
-    .empty p{font-size:13px;margin:0}
-    .action-btn{margin-top:15px;border:0;background:var(--accent);color:#fff;padding:10px 16px;border-radius:11px;font-weight:700;cursor:pointer;min-height:44px}
-    .skeleton{height:166px;border-radius:18px;background:linear-gradient(100deg,var(--surface-2) 20%,var(--line) 40%,var(--surface-2) 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
-    footer{border-top:1px solid var(--line);padding:23px clamp(20px,4vw,54px);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px}
-    dialog.viewer{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--text);overflow:hidden}
-    dialog.viewer::backdrop{background:#080b18}
-    .viewer-bar{height:64px;display:flex;align-items:center;gap:12px;padding:8px 18px;background:var(--surface);border-bottom:1px solid var(--line)}
-    .back-btn{height:43px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-weight:700;cursor:pointer}
-    .viewer-title{min-width:0;flex:1;font:700 14px var(--font-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .viewer-actions{display:flex;gap:8px}
-    .viewer-stage{height:calc(100% - 64px);display:grid;place-items:center;overflow:auto;background:var(--bg)}
-    .viewer-stage iframe{width:100%;height:100%;border:0;background:#fff}
-    .viewer-stage img{max-width:100%;max-height:100%;object-fit:contain;padding:12px}
-    .viewer-stage video{width:100%;height:100%;max-height:100%;background:#000;object-fit:contain}
-    .doc-panel{max-width:430px;margin:20px;padding:28px;border:1px solid var(--line);border-radius:20px;background:var(--surface);text-align:center}
-    .doc-panel h3{font:700 18px var(--font-head);margin:0 0 8px}
-    .doc-panel p{font-size:13px;color:var(--muted)}
-    .download-link{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:0 17px;background:var(--accent);color:#fff;border-radius:12px;font-weight:700}
-    .mobile-nav{display:none}
-    @keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes shimmer{to{background-position:-200% 0}}
-    @media(max-width:1050px){.sidebar{width:220px}.main-shell{margin-left:220px}.grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}}
-    @media(max-width:760px){
-      .sidebar{display:none}.main-shell{margin-left:0}.topbar{height:62px;padding:0 17px}
-      .mobile-brand{display:flex;align-items:center;gap:9px;font:800 14px var(--font-head)}
-      .mobile-brand .brand-mark{width:35px;height:35px;border-radius:12px;font-size:17px}
-      .topbar-label{display:none}.content{padding:22px 17px 100px}
-      .welcome{border-radius:21px;padding:25px 22px}.welcome h1{font-size:27px}
-      .search-row{margin:18px 0}.searchbox input{height:51px}
-      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-      .card{padding:14px;min-height:148px;border-radius:16px;gap:14px}
-      .file-card{min-height:82px;flex-direction:row;gap:10px}
-      .file-icon{width:40px;height:40px;border-radius:12px}
-      .card h3{font-size:13px}.card-tag{font-size:9px}
-      .mobile-nav{position:fixed;z-index:25;bottom:0;left:0;right:0;display:flex;justify-content:space-around;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-      .mobile-nav button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;color:var(--muted);display:grid;place-items:center;gap:1px;font-size:10px;cursor:pointer}
-      .mobile-nav button.active{background:var(--accent-soft);color:var(--accent);font-weight:700}
-      .mobile-nav svg{width:19px;height:19px}
-      footer{padding-bottom:90px}
-    }
-    @media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:11px}.card h3{font-size:12px}.card-tag{display:none}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10162b">
+<meta name="description" content="Notes by Saidul — a clean, read-only academic library for notes, textbooks, syllabus and study materials.">
+<title>Notes by Saidul · Academic Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--surface:#fff;--surface2:#f0f2f9;--ink:#182039;--muted:#778099;--line:#e7e9f1;--brand:#5b55df;--brand2:#827cf5;--brandwash:#eeedff;--shadow:0 12px 35px rgba(25,32,61,.07);--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #a8a4ff;outline-offset:2px}
+.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;padding:27px 18px;background:#11182d;color:#fff;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 29px}.brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8c86ff,#514bd4);display:grid;place-items:center;font-family:Manrope;font-weight:800;font-size:19px;box-shadow:0 8px 20px #514bd455}.brand-name{font:800 15px Manrope;letter-spacing:.3px}.brand-sub{font-size:10px;color:#a8b0c8;letter-spacing:1.6px;margin-top:3px}.nav-label{padding:12px 12px 9px;color:#77829f;font-size:10px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#b7bfd3;text-align:left;padding:12px 13px;border-radius:13px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;transition:.2s}.nav-btn:hover{background:#ffffff10;color:white}.nav-btn.active{background:linear-gradient(100deg,#5b55df55,#817bfa20);color:#fff;box-shadow:inset 3px 0 #8e88ff}.nav-btn .ico{width:19px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:15px 12px;border-top:1px solid #ffffff16;color:#8791ab;font-size:11px;line-height:1.7}.side-bottom strong{color:#dce1f0;display:block;font-size:12px}
+.main{margin-left:258px;min-height:100vh}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,56px);border-bottom:1px solid var(--line);background:#ffffffc9;backdrop-filter:blur(18px);position:sticky;top:0;z-index:15}.top-left{display:flex;align-items:center;gap:12px}.eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.top-title{font:800 17px Manrope;margin-top:3px}.top-actions{display:flex;align-items:center;gap:10px}.search-wrap{width:min(340px,35vw);height:42px;background:#f3f4fa;border:1px solid #eceef5;border-radius:13px;display:flex;align-items:center;gap:9px;padding:0 13px}.search-wrap span{color:#8b92a8}.search-wrap input{border:0;outline:0;background:transparent;width:100%;font-size:12px;color:var(--ink)}.search-wrap input::placeholder{color:#9aa1b4}.avatar{height:38px;width:38px;border-radius:13px;background:linear-gradient(145deg,#242e50,#5964a0);display:grid;place-items:center;color:white;font:800 13px Manrope;box-shadow:0 5px 14px #26325b25}
+.content{max-width:1440px;margin:auto;padding:34px clamp(22px,4vw,56px) 70px}.hero{position:relative;overflow:hidden;border-radius:27px;padding:36px 39px;background:linear-gradient(115deg,#171e3b 0%,#282b65 55%,#514bd2 100%);color:#fff;box-shadow:0 18px 40px #24265b25;min-height:224px;display:flex;align-items:center}.hero:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;right:7%;top:-190px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#a7a2ff18;right:17%;bottom:-130px;filter:blur(2px)}.hero-copy{position:relative;z-index:1;max-width:620px}.hero-kicker{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;color:#c5c5ff;font-weight:700}.hero h1{font:800 clamp(27px,3.2vw,39px)/1.15 Manrope;margin:13px 0 10px;letter-spacing:-1.2px}.hero p{margin:0;color:#d2d5f1;font-size:13px;line-height:1.7;max-width:490px}.hero-pill{display:inline-flex;align-items:center;gap:7px;margin-top:22px;padding:8px 12px;border-radius:30px;background:#ffffff15;border:1px solid #ffffff20;font-size:10px;color:#e8e8ff}.hero-art{position:absolute;right:8%;bottom:0;width:230px;height:190px;z-index:1;opacity:.9}.book{position:absolute;bottom:-16px;width:115px;height:150px;border-radius:8px 13px 13px 8px;box-shadow:12px 10px 25px #0d123c55;transform:rotate(9deg);background:linear-gradient(145deg,#aaa5ff,#625be2);border-left:7px solid #d6d3ff}.book:before{content:"";position:absolute;left:15px;right:13px;top:25px;height:2px;background:#ffffff70;box-shadow:0 10px #ffffff50,0 20px #ffffff50,0 30px #ffffff50}.book.b2{right:77px;bottom:-25px;transform:rotate(-12deg);background:linear-gradient(145deg,#f3d9a8,#d49b61);border-color:#ffe6c2}.book.b3{right:0;bottom:-22px;transform:rotate(17deg);background:linear-gradient(145deg,#8ed3c7,#398c9a);border-color:#b7eee5}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:33px 0 17px}.section-head h2{font:800 17px Manrope;margin:0;letter-spacing:-.3px}.section-head p{margin:5px 0 0;font-size:11px;color:var(--muted)}.quiet{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px 17px;display:flex;align-items:center;gap:12px}.stat-ico{width:39px;height:39px;border-radius:12px;background:var(--brandwash);display:grid;place-items:center;font-size:17px}.stat strong{display:block;font:800 19px Manrope}.stat span{font-size:10px;color:var(--muted)}
+.category-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:13px}.category-card{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:17px;text-align:left;transition:.22s;min-height:132px;position:relative;overflow:hidden;color:var(--ink)}.category-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d6d4ff}.cat-icon{width:41px;height:41px;border-radius:13px;display:grid;place-items:center;font-size:19px;margin-bottom:13px}.category-card strong{display:block;font:700 13px Manrope}.category-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.cat-arrow{position:absolute;right:16px;top:18px;color:#a2a7b8;font-size:16px}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.file-card{border:1px solid var(--line);background:var(--surface);border-radius:17px;padding:15px;text-align:left;color:var(--ink);min-height:145px;transition:.2s;display:flex;flex-direction:column;gap:10px}.file-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d6d4ff}.file-top{display:flex;justify-content:space-between;align-items:center}.file-icon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:#f0efff}.file-type{font-size:9px;color:#8b91a4;text-transform:uppercase;letter-spacing:1px;font-weight:700}.file-name{font:700 12px/1.45 Manrope;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}.file-meta{margin-top:auto;color:var(--muted);font-size:10px;display:flex;justify-content:space-between;gap:8px}.empty{background:var(--surface);border:1px dashed #d9dce8;border-radius:20px;padding:45px 20px;text-align:center;color:var(--muted)}.empty .big{font-size:30px;margin-bottom:10px}.empty strong{display:block;color:var(--ink);font:700 14px Manrope;margin-bottom:6px}.empty p{font-size:11px;margin:0;line-height:1.6}
+.breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 20px;font-size:11px;color:var(--muted)}.crumb{border:0;background:none;color:var(--brand);padding:2px;font-weight:700}.crumb.current{color:var(--ink)}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.toolbar h2{font:800 19px Manrope;margin:0}.back-btn{border:1px solid var(--line);background:white;border-radius:11px;padding:9px 12px;font-size:11px;color:var(--ink);font-weight:700}
+.mobile-head{display:none}.bottom-nav{display:none}
+.reader{position:fixed;inset:0;background:#10162b;z-index:60;display:none;flex-direction:column;color:white}.reader.open{display:flex}.reader-bar{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #ffffff18;background:#151d36;flex-shrink:0}.reader-title{font:700 13px Manrope;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 15px;flex:1}.reader-btn{border:1px solid #ffffff22;background:#ffffff0d;color:white;border-radius:11px;padding:9px 12px;font-size:11px}.reader-body{flex:1;overflow:auto;display:flex;justify-content:center;padding:22px;background:#e8eaf1}.reader-page{width:min(900px,100%);min-height:100%;background:white;color:#20263a;box-shadow:0 10px 35px #0002;border-radius:5px;overflow:hidden}.reader-page iframe{border:0;width:100%;height:100%;min-height:75vh;background:white}.reader-page img{display:block;max-width:100%;max-height:calc(100vh - 130px);object-fit:contain;margin:auto}.reader-page video{width:100%;max-height:calc(100vh - 130px);background:#111}.reader-controls{display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;background:#151d36;border-top:1px solid #ffffff18}.reader-controls button{border:1px solid #ffffff25;background:#ffffff0d;color:white;border-radius:9px;padding:8px 13px;font-size:11px}.reader-controls span{font-size:11px;color:#c2c8da;min-width:80px;text-align:center}
+.paper{font-family:"DM Sans",sans-serif;color:#283047;padding:clamp(25px,5vw,60px);line-height:1.8;background-color:#fff;background-image:linear-gradient(#e9edf8 1px,transparent 1px);background-size:100% 34px;min-height:100%;user-select:none;-webkit-user-select:none}.paper h1,.paper h2,.paper h3{font-family:"Caveat",cursive;color:#433bb3;line-height:1.1}.paper h1{font-size:42px;margin:0 0 25px}.paper h2{font-size:32px;margin:26px 0 9px}.paper h3{font-size:25px;margin:20px 0 7px}.paper p,.paper li{font-size:14px}.paper .highlight{background:#fff0a8;padding:0 4px;border-radius:4px}.paper table{border-collapse:collapse;width:100%;background:#ffffffd9}.paper td,.paper th{border:1px solid #dfe3ef;padding:8px;font-size:12px}.paper img{max-width:100%}
+.loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;padding:30px}.spinner{width:17px;height:17px;border:2px solid #deddf8;border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#202844;color:white;padding:11px 16px;border-radius:12px;font-size:11px;z-index:100;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+body.reader-open{overflow:hidden}
+@media(max-width:850px){.sidebar{display:none}.main{margin-left:0}.topbar{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;padding:16px 19px 10px}.mobile-brand{display:flex;align-items:center;gap:10px}.mobile-brand .brand-mark{width:37px;height:37px}.mobile-brand strong{font:800 13px Manrope}.mobile-brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;margin-top:2px}.mobile-avatar{width:35px;height:35px;border-radius:12px;background:#252e50;color:white;display:grid;place-items:center;font:800 12px Manrope}.content{padding:13px 17px 100px}.hero{padding:26px 23px;min-height:205px;border-radius:22px}.hero-art{right:-6%;transform:scale(.78);transform-origin:bottom right;opacity:.55}.hero-copy{max-width:78%}.hero h1{font-size:28px}.hero p{font-size:11px}.stats{gap:8px}.stat{padding:12px 10px;gap:8px}.stat-ico{width:32px;height:32px;font-size:14px}.stat strong{font-size:16px}.stat span{font-size:9px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-card{min-height:122px;padding:13px;border-radius:16px}.cat-icon{width:36px;height:36px;margin-bottom:10px}.category-card strong{font-size:12px}.file-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.file-card{min-height:136px;padding:12px;border-radius:15px}.file-name{font-size:11px}.section-head{margin:26px 0 13px}.section-head h2{font-size:15px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);justify-content:space-around}.bottom-nav button{border:0;background:transparent;color:#8b91a4;display:grid;justify-items:center;gap:3px;font-size:9px;min-width:55px;padding:4px}.bottom-nav button b{font-size:18px;font-weight:400}.bottom-nav button.active{color:var(--brand);font-weight:700}.reader-bar{height:58px;padding:0 10px}.reader-title{font-size:11px;margin:0 8px}.reader-btn{padding:8px 9px}.reader-body{padding:8px}.reader-page{border-radius:3px}.reader-controls{padding:9px;gap:7px}.reader-controls button{padding:8px 10px}.paper{padding:25px 22px}.paper h1{font-size:35px}}
+@media(max-width:390px){.hero-copy{max-width:100%}.hero-art{opacity:.18}.stats{grid-template-columns:repeat(3,1fr)}.stat{display:block}.stat-ico{margin-bottom:7px}.search-wrap{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
-  <aside class="sidebar" aria-label="Main navigation">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">▤</div>
-      <div><strong>Notes by Saidul</strong><small>Class X learning space</small></div>
-    </div>
-    <div>
-      <div class="nav-label">Workspace</div>
-      <nav class="nav-list">
-        <button class="nav-link active" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All notes</button>
-        <button class="nav-link" data-type="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 15h8M8 18h5"/></svg>PDF documents</button>
-        <button class="nav-link" data-type="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Photos</button>
-        <button class="nav-link" data-type="vid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Videos</button>
-      </nav>
-    </div>
-    <div class="sidebar-bottom">
-      <div class="nav-list">
-        <button class="nav-link" id="sideTheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>Appearance</button>
-      </div>
-      <div class="profile-mini">
-        <div class="avatar"><img src="./profile.jpg" alt="" onerror="this.remove()"><span>SL</span></div>
-        <div><strong>Saidul Laskar</strong><small>Class X</small></div>
-      </div>
-    </div>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><div><div class="brand-name">NOTES BY SAIDUL</div><div class="brand-sub">ACADEMIC LIBRARY</div></div></div>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav" id="sideNav">
+      <button class="nav-btn active" data-view="home"><span class="ico">⌂</span>Overview</button>
+      <button class="nav-btn" data-view="library"><span class="ico">▤</span>All materials</button>
+    </nav>
+    <div class="nav-label" id="categoryNavLabel" hidden>My library</div>
+    <nav class="nav" id="categoryNav"></nav>
+    <div class="side-bottom"><strong>Quiet space to learn.</strong>Read-only academic resources<br>Curated by Saidul Laskar</div>
   </aside>
-
-  <div class="main-shell">
+  <main class="main">
     <header class="topbar">
-      <div class="topbar-left">
-        <div class="mobile-brand"><span class="brand-mark">▤</span> Notes by Saidul</div>
-        <div class="topbar-label">Your learning workspace</div>
-      </div>
+      <div class="top-left"><div><div class="eyebrow">PERSONAL ACADEMIC LIBRARY</div><div class="top-title" id="desktopTitle">Your learning space</div></div></div>
       <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Switch theme">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
-        </button>
+        <label class="search-wrap"><span>⌕</span><input id="searchDesktop" type="search" placeholder="Search your library..." autocomplete="off"></label>
+        <div class="avatar">SL</div>
       </div>
     </header>
-
-    <main class="content">
-      <section class="welcome">
-        <div class="eyebrow">Your study library</div>
-        <h1>Learn better. Stay organised.</h1>
-        <p>All your study materials in one place. Browse subjects, open chapters and access your notes whenever you need them.</p>
-        <div class="welcome-bottom"><span class="welcome-pill">✦ Class X</span><span class="welcome-pill" id="welcomeCount">Loading your library…</span></div>
-      </section>
-
-      <div class="search-row">
-        <label class="searchbox" id="searchBox">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="searchInput" type="search" placeholder="Search subjects, chapters or files…" autocomplete="off" spellcheck="false" aria-label="Search notes">
-          <span class="shortcut" id="shortcut">Ctrl K</span>
-          <button class="clear-search" id="clearSearch" type="button" aria-label="Clear search">✕</button>
-        </label>
-      </div>
-
-      <nav class="crumbs" id="breadcrumbs" aria-label="Breadcrumb"><span class="current">Home</span></nav>
-      <div id="mainContent"><div class="loading"><div><div class="skeleton" style="width:min(100%,760px)"></div></div></div></div>
-    </main>
-    <footer><span>© <span id="year"></span> Notes by Saidul Laskar</span><span>Made for focused learning</span></footer>
+    <header class="mobile-head">
+      <div class="mobile-brand"><div class="brand-mark">S</div><div><strong>NOTES BY SAIDUL</strong><small>ACADEMIC LIBRARY</small></div></div>
+      <div class="mobile-avatar">SL</div>
+    </header>
+    <section class="content" id="content">
+      <div class="loading"><span class="spinner"></span>Preparing your library…</div>
+    </section>
+  </main>
+  <nav class="bottom-nav">
+    <button class="active" data-view="home"><b>⌂</b>Home</button>
+    <button data-view="library"><b>▤</b>Library</button>
+    <button data-action="search"><b>⌕</b>Search</button>
+  </nav>
+</div>
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="reader-bar">
+    <button class="reader-btn" id="closeReader" aria-label="Close reader">← Back</button>
+    <div class="reader-title" id="readerTitle">Document</div>
+    <button class="reader-btn" id="fullScreenBtn" aria-label="Full screen">⛶</button>
+  </div>
+  <div class="reader-body" id="readerBody"><div class="reader-page" id="readerPage"></div></div>
+  <div class="reader-controls" id="pdfControls" hidden>
+    <button id="prevPage">Previous</button><span id="pageStatus">Page 1</span><button id="nextPage">Next</button>
+    <button id="zoomOut">−</button><button id="zoomIn">+</button>
   </div>
 </div>
-
-<nav class="mobile-nav" aria-label="Quick navigation">
-  <button class="active" data-home><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Home</button>
-  <button data-type="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>PDFs</button>
-  <button data-type="img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>Photos</button>
-  <button data-type="vid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>Videos</button>
-</nav>
-
-<dialog class="viewer" id="viewer" aria-label="Study material viewer">
-  <div class="viewer-bar">
-    <button class="back-btn" id="closeViewer" type="button">← Back</button>
-    <div class="viewer-title" id="viewerTitle">Preview</div>
-    <div class="viewer-actions"><a class="icon-btn" id="downloadFile" href="#" download aria-label="Download file" title="Download">↓</a></div>
-  </div>
-  <div class="viewer-stage" id="viewerStage"></div>
-</dialog>
-
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 <script>
-"use strict";
-
-/* IMPORTANT: Keep these values matched to your GitHub repository. */
+/* Change these values only if your GitHub repository or folder changes. */
 const CONFIG = {
   owner: "kl733993-cmyk",
   repo: "notes-by-saidul",
-  folder: "notes",
-  branches: ["main", "master"],
-  cacheKey: "notes-by-saidul-tree-v3",
-  cacheDuration: 5 * 60 * 1000
+  branch: "main",
+  fallbackBranch: "master",
+  rootFolder: "notes"
 };
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
-const TYPES = {
-  html:["html","Web note"], htm:["html","Web note"],
-  pdf:["pdf","PDF"], docx:["doc","Word document"], doc:["doc","Word document"],
-  jpg:["img","Photo"], jpeg:["img","Photo"], png:["img","Photo"], webp:["img","Photo"], gif:["img","Photo"],
-  mp4:["vid","Video"], webm:["vid","Video"], mov:["vid","Video"]
-};
-const ICONS = {
-  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
-  html:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-  pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>',
-  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 16h6"/>',
-  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 9"/>',
-  vid:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>'
-};
-const $ = selector => document.querySelector(selector);
-const escapeHTML = value => String(value).replace(/[&<>"']/g, ch => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[ch]));
-const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.doc}</svg>`;
-const extension = name => (name.split(".").pop() || "").toLowerCase();
-const collator = new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
-let treeMap = new Map();
-let currentPath = "";
-let searchTerm = "";
-let activeType = "";
-let currentBranch = "main";
-let activeFile = null;
-
-function prettyName(segment) {
-  let name = segment.replace(/\.[^.]+$/,"").replace(/^\s*\d+[._\-\s)]+/,"");
-  name = name.replace(/[_\-.]+/g," ").replace(/\s+/g," ").trim();
-  return name.split(" ").map(word =>
-    /^(sst|ncert|cbse|mcq|pdf|ai|ict|it)$/i.test(word)
-      ? word.toUpperCase()
-      : word.charAt(0).toUpperCase()+word.slice(1)
-  ).join(" ") || segment;
+const $ = s => document.querySelector(s);
+const content = $("#content");
+let allFiles=[], visibleFiles=[], currentPath="", activeView="home", currentPdf=null, pdfPage=1, pdfScale=1.15, toastTimer;
+const folderIcons = {notes:"📚",textbooks:"📖",textbook:"📖",syllabus:"🗂️",routine:"🗓️",routines:"🗓️","question-papers":"📝","question papers":"📝",papers:"📝",notices:"📢",results:"🏅",videos:"🎬",images:"🖼️",documents:"📄",computer:"💻",science:"🧪",mathematics:"📐",maths:"📐",english:"🔤","social science":"🌍",history:"🏛️",geography:"🌏"};
+const colors=["#eeedff","#e8f6f1","#fff2e5","#e9f1ff","#fcecf3","#eaf6fa"];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function titleCase(s){return s.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
+function extOf(path){return (path.split(".").pop()||"").toLowerCase();}
+function prettyName(path){return path.split("/").pop().replace(/\.[^.]+$/,"").replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());}
+function kind(path){const e=extOf(path);if(e==="pdf")return"PDF";if(["docx","doc"].includes(e))return"DOCUMENT";if(["ppt","pptx"].includes(e))return"PRESENTATION";if(["jpg","jpeg","png","gif","webp","svg"].includes(e))return"IMAGE";if(["mp4","webm","mov","m4v"].includes(e))return"VIDEO";if(["mp3","wav","ogg","m4a"].includes(e))return"AUDIO";if(["txt","md","csv"].includes(e))return"TEXT";if(["html","htm"].includes(e))return"WEB NOTE";if(e==="epub")return"E-BOOK";return e.toUpperCase()+" FILE";}
+function fileIcon(path){const k=kind(path);return ({PDF:"▤",DOCUMENT:"▧",PRESENTATION:"▥",IMAGE:"▧",VIDEO:"▶",AUDIO:"♫",TEXT:"≡","WEB NOTE":"⌘","E-BOOK":"▤"})[k]||"◫";}
+function rawUrl(path){return `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${encodeURIComponent(CONFIG.branch)}/${path.split("/").map(encodeURIComponent).join("/")}`;}
+function relativeFiles(path){return allFiles.filter(f=>f.path.startsWith(path?path+"/":"")&&!f.path.slice(path?path.length+1:0).includes("/"));}
+function rootItems(){return relativeFiles(CONFIG.rootFolder);}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2300);}
+function folderName(path){return titleCase(path.split("/").pop()||"Library");}
+function categoryInfo(name){const key=name.toLowerCase();return {icon:folderIcons[key]||"📁",color:colors[Math.abs([...key].reduce((a,c)=>a+c.charCodeAt(0),0))%colors.length]};}
+function makeFolderCards(folders){return folders.map(f=>{const info=categoryInfo(f.name);return `<button class="category-card" data-folder="${esc(f.path)}"><span class="cat-arrow">↗</span><span class="cat-icon" style="background:${info.color}">${info.icon}</span><strong>${esc(titleCase(f.name))}</strong><small>${f.count} ${f.count===1?"item":"items"}</small></button>`}).join("");}
+function makeFileCards(files){return files.map(f=>`<button class="file-card" data-file="${esc(f.path)}"><div class="file-top"><span class="file-icon">${fileIcon(f.path)}</span><span class="file-type">${kind(f.path)}</span></div><div class="file-name">${esc(prettyName(f.path))}</div><div class="file-meta"><span>${esc(f.path.split("/").slice(0,-1).map(titleCase).join(" / ")||"Library")}</span><span>View&nbsp; ↗</span></div></button>`).join("");}
+function getFolders(path){const prefix=path?path+"/":"";const map=new Map();allFiles.forEach(f=>{if(!f.path.startsWith(prefix))return;const rest=f.path.slice(prefix.length);const first=rest.split("/")[0];if(rest.includes("/"))map.set(first,(map.get(first)||0)+1)});return [...map].map(([name,count])=>({name,path:prefix+name,count})).sort((a,b)=>a.name.localeCompare(b.name));}
+function countAll(){return allFiles.length;}
+function renderHome(){
+ const roots=getFolders(CONFIG.rootFolder);
+ const files=relativeFiles(CONFIG.rootFolder);
+ const recent=[...files].sort((a,b)=>(b.path||"").localeCompare(a.path||"")).slice(0,6);
+ content.innerHTML=`<div class="hero"><div class="hero-copy"><div class="hero-kicker">A PERSONAL SPACE FOR LEARNING</div><h1>Learn at your<br>own pace.</h1><p>Your study materials, thoughtfully organised in one quiet place. Open a resource and read without distractions.</p><div class="hero-pill">✦ &nbsp;A library curated by Saidul Laskar</div></div><div class="hero-art"><div class="book"></div><div class="book b2"></div><div class="book b3"></div></div></div>
+ <div class="stats"><div class="stat"><div class="stat-ico">▤</div><div><strong>${countAll()}</strong><span>STUDY RESOURCES</span></div></div><div class="stat"><div class="stat-ico">▦</div><div><strong>${roots.length}</strong><span>COLLECTIONS</span></div></div><div class="stat"><div class="stat-ico">◉</div><div><strong>Read</strong><span>ONLY LIBRARY</span></div></div></div>
+ ${roots.length?`<div class="section-head"><div><h2>Explore your library</h2><p>Choose a collection to get started</p></div><span class="quiet">${roots.length} collections</span></div><div class="category-grid">${makeFolderCards(roots)}</div>`:""}
+ ${recent.length?`<div class="section-head"><div><h2>Recently added</h2><p>Fresh resources from your library</p></div></div><div class="file-grid">${makeFileCards(recent)}</div>`:""}
+ ${!roots.length&&!files.length?emptyState("Your library is getting ready","Study resources will appear here when they are added to the collection."):""}`;
+ $("#desktopTitle").textContent="Your learning space";
 }
-function numericOrder(a,b) {
-  const get = s => {
-    const match = s.replace(/\.[^.]+$/,"").match(/\d+/);
-    return match ? Number(match[0]) : null;
-  };
-  const x=get(a),y=get(b);
-  if(x!==null&&y!==null&&x!==y)return x-y;
-  if(x!==null&&y===null)return -1;
-  if(x===null&&y!==null)return 1;
-  return collator.compare(a,b);
+function emptyState(head,desc){return `<div class="empty"><div class="big">✦</div><strong>${esc(head)}</strong><p>${esc(desc)}</p></div>`;}
+function renderLibrary(path=CONFIG.rootFolder){
+ currentPath=path;activeView="library";
+ const folders=getFolders(path), files=relativeFiles(path);
+ const crumbs=path.split("/").filter(Boolean);
+ const breadcrumb=`<div class="breadcrumb"><button class="crumb" data-folder="">Library</button>${crumbs.map((c,i)=>`<span>›</span><button class="crumb ${i===crumbs.length-1?"current":""}" data-folder="${esc(crumbs.slice(0,i+1).join("/"))}">${esc(titleCase(c))}</button>`).join("")}</div>`;
+ content.innerHTML=`${breadcrumb}<div class="toolbar"><div><h2>${path?esc(folderName(path)):"All materials"}</h2><div class="quiet" style="margin-top:5px">${folders.length} folders · ${files.length} files</div></div>${path?`<button class="back-btn" data-folder="${esc(crumbs.slice(0,-1).join("/"))}">← Back</button>`:""}</div>
+ ${folders.length?`<div class="category-grid">${makeFolderCards(folders)}</div>`:""}
+ ${files.length?`<div class="section-head"><div><h2>${folders.length?"Resources":"Your resources"}</h2><p>Open any item to read or view</p></div></div><div class="file-grid">${makeFileCards(files)}</div>`:""}
+ ${!folders.length&&!files.length?emptyState("Nothing here yet","This collection will appear when resources are added."):""}`;
+ $("#desktopTitle").textContent=path?folderName(path):"All materials";
 }
-function encodePath(path) {
-  return path.split("/").map(encodeURIComponent).join("/");
+function renderSearch(q){
+ activeView="search";const query=q.trim().toLowerCase();
+ const matches=allFiles.filter(f=>prettyName(f.path).toLowerCase().includes(query)||f.path.toLowerCase().includes(query));
+ content.innerHTML=`<div class="toolbar"><div><h2>Search library</h2><div class="quiet" style="margin-top:5px">${matches.length} matching ${matches.length===1?"resource":"resources"}</div></div></div>${matches.length?`<div class="file-grid">${makeFileCards(matches)}</div>`:emptyState("No matching resources","Try a different title, subject or keyword.")}`;
+ $("#desktopTitle").textContent="Search";
 }
-function fileUrl(file) {
-  return `./${encodePath(file.path)}`;
+function setActive(view){activeView=view;document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));}
+function renderNav(){
+ const roots=getFolders(CONFIG.rootFolder);
+ $("#categoryNavLabel").hidden=!roots.length;
+ $("#categoryNav").innerHTML=roots.map(f=>`<button class="nav-btn" data-folder="${esc(f.path)}"><span class="ico">${categoryInfo(f.name).icon}</span>${esc(titleCase(f.name))}</button>`).join("");
 }
-function rawUrl(file) {
-  return `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${currentBranch}/${encodePath(file.path)}`;
+async function loadTree(branch){
+ const api=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${branch}?recursive=1`;
+ const res=await fetch(api,{headers:{"Accept":"application/vnd.github+json"}});
+ if(!res.ok)throw new Error("GitHub library could not be reached");
+ const data=await res.json();
+ return (data.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith(CONFIG.rootFolder+"/")).map(x=>({path:x.path}));
 }
-
-async function fetchTree() {
-  let cached = null;
-  try { cached = JSON.parse(localStorage.getItem(CONFIG.cacheKey) || "null"); } catch {}
-  if (cached && Date.now()-cached.savedAt < CONFIG.cacheDuration && Array.isArray(cached.items)) {
-    currentBranch = cached.branch || "main";
-    return cached.items;
-  }
-
-  let lastError;
-  for (const branch of CONFIG.branches) {
-    try {
-      const endpoint = `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${branch}?recursive=1`;
-      const response = await fetch(endpoint, {headers:{"Accept":"application/vnd.github+json"}});
-      if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-      const data = await response.json();
-      if (data.truncated) console.warn("GitHub returned a truncated file tree. Consider splitting very large folders.");
-      currentBranch = branch;
-      const items = (data.tree || []).filter(item => item.path.startsWith(CONFIG.folder + "/"));
-      try { localStorage.setItem(CONFIG.cacheKey, JSON.stringify({savedAt:Date.now(),branch,items})); } catch {}
-      return items;
-    } catch (error) { lastError = error; }
-  }
-  if (cached && Array.isArray(cached.items)) {
-    currentBranch = cached.branch || "main";
-    return cached.items;
-  }
-  throw lastError || new Error("Unable to load the notes library.");
+async function init(){
+ try{
+  try{allFiles=await loadTree(CONFIG.branch)}catch(e){CONFIG.branch=CONFIG.fallbackBranch;allFiles=await loadTree(CONFIG.branch)}
+  renderNav();renderHome();
+ }catch(e){
+  content.innerHTML=emptyState("Library temporarily unavailable","Please check your internet connection or the public GitHub repository settings, then refresh this page.");
+  console.error(e);
+ }
 }
-
-function buildTree(items) {
-  treeMap = new Map([["",{folders:new Set(),files:[]}]]);
-  function ensure(path) {
-    if (treeMap.has(path)) return treeMap.get(path);
-    const parent = path.split("/").slice(0,-1).join("/");
-    const entry = {folders:new Set(),files:[]};
-    treeMap.set(path,entry);
-    ensure(parent).folders.add(path);
-    return entry;
-  }
-  for (const item of items) {
-    const relative = item.path.slice(CONFIG.folder.length+1);
-    if (!relative) continue;
-    if (item.type === "tree") { ensure(relative); continue; }
-    if (item.type !== "blob") continue;
-    const pieces = relative.split("/");
-    const filename = pieces.pop();
-    const directory = pieces.join("/");
-    const type = TYPES[extension(filename)];
-    if (!type) continue;
-    if (directory) ensure(directory);
-    const target = treeMap.get(directory);
-    if (target) target.files.push({
-      name:filename, title:prettyName(filename), directory,
-      path:item.path, kind:type[0], label:type[1], size:item.size || 0
-    });
-  }
-  for (const entry of treeMap.values()) entry.files.sort((a,b)=>numericOrder(a.name,b.name));
+function openReader(path){
+ const reader=$("#reader"),page=$("#readerPage"),ext=extOf(path),url=rawUrl(path);
+ $("#readerTitle").textContent=prettyName(path);
+ page.innerHTML="";$("#pdfControls").hidden=true;currentPdf=null;pdfPage=1;pdfScale=1.15;
+ reader.classList.add("open");reader.setAttribute("aria-hidden","false");document.body.classList.add("reader-open");
+ const loading=`<div class="loading"><span class="spinner"></span>Opening resource…</div>`;
+ page.innerHTML=loading;
+ if(ext==="pdf"){openPdf(url);return}
+ if(["jpg","jpeg","png","gif","webp","svg"].includes(ext)){page.innerHTML=`<img src="${url}" alt="${esc(prettyName(path))}" draggable="false">`;return}
+ if(["mp4","webm","mov","m4v"].includes(ext)){page.innerHTML=`<video controls controlsList="nodownload noplaybackrate" disablePictureInPicture playsinline oncontextmenu="return false"><source src="${url}"></video>`;return}
+ if(["mp3","wav","ogg","m4a"].includes(ext)){page.innerHTML=`<div style="padding:45px;text-align:center;color:#20263a"><div style="font-size:42px">♫</div><h2>${esc(prettyName(path))}</h2><audio controls controlsList="nodownload" style="width:100%"><source src="${url}"></audio></div>`;return}
+ if(["txt","md","csv"].includes(ext)){fetch(url).then(r=>r.text()).then(t=>{if(ext==="csv"){const rows=t.trim().split(/\r?\n/).map(r=>r.split(","));page.innerHTML=`<div class="paper"><h1>${esc(prettyName(path))}</h1><table>${rows.map((r,i)=>`<tr>${r.map(c=>`<${i===0?"th":"td"}>${esc(c)}</${i===0?"th":"td"}>`).join("")}</tr>`).join("")}</table></div>`}else{page.innerHTML=`<div class="paper"><h1>${esc(prettyName(path))}</h1>${t.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</div>`}}).catch(()=>showUnsupported());return}
+ if(["docx"].includes(ext)){fetch(url).then(r=>r.arrayBuffer()).then(buf=>mammoth.convertToHtml({arrayBuffer:buf})).then(result=>{page.innerHTML=`<div class="paper"><h1>${esc(prettyName(path))}</h1>${result.value}</div>`}).catch(()=>showUnsupported());return}
+ if(["html","htm"].includes(ext)){page.innerHTML=`<iframe title="${esc(prettyName(path))}" sandbox="" referrerpolicy="no-referrer" src="${url}"></iframe>`;return}
+ if(["pptx","ppt","doc","epub"].includes(ext)){page.innerHTML=`<iframe title="${esc(prettyName(path))}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}"></iframe>`;return}
+ showUnsupported();
 }
-function allFiles() {
-  return [...treeMap.values()].flatMap(entry=>entry.files);
+function showUnsupported(){ $("#readerPage").innerHTML=`<div class="empty" style="margin:25px"><div class="big">📄</div><strong>This file type does not have an in-browser preview yet.</strong><p>Please add a PDF or supported document format for the best reading experience.</p></div>`;}
+async function openPdf(url){
+ const page=$("#readerPage");
+ try{
+  if(!window.pdfjsLib)throw new Error("PDF viewer unavailable");
+  currentPdf=await pdfjsLib.getDocument({url}).promise;
+  $("#pdfControls").hidden=false;await renderPdfPage();
+ }catch(e){page.innerHTML=`<div class="empty" style="margin:25px"><div class="big">▤</div><strong>Could not open this PDF</strong><p>Check that the file is publicly accessible in the GitHub repository.</p></div>`;console.error(e)}
 }
-function formatSize(bytes) {
-  if (!bytes) return "";
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024*1024) return `${(bytes/1024).toFixed(0)} KB`;
-  return `${(bytes/(1024*1024)).toFixed(1)} MB`;
+async function renderPdfPage(){
+ if(!currentPdf)return;
+ const p=await currentPdf.getPage(pdfPage),viewport=p.getViewport({scale:pdfScale});
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ const ratio=window.devicePixelRatio||1;canvas.width=viewport.width*ratio;canvas.height=viewport.height*ratio;canvas.style.width=viewport.width+"px";canvas.style.height=viewport.height+"px";canvas.style.maxWidth="100%";canvas.style.height="auto";
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+ const holder=$("#readerPage");holder.innerHTML="";holder.style.width="auto";holder.style.minHeight="0";holder.appendChild(canvas);
+ await p.render({canvasContext:ctx,viewport}).promise;
+ $("#pageStatus").textContent=`Page ${pdfPage} of ${currentPdf.numPages}`;
+ $("#prevPage").disabled=pdfPage<=1;$("#nextPage").disabled=pdfPage>=currentPdf.numPages;
 }
-function section(title,subtitle,items,renderCard) {
-  if (!items.length) return "";
-  return `<section class="library-section">
-    <div class="section-head"><div><h2>${title}</h2><p>${subtitle}</p></div><span class="count">${items.length} item${items.length===1?"":"s"}</span></div>
-    <div class="grid">${items.map((item,index)=>renderCard(item,index)).join("")}</div>
-  </section>`;
-}
-function folderCard(path,index) {
-  const name = path.split("/").pop();
-  const entry = treeMap.get(path);
-  const count = entry ? entry.files.length + entry.folders.size : 0;
-  return `<button class="card" type="button" data-folder="${escapeHTML(path)}" style="animation-delay:${Math.min(index*35,280)}ms">
-    <div class="card-top"><span class="file-icon">${icon("folder")}</span><span class="card-tag">Folder</span></div>
-    <div><h3>${escapeHTML(prettyName(name))}</h3><div class="card-meta">${count} item${count===1?"":"s"} inside</div></div>
-  </button>`;
-}
-function fileCard(file,index) {
-  return `<button class="card file-card" type="button" data-file="${escapeHTML(file.path)}" style="animation-delay:${Math.min(index*25,250)}ms">
-    <span class="file-icon">${icon(file.kind)}</span>
-    <span class="file-info"><h3>${escapeHTML(file.title)}</h3><span class="card-meta">${file.label}${file.size ? " · "+formatSize(file.size) : ""}</span></span>
-    <span class="card-tag">Open</span>
-  </button>`;
-}
-function emptyState(title,message,button="") {
-  return `<div class="empty"><div class="empty-inner"><div class="empty-icon">${icon("folder")}</div><h3>${title}</h3><p>${message}</p>${button}</div></div>`;
-}
-function updateBreadcrumbs() {
-  const crumb = $("#breadcrumbs");
-  if (searchTerm || activeType) {
-    crumb.innerHTML = `<button type="button" data-go-home>Home</button><span>›</span><span class="current">${searchTerm?"Search results":activeType.toUpperCase()+" files"}</span>`;
-    return;
-  }
-  const parts = currentPath ? currentPath.split("/") : [];
-  let accumulated = "";
-  let html = `<button type="button" data-go-home>Home</button>`;
-  parts.forEach((part,index)=>{
-    accumulated += (index?"/":"")+part;
-    html += `<span>›</span>` + (index===parts.length-1
-      ? `<span class="current">${escapeHTML(prettyName(part))}</span>`
-      : `<button type="button" data-crumb="${escapeHTML(accumulated)}">${escapeHTML(prettyName(part))}</button>`);
-  });
-  crumb.innerHTML = html;
-}
-function setNavigationActive() {
-  document.querySelectorAll("[data-home],[data-type]").forEach(button=>{
-    const active = button.hasAttribute("data-home")
-      ? (!activeType && !searchTerm && !currentPath)
-      : button.dataset.type === activeType;
-    button.classList.toggle("active",active);
-  });
-}
-function render() {
-  updateBreadcrumbs();
-  setNavigationActive();
-  const main = $("#mainContent");
-  const all = allFiles();
-  $("#welcomeCount").textContent = `${all.length} study files available`;
-
-  if (searchTerm) {
-    const words = searchTerm.toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = text => words.every(word=>text.toLowerCase().includes(word));
-    const folders = [...treeMap.keys()].filter(path=>path && matches(prettyName(path.replaceAll("/"," "))+" folder"))
-      .sort((a,b)=>numericOrder(a,b));
-    const files = all.filter(file=>matches(`${file.title} ${file.name} ${file.directory} ${file.label} ${extension(file.name)}`));
-    let html = section("Matching folders","Folders matching your search",folders,folderCard);
-    html += section("Matching files","Study materials matching your search",files,fileCard);
-    main.innerHTML = html || emptyState("No results found","Try a different subject, chapter name or file type.",'<button class="action-btn" data-clear type="button">Clear search</button>');
-    return;
-  }
-
-  if (activeType) {
-    const files = all.filter(file=>file.kind===activeType);
-    main.innerHTML = section(`${activeType.toUpperCase()} library`,"Your matching study materials",files,fileCard)
-      || emptyState("Nothing found","There are no files of this type yet.");
-    return;
-  }
-
-  const entry = treeMap.get(currentPath) || treeMap.get("");
-  const folders = [...entry.folders].sort((a,b)=>numericOrder(a.split("/").pop(),b.split("/").pop()));
-  let html = "";
-  html += section(currentPath?"Folders":"Your subjects",currentPath?"Browse folders and chapters":"Choose a subject to explore",folders,folderCard);
-  html += section("Study materials","Open your notes and learning resources",entry.files,fileCard);
-  if (!html) html = emptyState(currentPath?"This folder is empty":"Your library is empty",currentPath?"There are no supported files in this folder yet.":"Add files to the notes folder in your GitHub repository.");
-  main.innerHTML = html;
-}
-function navigate(path="") {
-  currentPath = treeMap.has(path) ? path : "";
-  activeType = "";
-  searchTerm = "";
-  $("#searchInput").value = "";
-  $("#searchBox").classList.remove("has-value");
-  render();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function setSearch(value) {
-  searchTerm = value.trim();
-  activeType = "";
-  currentPath = "";
-  $("#searchBox").classList.toggle("has-value",!!value);
-  render();
-}
-function showType(type) {
-  activeType = type;
-  currentPath = "";
-  searchTerm = "";
-  $("#searchInput").value = "";
-  $("#searchBox").classList.remove("has-value");
-  render();
-}
-function openFile(file) {
-  activeFile = file;
-  $("#viewerTitle").textContent = file.title;
-  $("#downloadFile").href = rawUrl(file);
-  $("#downloadFile").setAttribute("download",file.name);
-  const stage = $("#viewerStage");
-  const src = fileUrl(file);
-
-  if (file.kind === "img") {
-    stage.innerHTML = `<img src="${escapeHTML(src)}" alt="${escapeHTML(file.title)}">`;
-  } else if (file.kind === "vid") {
-    stage.innerHTML = `<video src="${escapeHTML(src)}" controls playsinline preload="metadata"></video>`;
-  } else if (file.kind === "pdf" || file.kind === "html") {
-    stage.innerHTML = `<iframe src="${escapeHTML(src)}" title="${escapeHTML(file.title)}"></iframe>`;
-  } else {
-    stage.innerHTML = `<div class="doc-panel"><div class="empty-icon">${icon("doc")}</div><h3>${escapeHTML(file.title)}</h3><p>Word documents cannot be previewed directly in every browser. Download the file to open it in Microsoft Word or another compatible app.</p><a class="download-link" href="${escapeHTML(rawUrl(file))}" download="${escapeHTML(file.name)}">Download document ↓</a></div>`;
-  }
-  if (!$("#viewer").open) $("#viewer").showModal();
-}
-function closeViewer() {
-  const video = $("#viewerStage video");
-  if (video) video.pause();
-  $("#viewerStage").replaceChildren();
-  if ($("#viewer").open) $("#viewer").close();
-  activeFile = null;
-}
-
-$("#mainContent").addEventListener("click",event=>{
-  const folder = event.target.closest("[data-folder]");
-  if (folder) return navigate(folder.dataset.folder);
-  const fileButton = event.target.closest("[data-file]");
-  if (fileButton) {
-    const file = allFiles().find(item=>item.path===fileButton.dataset.file);
-    if (file) openFile(file);
-  }
-  if (event.target.closest("[data-clear]")) {
-    $("#searchInput").value = "";
-    setSearch("");
-  }
+function closeReader(){const v=$("#readerPage").querySelector("video,audio");if(v)v.pause();$("#reader").classList.remove("open");$("#reader").setAttribute("aria-hidden","true");document.body.classList.remove("reader-open");currentPdf=null;}
+document.addEventListener("click",e=>{
+ const file=e.target.closest("[data-file]");if(file){openReader(file.dataset.file);return}
+ const folder=e.target.closest("[data-folder]");if(folder){setActive("library");renderLibrary(folder.dataset.folder);document.querySelectorAll("#categoryNav [data-folder]").forEach(b=>b.classList.toggle("active",b.dataset.folder===folder.dataset.folder));return}
+ const view=e.target.closest("[data-view]");if(view){setActive(view.dataset.view);if(view.dataset.view==="home")renderHome();else renderLibrary("");return}
+ if(e.target.closest('[data-action="search"]')){const box=$("#searchDesktop");if(window.innerWidth<=850){content.innerHTML=`<label class="search-wrap" style="width:100%;margin:5px 0 20px"><span>⌕</span><input id="searchMobile" type="search" placeholder="Search your library..." autocomplete="off"></label><div id="searchResults">${emptyState("Find a resource","Search by title, subject or keyword.")}</div>`;$("#searchMobile").focus();$("#searchMobile").addEventListener("input",ev=>{const q=ev.target.value.trim().toLowerCase(),m=allFiles.filter(f=>f.path.toLowerCase().includes(q));$("#searchResults").innerHTML=q?(m.length?`<div class="file-grid">${makeFileCards(m)}</div>`:emptyState("No matching resources","Try another keyword.")):emptyState("Find a resource","Search by title, subject or keyword.")})}else box.focus()}
 });
-$("#breadcrumbs").addEventListener("click",event=>{
-  if (event.target.closest("[data-go-home]")) navigate("");
-  const crumb = event.target.closest("[data-crumb]");
-  if (crumb) navigate(crumb.dataset.crumb);
-});
-document.querySelectorAll("[data-home]").forEach(button=>button.addEventListener("click",()=>navigate("")));
-document.querySelectorAll("[data-type]").forEach(button=>button.addEventListener("click",()=>showType(button.dataset.type)));
-$("#searchInput").addEventListener("input",event=>setSearch(event.target.value));
-$("#clearSearch").addEventListener("click",()=>{
-  $("#searchInput").value="";
-  setSearch("");
-  $("#searchInput").focus();
-});
-$("#closeViewer").addEventListener("click",closeViewer);
-$("#viewer").addEventListener("click",event=>{
-  if (event.target === $("#viewer")) closeViewer();
-});
-$("#viewer").addEventListener("close",()=>{
-  $("#viewerStage").replaceChildren();
-  activeFile = null;
-});
-$("#themeBtn").addEventListener("click",toggleTheme);
-$("#sideTheme").addEventListener("click",toggleTheme);
-
-function toggleTheme() {
-  const root = document.documentElement;
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("nbs-theme",next); } catch {}
-  $("#themeIcon").innerHTML = next==="dark"
-    ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-    : '<path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/>';
-  document.querySelector('meta[name="theme-color"]').content = next==="dark" ? "#0c1020" : "#f6f7fc";
-}
-function initTheme() {
-  let saved = "";
-  try { saved = localStorage.getItem("nbs-theme") || ""; } catch {}
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme = saved || (prefersDark?"dark":"light");
-  if (document.documentElement.dataset.theme === "dark") {
-    $("#themeIcon").innerHTML = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-  }
-}
-document.addEventListener("keydown",event=>{
-  if ((event.ctrlKey||event.metaKey) && event.key.toLowerCase()==="k") {
-    event.preventDefault();
-    $("#searchInput").focus();
-  }
-  if (event.key==="Escape" && $("#viewer").open) closeViewer();
-});
-async function init() {
-  $("#year").textContent = new Date().getFullYear();
-  $("#mainContent").innerHTML = `<div class="grid">${Array.from({length:6},()=>'<div class="skeleton"></div>').join("")}</div>`;
-  try {
-    const items = await fetchTree();
-    buildTree(items);
-    render();
-  } catch (error) {
-    console.error(error);
-    $("#welcomeCount").textContent = "Library unavailable";
-    $("#mainContent").innerHTML = emptyState(
-      "Could not load your notes",
-      "Check your internet connection and confirm that the GitHub repository is public and the notes folder exists.",
-      '<button class="action-btn" id="retry" type="button">Try again</button>'
-    );
-    $("#retry").addEventListener("click",init);
-  }
-}
-initTheme();
+$("#searchDesktop").addEventListener("input",e=>{const q=e.target.value;if(q.trim())renderSearch(q);else if(activeView==="search")renderHome()});
+$("#closeReader").addEventListener("click",closeReader);
+$("#fullScreenBtn").addEventListener("click",()=>{const el=$("#reader");if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()});
+$("#prevPage").addEventListener("click",()=>{if(currentPdf&&pdfPage>1){pdfPage--;renderPdfPage()}});
+$("#nextPage").addEventListener("click",()=>{if(currentPdf&&pdfPage<currentPdf.numPages){pdfPage++;renderPdfPage()}});
+$("#zoomIn").addEventListener("click",()=>{if(currentPdf){pdfScale=Math.min(2.5,pdfScale+.15);renderPdfPage()}});
+$("#zoomOut").addEventListener("click",()=>{if(currentPdf){pdfScale=Math.max(.65,pdfScale-.15);renderPdfPage()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#reader").classList.contains("open"))closeReader()});
+document.addEventListener("contextmenu",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
+document.addEventListener("copy",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
+document.addEventListener("selectstart",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
 init();
 </script>
 </body>

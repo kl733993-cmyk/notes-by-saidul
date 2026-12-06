@@ -8,20 +8,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Notes by Saidul</title>
 <style>
-:root{--bg:#f4f6fc;--ink:#17213b;--muted:#75809a;--navy:#101a36;--blue:#526dff;--line:#e8ebf4;--card:#fff;--shadow:0 14px 38px rgba(24,38,80,.08)}
+:root{--bg:#f5f7f5;--ink:#14231f;--muted:#73827c;--navy:#102b27;--blue:#147d68;--line:#e4ebe7;--card:#fff;--shadow:0 16px 42px rgba(18,55,45,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer}
-.app{min-height:100vh}.topbar{height:72px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#6f83ff,#4255df);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 18px #526dff55}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.4px;margin-top:1px}.status{font-size:12px;color:#66718b;background:#f0f2fa;border-radius:99px;padding:9px 13px;font-weight:700}
-main{max-width:1180px;margin:auto;padding:26px 22px 100px}.hero{background:radial-gradient(circle at 85% 10%,#6b7dff66,transparent 33%),linear-gradient(125deg,#111c3b,#263b75 70%,#4257a8);border-radius:28px;padding:34px 34px 30px;color:white;position:relative;overflow:hidden;box-shadow:0 20px 50px #1726532b}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:-75px;bottom:-150px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff08}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c8d2ff;font-weight:800}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:13px 0 10px;max-width:600px}.hero p{color:#d9e0ff;max-width:560px;line-height:1.6;margin:0 0 22px;font-size:14px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff38;background:#ffffff12;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:700;color:#eef1ff}
+.app{min-height:100vh}.topbar{height:72px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#20a88a,#116453);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 18px #147d6840}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.4px;margin-top:1px}.status{font-size:12px;color:#41665b;background:#edf5f0;border-radius:99px;padding:9px 13px;font-weight:700}
+main{max-width:1180px;margin:auto;padding:26px 22px 100px}.hero{background:radial-gradient(circle at 84% 12%,#8ce3c355,transparent 34%),linear-gradient(125deg,#102b27,#174d42 68%,#207b66);border-radius:28px;padding:36px 36px 32px;color:white;position:relative;overflow:hidden;box-shadow:0 20px 50px #1726532b}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:-75px;bottom:-150px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff08}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#b9f0dc;font-weight:800}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:13px 0 10px;max-width:600px}.hero p{color:#d5eee5;max-width:560px;line-height:1.6;margin:0 0 22px;font-size:14px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff38;background:#ffffff14;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:700;color:#eef1ff}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 2px 15px}.section-head h2{font-size:21px;letter-spacing:-.6px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.count{font-size:11px;color:#68738c;font-weight:800;background:#e9edfa;border-radius:99px;padding:7px 10px}
-.searchbox{margin-top:24px;position:relative}.searchbox input{width:100%;height:54px;border:1px solid #e6e9f3;border-radius:17px;padding:0 18px 0 48px;background:#fff;outline:none;box-shadow:0 5px 18px #25365e08;color:var(--ink)}.searchbox input:focus{border-color:#8796ff;box-shadow:0 0 0 4px #526dff15}.search-icon{position:absolute;left:18px;top:16px;color:#8993aa;font-size:18px}
-.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.subject{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:19px;text-align:left;box-shadow:0 5px 18px #24365d08;transition:transform .18s,box-shadow .18s;min-height:155px;position:relative;overflow:hidden;color:var(--ink)}.subject:active{transform:scale(.985)}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.subject-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--tint);color:var(--accent)}.arrow{color:#a2abc0;font-size:19px}.subject h3{margin:15px 0 5px;font-size:16px;letter-spacing:-.3px}.subject p{margin:0;color:var(--muted);font-size:12px}.subject .accent-line{height:3px;width:35px;background:var(--accent);border-radius:5px;margin-top:15px}
-.page{display:none}.page.active{display:block}.back{border:0;background:#e9edfa;color:#435078;border-radius:12px;padding:10px 14px;font-weight:800;margin:2px 0 18px}.crumb{font-size:12px;color:var(--muted);margin:0 0 7px}.page-title{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
-.item-list{display:grid;gap:11px}.item{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 15px;display:flex;align-items:center;gap:13px;min-width:0}.fileicon{width:43px;height:43px;flex:none;border-radius:13px;background:#edf0ff;color:#526dff;display:grid;place-items:center;font-size:19px}.item-info{min-width:0;flex:1}.item-info strong{display:block;font-size:13px;overflow-wrap:anywhere}.item-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.openbtn{border:0;background:#17264d;color:white;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:800;white-space:nowrap}
+.searchbox{margin-top:24px;position:relative}.searchbox input{width:100%;height:54px;border:1px solid #e6e9f3;border-radius:17px;padding:0 18px 0 48px;background:#fff;outline:none;box-shadow:0 5px 18px #25365e08;color:var(--ink)}.searchbox input:focus{border-color:#67bba2;box-shadow:0 0 0 4px #147d6815}.search-icon{position:absolute;left:18px;top:16px;color:#8993aa;font-size:18px}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.subject{background:linear-gradient(145deg,#fff,#fbfdfb);border:1px solid var(--line);border-radius:23px;padding:20px;text-align:left;box-shadow:0 7px 22px #173d3010;transition:transform .18s,box-shadow .18s;min-height:155px;position:relative;overflow:hidden;color:var(--ink)}.subject:active{transform:scale(.985)}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.subject-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:20px;background:var(--tint);color:var(--accent)}.arrow{color:#a2abc0;font-size:19px}.subject h3{margin:17px 0 5px;font-size:17px;letter-spacing:-.3px}.subject p{margin:0;color:var(--muted);font-size:12px}.subject .accent-line{height:3px;width:35px;background:var(--accent);border-radius:5px;margin-top:15px}
+.page{display:none}.page.active{display:block}.back{border:0;background:#e8f2ed;color:#245d4d;border-radius:12px;padding:10px 14px;font-weight:800;margin:2px 0 18px}.crumb{font-size:12px;color:var(--muted);margin:0 0 7px}.page-title{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.item-list{display:grid;gap:11px}.item{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 15px;display:flex;align-items:center;gap:13px;min-width:0}.fileicon{width:43px;height:43px;flex:none;border-radius:13px;background:#edf0ff;color:#526dff;display:grid;place-items:center;font-size:19px}.item-info{min-width:0;flex:1}.item-info strong{display:block;font-size:13px;overflow-wrap:anywhere}.item-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.openbtn{border:0;background:#145c4c;color:white;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:800;white-space:nowrap}
 .empty,.loading{padding:35px 18px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d9deeb;border-radius:18px;font-size:13px}.spinner{width:34px;height:34px;border:3px solid #e4e8f4;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
-body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset:0;width:100%;height:100%;height:100dvh;background:#111827;z-index:9999;display:none;flex-direction:column;overflow:hidden;overscroll-behavior:contain}.reader.show{display:flex}.readerbar{min-height:56px;background:#111b34;color:white;display:flex;align-items:center;gap:9px;padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top));flex:none;border-bottom:1px solid #ffffff16}.readerbar strong{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.readerbar button{border:0;background:#2b3a5c;color:white;border-radius:11px;min-width:38px;min-height:38px;padding:8px 10px;font-weight:800}.reader-tools{display:flex;gap:6px;align-items:center}.reader-tools button{min-width:38px}.reader-stage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 8px 35px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#252b38}.pdf-page{display:block;background:white;max-width:100%;height:auto;box-shadow:0 3px 15px #0005}.reader-frame{border:0;background:#303030;width:100%;height:100%;flex:1;display:none}.reader-progress{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111827ed;color:#fff;gap:13px}.progress-ring{width:88px;height:88px;position:relative}.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.progress-ring circle{fill:none;stroke-width:7}.progress-ring .track{stroke:#34415e}.progress-ring .value{stroke:#8294ff;stroke-linecap:round;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .2s}.progress-number{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.progress-label{font-size:12px;color:#d3dbef}.reader-error{color:#fff;text-align:center;padding:28px;max-width:420px;line-height:1.6}.reader-error button{margin-top:12px;border:0;background:#526dff;color:white;border-radius:10px;padding:11px 16px;font-weight:800}.reader-note{display:none}
+body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset:0;width:100%;height:100%;height:100dvh;background:#111827;z-index:9999;display:none;flex-direction:column;overflow:hidden;overscroll-behavior:contain}.reader.show{display:flex}.readerbar{min-height:60px;background:#102b27;color:white;display:flex;align-items:center;gap:9px;padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top));flex:none;border-bottom:1px solid #ffffff16}.readerbar strong{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.readerbar button{border:0;background:#245548;color:white;border-radius:11px;min-width:38px;min-height:38px;padding:8px 10px;font-weight:800}.reader-tools{display:flex;gap:6px;align-items:center}.reader-tools button{min-width:38px}.reader-stage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:12px 8px 35px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#252b38}.pdf-page{display:block;background:white;max-width:none;height:auto;box-shadow:0 5px 22px #0006;border-radius:2px;transform-origin:top center;will-change:transform}.reader-frame{border:0;background:#303030;width:100%;height:100%;flex:1;display:none}.reader-progress{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#111827ed;color:#fff;gap:13px}.progress-ring{width:88px;height:88px;position:relative}.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.progress-ring circle{fill:none;stroke-width:7}.progress-ring .track{stroke:#34415e}.progress-ring .value{stroke:#69d9b3;stroke-linecap:round;stroke-dasharray:251.2;stroke-dashoffset:251.2;transition:stroke-dashoffset .2s}.progress-number{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.progress-label{font-size:12px;color:#d3dbef}.reader-error{color:#fff;text-align:center;padding:28px;max-width:420px;line-height:1.6}.reader-error button{margin-top:12px;border:0;background:#147d68;color:white;border-radius:10px;padding:11px 16px;font-weight:800}.reader-note{display:none}
 .bottomnav{display:none}.footer{text-align:center;color:#929bb0;font-size:11px;padding:30px 0 8px}
-@media(max-width:760px){.topbar{height:62px;padding:0 17px}.brandmark{width:37px;height:37px}.status{font-size:10px;padding:8px 10px}main{padding:17px 15px 100px}.hero{border-radius:23px;padding:27px 22px 24px}.hero p{font-size:13px}.section-head{margin-top:27px}.section-head h2{font-size:19px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.subject{min-height:145px;padding:15px;border-radius:18px}.subject h3{font-size:14px;margin-top:13px}.subject p{font-size:11px}.subject-icon{width:39px;height:39px}.bottomnav{position:fixed;bottom:0;left:0;right:0;height:67px;padding:7px 20px calc(7px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30}.bottomnav button{border:0;background:none;color:#8490a9;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:65px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:#526dff}.item{padding:12px}.openbtn{padding:10px 11px}.page-title{font-size:24px}.footer{padding-bottom:10px}}
+@media(max-width:760px){.topbar{height:62px;padding:0 17px}.brandmark{width:37px;height:37px}.status{font-size:10px;padding:8px 10px}main{padding:17px 15px 100px}.hero{border-radius:23px;padding:27px 22px 24px}.hero p{font-size:13px}.section-head{margin-top:27px}.section-head h2{font-size:19px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{min-height:150px;padding:16px;border-radius:19px}.subject h3{font-size:14px;margin-top:13px}.subject p{font-size:11px}.subject-icon{width:39px;height:39px}.bottomnav{position:fixed;bottom:0;left:0;right:0;height:70px;padding:7px 20px calc(7px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30}.bottomnav button{border:0;background:none;color:#8490a9;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:65px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:#526dff}.item{padding:12px}.openbtn{padding:10px 11px}.page-title{font-size:24px}.footer{padding-bottom:10px}}
 @media(min-width:761px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
@@ -40,7 +40,7 @@ body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset
       <div class="hero-meta"><span class="pill">✦ Class X Library</span><span class="pill">▤ Easy to explore</span><span class="pill">◉ Mobile friendly</span></div>
     </div>
     <div class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search subjects, books or notes..." autocomplete="off"></div>
-    <div class="section-head"><div><h2>Explore Subjects</h2><p>Choose a subject to browse its notes</p></div><span class="count" id="subjectCount">6 SUBJECTS</span></div>
+    <div class="section-head"><div><h2>Explore Subjects</h2><p>Choose a subject to browse its notes</p></div><span class="count" id="subjectCount">5 SUBJECTS</span></div>
     <div id="subjectGrid" class="subject-grid">
       <div class="loading" style="grid-column:1/-1"><div class="spinner"></div>Loading your study library…</div>
     </div>
@@ -65,6 +65,7 @@ body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset
     <strong id="readerTitle">Reading note</strong>
     <div class="reader-tools"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="fullscreenBtn" aria-label="Toggle full screen">⛶</button></div>
   </div>
+  <div class="reader-note" style="display:block;background:#163b32;color:#bde9d8;text-align:center;font-size:10px;padding:6px 10px">Pinch with two fingers to zoom · Scroll to read</div>
   <div class="reader-stage" id="readerStage"><div class="reader-progress" id="readerProgress"><div class="progress-ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"></circle><circle class="value" id="progressArc" cx="50" cy="50" r="40"></circle></svg><div class="progress-number" id="progressNumber">0%</div></div><div class="progress-label" id="progressLabel">Preparing your notes…</div></div></div>
   <iframe class="reader-frame" id="readerFrame" title="Document preview" allow="fullscreen"></iframe>
 </div>
@@ -74,19 +75,19 @@ body.reader-open{overflow:hidden;touch-action:pan-y}.reader{position:fixed;inset
 /* Notes by Saidul — update these values if your GitHub repository changes. */
 const CONFIG={owner:"kl733993-cmyk",repo:"notes-by-saidul",branch:"main",fallbackBranch:"master",root:"library/Notes"};
 const SUBJECTS=[
- {name:"English",folder:"English",icon:"A",tint:"#edf0ff",accent:"#5368f5",books:["First Flight","Footprints Without Feet"]},
- {name:"Maths",folder:"Maths",icon:"∑",tint:"#e9f8f2",accent:"#20a477",books:[]},
- {name:"Science",folder:"Science",icon:"⚛",tint:"#fff3e8",accent:"#e58a35",books:[]},
- {name:"Social Science",folder:"Social Science",icon:"◎",tint:"#f2edff",accent:"#8962d8",books:["History","Geography","Political Science","Economics"]},
- {name:"Bengali",folder:"Bengali",icon:"অ",tint:"#fff0f2",accent:"#df6177",books:["বাংলা সাহিত্য চয়নিকা","বৈচিত্রময় অসম"]}
+ {name:"English",folder:"English",icon:"A",tint:"#e8f5ef",accent:"#167a61",books:["First Flight","Footprints Without Feet"]},
+ {name:"Maths",folder:"Maths",icon:"∑",tint:"#e6f5ee",accent:"#15946d",books:[]},
+ {name:"Science",folder:"Science",icon:"⚛",tint:"#fff2e4",accent:"#d88735",books:[]},
+ {name:"Social Science",folder:"Social Science",icon:"◎",tint:"#edf2ff",accent:"#5b72bf",books:["History","Geography","Political Science","Economics"]},
+ {name:"Bengali",folder:"Bengali",icon:"অ",tint:"#fff0ec",accent:"#d66e55",books:["বাংলা সাহিত্য চয়নিকা","বৈচিত্রময় অসম"]}
 ];
-let tree=[],activeSubject=null,currentPath="",lastOpened="";
+let tree=[],activeSubject=null,currentPath="",lastOpened="",browseStack=[];
 const $=id=>document.getElementById(id);
 const encPath=p=>p.split("/").map(encodeURIComponent).join("/");
 const rawUrl=p=>`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${encPath(p)}`;
 function iconFor(file){let e=file.split(".").pop().toLowerCase();return e==="pdf"?"▤":(["doc","docx"].includes(e)?"W":(["jpg","jpeg","png","webp"].includes(e)?"▧":"▣"))}
 function subjectCard(s,files){
- let count=files.filter(f=>f.path.startsWith(CONFIG.root+"/"+s.folder+"/")).length;
+ let count=files.filter(f=>f.path.startsWith(CONFIG.root+"/"+s.folder+"/")&&!f.path.endsWith("/.gitkeep")).length;
  return `<button class="subject" data-subject="${s.folder}" style="--tint:${s.tint};--accent:${s.accent}">
  <div class="subject-top"><div class="subject-icon">${s.icon}</div><span class="arrow">↗</span></div>
  <h3>${s.name}</h3><p>${count} ${count===1?"file":"files"} available</p><div class="accent-line"></div></button>`;
@@ -109,39 +110,47 @@ async function loadTree(){
   catch(err){$("subjectGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Could not load the notes library. Please check the GitHub repository settings and internet connection.</div>';}
  }
 }
+function immediateChildren(basePath){
+ const prefix=basePath.endsWith("/")?basePath:basePath+"/";
+ const rows=tree.filter(f=>f.path.startsWith(prefix));
+ const folders=new Map(),files=[];
+ rows.forEach(f=>{
+  const rest=f.path.slice(prefix.length);
+  if(!rest)return;
+  const slash=rest.indexOf("/");
+  if(slash>=0){
+   const name=rest.slice(0,slash);
+   if(!folders.has(name))folders.set(name,0);
+   folders.set(name,folders.get(name)+1);
+  }else if(rest!==".gitkeep") files.push({type:"file",name:rest,path:f.path});
+ });
+ return {folders:[...folders.entries()].map(([name,count])=>({type:"folder",name,path:prefix+name+"/",count})),files};
+}
 function openSubject(folder){
  activeSubject=SUBJECTS.find(s=>s.folder===folder);if(!activeSubject)return;
  $("homePage").classList.remove("active");$("browsePage").classList.add("active");
  $("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase();
  $("browseTitle").textContent=activeSubject.name;
- const files=tree.filter(f=>f.path.startsWith(CONFIG.root+"/"+folder+"/"));
- const subfolders=[...new Set(files.map(f=>f.path.split("/")[3]).filter(Boolean))];
- const hasBookFolders=activeSubject.books.length>0;
- let items=[];
- if(hasBookFolders){
-  activeSubject.books.forEach(book=>{
-   const prefix=CONFIG.root+"/"+folder+"/"+book+"/";
-   const matches=files.filter(f=>f.path.startsWith(prefix));
-   const direct=files.some(f=>f.path===CONFIG.root+"/"+folder+"/"+book);
-   if(matches.length||direct||!tree.length)items.push({type:"folder",name:book,path:prefix,count:matches.length});
-  });
-  // Also show any additional folders/files added later.
-  files.forEach(f=>{let rest=f.path.slice((CONFIG.root+"/"+folder+"/").length);let first=rest.split("/")[0];if(first&&!activeSubject.books.includes(first)&&rest.includes("/")){if(!items.some(i=>i.name===first))items.push({type:"folder",name:first,path:CONFIG.root+"/"+folder+"/"+first+"/",count:files.filter(x=>x.path.startsWith(CONFIG.root+"/"+folder+"/"+first+"/")).length})}});
-  files.filter(f=>!f.path.slice((CONFIG.root+"/"+folder+"/").length).includes("/")).forEach(f=>items.push({type:"file",name:f.path.split("/").pop(),path:f.path}));
- }else{
-  files.forEach(f=>items.push({type:"file",name:f.path.slice((CONFIG.root+"/"+folder+"/").length),path:f.path}));
- }
+ const base=CONFIG.root+"/"+folder;
+ browseStack=[{path:base,name:activeSubject.name}];
+ const found=immediateChildren(base);
+ // Always show the configured book sections, even before their first PDF is uploaded.
+ const expected=(activeSubject.books||[]).map(book=>({type:"folder",name:book,path:base+"/"+book+"/",count:tree.filter(f=>f.path.startsWith(base+"/"+book+"/")).length}));
+ const items=[...expected];
+ found.folders.forEach(f=>{if(!items.some(x=>x.name.toLocaleLowerCase()===f.name.toLocaleLowerCase()))items.push(f)});
+ items.push(...found.files);
+ // For subjects without named books, show every detected subfolder and direct file.
  showItems(items,activeSubject.name);
 }
 function showItems(items,title){
- $("browseSub").textContent=items.length? "Select a book section or open a note":"Notes will appear here as soon as you upload them.";
- $("itemList").innerHTML=items.length?items.map((it,i)=>`<div class="item"><div class="fileicon">${it.type==="folder"?"▰":iconFor(it.name)}</div><div class="item-info"><strong>${escapeHtml(it.name)}</strong><small>${it.type==="folder"?`${it.count} notes · Open section`:"Study material · "+it.name.split(".").pop().toUpperCase()}</small></div><button class="openbtn" data-index="${i}">${it.type==="folder"?"OPEN":"READ"}</button></div>`).join(""):'<div class="empty">No notes uploaded in this section yet.<br><br>Add files to the matching folder in your GitHub repository.</div>';
+ $("browseSub").textContent=items.length?"Open a book folder or choose a note to read":"No notes have been uploaded here yet.";
+ $("itemList").innerHTML=items.length?items.map((it,i)=>`<div class="item"><div class="fileicon">${it.type==="folder"?"▰":iconFor(it.name)}</div><div class="item-info"><strong>${escapeHtml(it.name)}</strong><small>${it.type==="folder"?`${it.count} files inside · Folder`:"Study material · "+it.name.split(".").pop().toUpperCase()}</small></div><button class="openbtn" data-index="${i}">${it.type==="folder"?"OPEN":"READ"}</button></div>`).join(""):'<div class="empty">No notes uploaded in this section yet.<br><br>Upload PDFs into this folder. Empty GitHub folders need a .gitkeep placeholder file to appear.</div>';
  $("itemList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{let it=items[Number(b.dataset.index)];if(it.type==="folder")openFolder(it.path,it.name);else openFile(it.path,it.name)}));
 }
 function openFolder(path,name){
- const files=tree.filter(f=>f.path.startsWith(path));
- const folders=[...new Set(files.map(f=>{let r=f.path.slice(path.length);return r.includes("/")?r.split("/")[0]:null}).filter(Boolean))];
- const items=[...folders.map(n=>({type:"folder",name:n,path:path+n+"/",count:files.filter(f=>f.path.startsWith(path+n+"/")).length})),...files.filter(f=>!f.path.slice(path.length).includes("/")).map(f=>({type:"file",name:f.path.slice(path.length),path:f.path}))];
+ browseStack.push({path:path.replace(/\/$/,""),name});
+ const found=immediateChildren(path);
+ const items=[...found.folders,...found.files];
  $("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase()+"  /  "+name.toUpperCase();
  $("browseTitle").textContent=name;showItems(items,name);
 }
@@ -156,7 +165,8 @@ function showReaderError(message){
  $("readerProgress").innerHTML='<div class="reader-error">'+escapeHtml(message)+'<br><button id="retryReader">Try again</button></div>';
  $("retryReader").addEventListener("click",()=>{if(lastOpened)loadPdf(lastOpened)});
 }
-async function loadPdf(url){
+async function loadPdf(url,preserveScroll=false){
+ const savedScroll=preserveScroll?$("readerStage").scrollTop:0;
  const token=++pdfRenderToken;pdfDocument=null;
  $("readerFrame").style.display="none";$("readerStage").style.display="flex";
  $("readerStage").innerHTML='<div class="reader-progress" id="readerProgress"><div class="progress-ring"><svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"></circle><circle class="value" id="progressArc" cx="50" cy="50" r="40"></circle></svg><div class="progress-number" id="progressNumber">0%</div></div><div class="progress-label" id="progressLabel">Loading PDF…</div></div>';
@@ -183,7 +193,7 @@ async function loadPdf(url){
    await page.render({canvasContext:ctx,viewport,transform:dpr===1?null:[dpr,0,0,dpr,0,0]}).promise;
    setReaderProgress(35+(pageNo/total*65),`Rendering page ${pageNo} of ${total}…`);
   }
-  if(token===pdfRenderToken){$("readerProgress").remove();$("readerStage").scrollTop=0;}
+  if(token===pdfRenderToken){$("readerProgress").remove();$("readerStage").scrollTop=savedScroll;}
  }catch(err){if(token===pdfRenderToken)showReaderError(err&&err.message?err.message:"Unable to display this PDF.")}
 }
 function openFile(path,name){
@@ -193,11 +203,39 @@ function openFile(path,name){
  else{$("readerStage").style.display="none";$("readerFrame").style.display="block";$("readerFrame").src=lastOpened;}
  const el=$("reader");if(el.requestFullscreen){el.requestFullscreen().catch(()=>{});} 
 }
-function closeReader(){pdfRenderToken++;$("reader").classList.remove("show");document.body.classList.remove("reader-open");$("readerFrame").src="about:blank";$("readerStage").innerHTML="";if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}
-function changeZoom(delta){if(!pdfDocument)return;pdfScale=Math.max(.65,Math.min(2.2,pdfScale+delta));const currentUrl=lastOpened;loadPdf(currentUrl)}
+function closeReader(){pinchActive=false;pdfRenderToken++;$("reader").classList.remove("show");document.body.classList.remove("reader-open");$("readerFrame").src="about:blank";$("readerStage").innerHTML="";if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});}
+function changeZoom(delta){if(!pdfDocument)return;pdfScale=Math.max(.65,Math.min(2.8,pdfScale+delta));loadPdf(lastOpened,true)}
+// Native-feeling two-finger pinch zoom for the in-app PDF canvas reader.
+let pinchStartDistance=0,pinchStartScale=1,pinchActive=false,pinchLastRatio=1;
+function touchDistance(t1,t2){const dx=t1.clientX-t2.clientX,dy=t1.clientY-t2.clientY;return Math.hypot(dx,dy)}
+const pdfStage=$("readerStage");
+pdfStage.addEventListener("touchstart",e=>{
+ if(e.touches.length===2&&pdfDocument){pinchActive=true;pinchStartDistance=touchDistance(e.touches[0],e.touches[1]);pinchStartScale=pdfScale;pinchLastRatio=1;}
+},{passive:true});
+pdfStage.addEventListener("touchmove",e=>{
+ if(!pinchActive||e.touches.length!==2)return;
+ e.preventDefault();
+ const ratio=touchDistance(e.touches[0],e.touches[1])/pinchStartDistance;
+ pinchLastRatio=ratio;
+ pdfStage.querySelectorAll(".pdf-page").forEach(page=>{page.style.transform=`scale(${Math.max(.65,Math.min(2.8,ratio))})`;page.style.transformOrigin="top center";});
+},{passive:false});
+function finishPinch(){
+ if(!pinchActive)return;pinchActive=false;
+ const next=Math.max(.65,Math.min(2.8,pinchStartScale*pinchLastRatio));
+ pdfStage.querySelectorAll(".pdf-page").forEach(page=>page.style.transform="");
+ if(Math.abs(next-pdfScale)>.04){pdfScale=next;loadPdf(lastOpened,true);}
+}
+pdfStage.addEventListener("touchend",e=>{if(e.touches.length<2)finishPinch();},{passive:true});
+pdfStage.addEventListener("touchcancel",finishPinch,{passive:true});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function goHome(){$("browsePage").classList.remove("active");$("homePage").classList.add("active");$("homeNav").classList.add("active");$("subjectsNav").classList.remove("active")}
-$("backBtn").addEventListener("click",goHome);
+function goHome(){$("browsePage").classList.remove("active");$("homePage").classList.add("active");$("homeNav").classList.add("active");$("subjectsNav").classList.remove("active");browseStack=[]}
+function goBack(){
+ if(browseStack.length>1){browseStack.pop();const current=browseStack[browseStack.length-1];const found=immediateChildren(current.path);const items=[...found.folders,...found.files];
+  if(browseStack.length===1&&activeSubject.books.length){activeSubject.books.forEach(book=>{if(!items.some(x=>x.name.toLowerCase()===book.toLowerCase()))items.unshift({type:"folder",name:book,path:current.path+"/"+book+"/",count:tree.filter(f=>f.path.startsWith(current.path+"/"+book+"/")).length})})}
+  $("browseTitle").textContent=current.name;$("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase()+(browseStack.length>1?"  /  "+current.name.toUpperCase():"");showItems(items,current.name);
+ }else goHome();
+}
+$("backBtn").addEventListener("click",goBack);
 $("closeReader").addEventListener("click",closeReader);
 $("zoomIn").addEventListener("click",()=>changeZoom(.15));
 $("zoomOut").addEventListener("click",()=>changeZoom(-.15));

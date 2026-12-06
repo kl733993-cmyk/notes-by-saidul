@@ -2,153 +2,157 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#11182e">
-<meta name="description" content="Notes by Saidul — a read-only academic library for notes and textbooks.">
-<title>Notes by Saidul | Academic Library</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101a36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Notes by Saidul</title>
 <style>
-:root{--bg:#f5f6fb;--paper:#fff;--ink:#19213b;--muted:#7c849c;--line:#e7e9f1;--purple:#5c56dc;--purple2:#8983fa;--pale:#eeedff;--navy:#11182e;--shadow:0 12px 34px #1820440d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #aaa6ff;outline-offset:2px}
-.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:white;padding:25px 17px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;padding:3px 9px 28px}.logo{height:42px;width:42px;border-radius:14px;background:linear-gradient(145deg,#9690ff,#514bd0);display:grid;place-items:center;font:800 20px Manrope;box-shadow:0 8px 20px #5550ce55}.brand strong{font:800 14px Manrope;letter-spacing:.3px}.brand small{display:block;color:#9da7c2;font-size:9px;letter-spacing:1.5px;margin-top:4px}.nav-label{font-size:9px;letter-spacing:1.7px;color:#78839f;font-weight:700;padding:10px 12px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#bdc4d7;text-align:left;padding:11px 13px;border-radius:12px;font-size:12px;font-weight:600;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff12;color:white}.nav button.active{box-shadow:inset 3px 0 #8d87ff}.nav .ni{width:19px;text-align:center;font-size:16px}.side-foot{margin-top:auto;padding:15px 12px;border-top:1px solid #ffffff17;color:#8e99b2;font-size:10px;line-height:1.7}.side-foot b{display:block;color:#e0e5f2;font-size:11px}
-.main{margin-left:250px;min-height:100vh}.topbar{height:74px;position:sticky;top:0;z-index:15;background:#ffffffd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,4vw,55px)}.eyebrow{font-size:9px;letter-spacing:1.7px;color:var(--muted);font-weight:700}.top-title{font:800 16px Manrope;margin-top:3px}.search{width:min(330px,35vw);height:40px;border:1px solid var(--line);background:#f3f4fa;border-radius:12px;display:flex;align-items:center;gap:9px;padding:0 12px}.search span{color:#858ca3}.search input{border:0;outline:0;background:transparent;width:100%;font-size:11px;color:var(--ink)}.avatar{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#263154,#6873ac);display:grid;place-items:center;color:#fff;font:800 12px Manrope}.top-actions{display:flex;align-items:center;gap:11px}
-.mobile-head{display:none}.content{max-width:1450px;margin:auto;padding:32px clamp(22px,4vw,55px) 70px}.hero{min-height:218px;border-radius:25px;background:linear-gradient(112deg,#171e3d,#292d69 57%,#5550d6);color:white;position:relative;overflow:hidden;padding:35px 38px;display:flex;align-items:center;box-shadow:0 18px 40px #25285b24}.hero:before{content:"";position:absolute;width:350px;height:350px;border:1px solid #ffffff19;border-radius:50%;right:5%;top:-205px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.hero-copy{position:relative;z-index:2;max-width:620px}.hero-kicker{color:#c9c8ff;font-size:9px;font-weight:700;letter-spacing:2px}.hero h1{font:800 clamp(28px,3.2vw,40px)/1.14 Manrope;letter-spacing:-1px;margin:12px 0 10px}.hero p{font-size:12px;line-height:1.7;color:#d6d8f1;margin:0;max-width:460px}.hero-chip{display:inline-block;margin-top:20px;border:1px solid #ffffff28;background:#ffffff13;border-radius:30px;padding:8px 12px;font-size:9px;color:#efefff}.books-art{position:absolute;right:8%;bottom:-12px;width:220px;height:180px;opacity:.9}.book{position:absolute;bottom:0;width:105px;height:140px;border-radius:7px 12px 12px 7px;box-shadow:10px 8px 24px #080d2c66;transform:rotate(10deg);background:linear-gradient(145deg,#aaa5ff,#5c55db);border-left:7px solid #d8d5ff}.book:after{content:"";position:absolute;left:16px;right:12px;top:28px;height:2px;background:#ffffff80;box-shadow:0 10px #ffffff60,0 20px #ffffff60,0 30px #ffffff60}.book.b2{right:72px;bottom:-9px;transform:rotate(-12deg);background:linear-gradient(145deg,#f5d9aa,#c88f56);border-color:#ffe6c2}.book.b3{right:0;bottom:-8px;transform:rotate(18deg);background:linear-gradient(145deg,#8ed5c8,#398d9a);border-color:#b9f0e6}
-.shelf-section{margin-top:34px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}.section-head h2{font:800 17px Manrope;margin:0}.section-head p{font-size:10px;color:var(--muted);margin:5px 0 0}.section-count{font-size:10px;color:var(--muted)}.shelf{display:flex;gap:13px;overflow-x:auto;overflow-y:hidden;padding:3px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#c9c8e8 transparent;overscroll-behavior-x:contain}.shelf::-webkit-scrollbar{height:6px}.shelf::-webkit-scrollbar-thumb{background:#d2d2e8;border-radius:9px}.folder-card{flex:0 0 188px;min-height:142px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:16px;color:var(--ink);scroll-snap-align:start;transition:.2s;position:relative}.folder-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d5d2ff}.folder-icon{height:42px;width:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;margin-bottom:13px}.folder-card strong{font:700 12px Manrope;display:block;line-height:1.35}.folder-card small{display:block;font-size:9px;color:var(--muted);margin-top:6px}.folder-arrow{position:absolute;right:14px;top:15px;color:#9ba1b4;font-size:15px}.shelf-empty{padding:18px 20px;border:1px dashed #d9dce8;border-radius:16px;color:var(--muted);font-size:11px;width:100%;background:#ffffff80}
-.pathbar{font-size:11px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 19px}.pathbar button{border:0;background:transparent;color:var(--purple);font-weight:700;padding:2px}.pathbar button.current{color:var(--ink)}.view-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.view-head h2{font:800 20px Manrope;margin:0}.subtle{font-size:10px;color:var(--muted);margin-top:5px}.back{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font-size:10px;font-weight:700;color:var(--ink)}.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px}.file-card{min-height:139px;border:1px solid var(--line);background:white;border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:.2s}.file-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d5d2ff}.file-top{display:flex;justify-content:space-between;align-items:center}.file-icon{width:38px;height:38px;border-radius:12px;background:#eeedff;display:grid;place-items:center;font-size:18px}.file-type{font-size:8px;color:var(--muted);font-weight:700;letter-spacing:1px}.file-name{font:700 11px/1.5 Manrope;overflow-wrap:anywhere}.file-meta{font-size:9px;color:var(--muted);margin-top:auto;display:flex;justify-content:space-between}.empty{background:white;border:1px dashed #d9dce8;border-radius:18px;text-align:center;padding:40px 18px;color:var(--muted)}.empty .symbol{font-size:27px;margin-bottom:8px}.empty b{display:block;color:var(--ink);font:700 13px Manrope;margin-bottom:5px}.empty p{font-size:10px;margin:0;line-height:1.6}
-.reader{display:none;position:fixed;inset:0;z-index:60;background:#11182e;flex-direction:column;color:white}.reader.open{display:flex}.reader-bar{height:60px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 15px;border-bottom:1px solid #ffffff19}.reader-bar button,.reader-controls button{border:1px solid #ffffff28;background:#ffffff0c;color:white;border-radius:10px;padding:8px 11px;font-size:10px}.reader-title{font:700 12px Manrope;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.reader-body{position:relative;flex:1;overflow:auto;background:#e9ebf2;padding:16px;display:block;overscroll-behavior:contain}.reader-page{background:transparent;color:#20263a;width:min(940px,100%);min-height:100%;margin:0 auto;overflow:visible}.pdf-sheet{background:#fff;margin:0 auto 16px;box-shadow:0 5px 22px #00000016;overflow:hidden}.pdf-sheet canvas{display:block;max-width:100%;height:auto;margin:0 auto}.load-overlay{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#e9ebf2eF;transition:opacity .25s}.load-overlay[hidden]{display:none}.load-card{display:grid;justify-items:center;gap:13px;padding:23px 30px;border:1px solid #ffffff;border-radius:20px;background:#ffffffed;box-shadow:0 14px 38px #18204418;color:#19213b}.progress-ring{width:86px;height:86px;transform:rotate(-90deg)}.progress-ring circle{fill:none;stroke-width:7}.progress-ring .track{stroke:#e9e9f5}.progress-ring .value{stroke:#5c56dc;stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;transition:stroke-dashoffset .18s ease}.progress-number{font:800 18px Manrope;fill:#19213b;text-anchor:middle;dominant-baseline:middle;transform:rotate(90deg);transform-origin:43px 43px}.load-title{font:700 12px Manrope}.load-subtitle{font-size:10px;color:#7c849c}.reader-page iframe{width:100%;height:100%;min-height:75vh;border:0}.reader-page img{display:block;max-width:100%;max-height:calc(100vh - 110px);object-fit:contain;margin:auto}.reader-page video{width:100%;max-height:calc(100vh - 110px);background:#111}.reader-controls{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px;border-top:1px solid #ffffff19}.reader-controls span{font-size:10px;color:#c7cde0;min-width:150px;text-align:center}.reader-controls button:disabled{opacity:.35}.paper{padding:clamp(24px,5vw,58px);min-height:100%;font-family:"DM Sans",sans-serif;line-height:1.8;background-image:linear-gradient(#e9edf8 1px,transparent 1px);background-size:100% 34px;user-select:none;-webkit-user-select:none}.paper h1,.paper h2,.paper h3{font-family:Caveat,cursive;color:#443cb5;line-height:1.15}.paper h1{font-size:40px}.paper h2{font-size:31px;margin:25px 0 8px}.paper p,.paper li{font-size:13px}.paper table{border-collapse:collapse;width:100%;background:#ffffffdf}.paper td,.paper th{border:1px solid #dfe3ef;padding:8px;font-size:11px}.paper img{max-width:100%}
-.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);opacity:0;z-index:100;background:#202844;color:white;border-radius:10px;padding:10px 15px;font-size:10px;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}.mobile-nav{display:none}.loading{padding:25px;color:var(--muted);font-size:11px}
-@media(max-width:850px){.sidebar{display:none}.main{margin:0}.topbar{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 10px}.mobile-brand{display:flex;align-items:center;gap:9px}.mobile-brand .logo{width:36px;height:36px}.mobile-brand strong{font:800 12px Manrope}.mobile-brand small{display:block;font-size:8px;color:var(--muted);letter-spacing:1.2px;margin-top:3px}.mobile-head .avatar{width:34px;height:34px}.content{padding:12px 16px 95px}.hero{padding:26px 22px;min-height:205px;border-radius:21px}.hero h1{font-size:29px}.hero p{font-size:10px}.hero-copy{max-width:78%}.books-art{right:-8%;transform:scale(.8);transform-origin:bottom right;opacity:.55}.shelf-section{margin-top:27px}.section-head h2{font-size:15px}.folder-card{flex-basis:155px;min-height:132px;padding:13px}.folder-icon{width:37px;height:37px;margin-bottom:11px}.folder-card strong{font-size:11px}.file-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.file-card{min-height:130px;padding:11px}.file-name{font-size:10px}.mobile-nav{position:fixed;display:flex;left:0;right:0;bottom:0;z-index:30;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.mobile-nav button{border:0;background:transparent;color:#8990a4;display:grid;justify-items:center;gap:3px;font-size:9px;min-width:55px}.mobile-nav b{font-size:18px;font-weight:400}.mobile-nav button.active{color:var(--purple);font-weight:700}.reader-bar{height:55px;padding:0 9px}.reader-body{padding:7px}.reader-controls{gap:6px}.load-card{padding:19px 24px}.progress-ring{width:78px;height:78px}.reader-controls button{padding:8px}.paper{padding:23px 19px}}
-@media(max-width:390px){.hero-copy{max-width:100%}.books-art{opacity:.18}.folder-card{flex-basis:145px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+:root{--bg:#f4f6fc;--ink:#17213b;--muted:#75809a;--navy:#101a36;--blue:#526dff;--line:#e8ebf4;--card:#fff;--shadow:0 14px 38px rgba(24,38,80,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh}.topbar{height:72px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.5px}.brandmark{width:40px;height:40px;border-radius:14px;background:linear-gradient(145deg,#6f83ff,#4255df);display:grid;place-items:center;color:white;font-size:19px;box-shadow:0 7px 18px #526dff55}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.4px;margin-top:1px}.status{font-size:12px;color:#66718b;background:#f0f2fa;border-radius:99px;padding:9px 13px;font-weight:700}
+main{max-width:1180px;margin:auto;padding:26px 22px 100px}.hero{background:radial-gradient(circle at 85% 10%,#6b7dff66,transparent 33%),linear-gradient(125deg,#111c3b,#263b75 70%,#4257a8);border-radius:28px;padding:34px 34px 30px;color:white;position:relative;overflow:hidden;box-shadow:0 20px 50px #1726532b}.hero:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:-75px;bottom:-150px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff08}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c8d2ff;font-weight:800}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.08;letter-spacing:-1.6px;margin:13px 0 10px;max-width:600px}.hero p{color:#d9e0ff;max-width:560px;line-height:1.6;margin:0 0 22px;font-size:14px}.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff38;background:#ffffff12;padding:8px 12px;border-radius:99px;font-size:11px;font-weight:700;color:#eef1ff}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:32px 2px 15px}.section-head h2{font-size:21px;letter-spacing:-.6px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.count{font-size:11px;color:#68738c;font-weight:800;background:#e9edfa;border-radius:99px;padding:7px 10px}
+.searchbox{margin-top:24px;position:relative}.searchbox input{width:100%;height:54px;border:1px solid #e6e9f3;border-radius:17px;padding:0 18px 0 48px;background:#fff;outline:none;box-shadow:0 5px 18px #25365e08;color:var(--ink)}.searchbox input:focus{border-color:#8796ff;box-shadow:0 0 0 4px #526dff15}.search-icon{position:absolute;left:18px;top:16px;color:#8993aa;font-size:18px}
+.subject-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.subject{background:var(--card);border:1px solid var(--line);border-radius:21px;padding:19px;text-align:left;box-shadow:0 5px 18px #24365d08;transition:transform .18s,box-shadow .18s;min-height:155px;position:relative;overflow:hidden;color:var(--ink)}.subject:active{transform:scale(.985)}.subject:hover{transform:translateY(-3px);box-shadow:var(--shadow)}.subject-top{display:flex;justify-content:space-between;align-items:center}.subject-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;font-size:20px;background:var(--tint);color:var(--accent)}.arrow{color:#a2abc0;font-size:19px}.subject h3{margin:15px 0 5px;font-size:16px;letter-spacing:-.3px}.subject p{margin:0;color:var(--muted);font-size:12px}.subject .accent-line{height:3px;width:35px;background:var(--accent);border-radius:5px;margin-top:15px}
+.page{display:none}.page.active{display:block}.back{border:0;background:#e9edfa;color:#435078;border-radius:12px;padding:10px 14px;font-weight:800;margin:2px 0 18px}.crumb{font-size:12px;color:var(--muted);margin:0 0 7px}.page-title{font-size:27px;letter-spacing:-1px;margin:0 0 6px}.page-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+.item-list{display:grid;gap:11px}.item{background:white;border:1px solid var(--line);border-radius:17px;padding:14px 15px;display:flex;align-items:center;gap:13px;min-width:0}.fileicon{width:43px;height:43px;flex:none;border-radius:13px;background:#edf0ff;color:#526dff;display:grid;place-items:center;font-size:19px}.item-info{min-width:0;flex:1}.item-info strong{display:block;font-size:13px;overflow-wrap:anywhere}.item-info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.openbtn{border:0;background:#17264d;color:white;border-radius:12px;padding:10px 13px;font-size:11px;font-weight:800;white-space:nowrap}
+.empty,.loading{padding:35px 18px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d9deeb;border-radius:18px;font-size:13px}.spinner{width:34px;height:34px;border:3px solid #e4e8f4;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+.reader{position:fixed;inset:0;background:#101522;z-index:50;display:none;flex-direction:column}.reader.show{display:flex}.readerbar{height:58px;background:#18213a;color:white;display:flex;align-items:center;gap:12px;padding:0 14px;flex:none}.readerbar strong{font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.readerbar button{border:0;background:#303d5c;color:white;border-radius:10px;padding:9px 12px;font-weight:800}.reader iframe{border:0;background:#303030;width:100%;height:100%;flex:1}.reader-note{color:#cbd3e7;font-size:11px;padding:7px 14px;background:#202b45}
+.bottomnav{display:none}.footer{text-align:center;color:#929bb0;font-size:11px;padding:30px 0 8px}
+@media(max-width:760px){.topbar{height:62px;padding:0 17px}.brandmark{width:37px;height:37px}.status{font-size:10px;padding:8px 10px}main{padding:17px 15px 100px}.hero{border-radius:23px;padding:27px 22px 24px}.hero p{font-size:13px}.section-head{margin-top:27px}.section-head h2{font-size:19px}.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.subject{min-height:145px;padding:15px;border-radius:18px}.subject h3{font-size:14px;margin-top:13px}.subject p{font-size:11px}.subject-icon{width:39px;height:39px}.bottomnav{position:fixed;bottom:0;left:0;right:0;height:67px;padding:7px 20px calc(7px + env(safe-area-inset-bottom));background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;z-index:30}.bottomnav button{border:0;background:none;color:#8490a9;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:65px}.bottomnav button span{font-size:20px}.bottomnav button.active{color:#526dff}.item{padding:12px}.openbtn{padding:10px 11px}.page-title{font-size:24px}.footer{padding-bottom:10px}}
+@media(min-width:761px){.subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-  <div class="brand"><div class="logo">S</div><div><strong>NOTES BY SAIDUL</strong><small>ACADEMIC LIBRARY</small></div></div>
-  <div class="nav-label">LIBRARY</div>
-  <nav class="nav"><button class="active" data-page="home"><span class="ni">⌂</span>Home</button><button data-page="all"><span class="ni">▤</span>All materials</button></nav>
-  <div class="nav-label" id="sideCollectionsLabel" hidden>COLLECTIONS</div>
-  <nav class="nav" id="sideCollections"></nav>
-  <div class="side-foot"><b>A quiet space to learn.</b>Read-only study resources<br>Curated by Saidul Laskar</div>
-</aside>
-<main class="main">
-  <header class="topbar"><div><div class="eyebrow">PERSONAL ACADEMIC LIBRARY</div><div class="top-title" id="topTitle">Your learning space</div></div><div class="top-actions"><label class="search"><span>⌕</span><input id="desktopSearch" placeholder="Search your library..." type="search"></label><div class="avatar">SL</div></div></header>
-  <header class="mobile-head"><div class="mobile-brand"><div class="logo">S</div><div><strong>NOTES BY SAIDUL</strong><small>ACADEMIC LIBRARY</small></div></div><div class="avatar">SL</div></header>
-  <section class="content" id="content"><div class="loading">Loading your library…</div></section>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark">N</div><div>NOTES BY SAIDUL<small>YOUR STUDY LIBRARY</small></div></div>
+  <div class="status">CLASS X · HSLC</div>
+</header>
+<main>
+  <section id="homePage" class="page active">
+    <div class="hero">
+      <div class="eyebrow">A smarter way to study</div>
+      <h1>Your notes.<br>One organised place.</h1>
+      <p>Explore subject-wise study notes, chapter materials and learning resources — organised for quick access on your phone.</p>
+      <div class="hero-meta"><span class="pill">✦ Class X Library</span><span class="pill">▤ Easy to explore</span><span class="pill">◉ Mobile friendly</span></div>
+    </div>
+    <div class="searchbox"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search subjects, books or notes..." autocomplete="off"></div>
+    <div class="section-head"><div><h2>Explore Subjects</h2><p>Choose a subject to browse its notes</p></div><span class="count" id="subjectCount">6 SUBJECTS</span></div>
+    <div id="subjectGrid" class="subject-grid">
+      <div class="loading" style="grid-column:1/-1"><div class="spinner"></div>Loading your study library…</div>
+    </div>
+    <div class="footer">Made for focused learning · Notes by Saidul</div>
+  </section>
+  <section id="browsePage" class="page">
+    <button class="back" id="backBtn">← Back</button>
+    <p class="crumb" id="breadcrumb">NOTES LIBRARY</p>
+    <h1 class="page-title" id="browseTitle">Subject</h1>
+    <p class="page-sub" id="browseSub">Choose a book or open a note</p>
+    <div id="itemList" class="item-list"></div>
+  </section>
 </main>
-<nav class="mobile-nav"><button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="all"><b>▤</b>Library</button><button data-action="search"><b>⌕</b>Search</button></nav>
-<section class="reader" id="reader" aria-hidden="true">
-  <header class="reader-bar"><button id="closeReader">← Back</button><div class="reader-title" id="readerTitle">Document</div><button id="fullscreen">⛶</button></header>
-  <div class="reader-body" id="readerBody"><div class="reader-page" id="readerPage"></div><div class="load-overlay" id="loadOverlay" hidden><div class="load-card"><svg class="progress-ring" viewBox="0 0 86 86" aria-hidden="true"><circle class="track" cx="43" cy="43" r="36"></circle><circle class="value" id="progressArc" cx="43" cy="43" r="36"></circle><text class="progress-number" id="progressNumber" x="43" y="43">0%</text></svg><div class="load-title" id="loadTitle">Preparing your PDF</div><div class="load-subtitle" id="loadSubtitle">Please wait a moment…</div></div></div></div>
-  <footer class="reader-controls" id="pdfControls" hidden><span id="pageLabel">Scroll to read · PDF</span><button id="zoomOut">−</button><button id="zoomIn">+</button></footer>
-</section>
-<div class="toast" id="toast"></div>
+<nav class="bottomnav">
+  <button class="active" id="homeNav"><span>⌂</span>Home</button>
+  <button id="subjectsNav"><span>▦</span>Subjects</button>
+  <button id="searchNav"><span>⌕</span>Search</button>
+</nav>
+<div class="reader" id="reader">
+  <div class="readerbar"><button id="closeReader">✕</button><strong id="readerTitle">Reading note</strong><button id="openExternal">↗</button></div>
+  <div class="reader-note">If a document does not display in the in-app viewer, use ↗ to open it in your browser.</div>
+  <iframe id="readerFrame" title="Study note viewer" allow="fullscreen"></iframe>
+</div>
+</div>
 <script>
-/* GitHub repository configuration */
-const CONFIG={owner:"kl733993-cmyk",repo:"notes-by-saidul",branch:"main",fallbackBranch:"master",libraryRoot:"library"};
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const $=s=>document.querySelector(s),content=$("#content");
-let files=[],branch=CONFIG.branch,currentPath="",pdfDoc=null,pdfScale=1.15,toastTimer,pdfRenderToken=0;
-const icons={"notes":"📝","textbooks":"📚","english":"📘","bengali":"📕","বাংলা":"📕","maths":"📐","mathematics":"📐","computer":"💻","science":"🧪","general science":"🧪","social science":"🌍","history":"🏛️","geography":"🌏","political science":"⚖️","economics":"📊","first flight":"✈️","footprints without feet":"👣","বাংলা সাহিত্য চয়নিকা":"📗","বৈচিত্র্যময় অসম":"🌿"};
-const palettes=["#eeedff","#e8f6f1","#fff2e5","#e9f1ff","#fcecf3","#eaf6fa"];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const title=s=>s.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
-const ext=p=>(p.split(".").pop()||"").toLowerCase();
-const basename=p=>p.split("/").pop().replace(/\.[^.]+$/,"");
-const nice=p=>title(basename(p));
-function raw(p){return `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${encodeURIComponent(branch)}/${p.split("/").map(encodeURIComponent).join("/")}`;}
-function iconFor(name){return icons[name.toLowerCase()]||"📁";}
-function paletteFor(name){let n=[...name].reduce((a,c)=>a+c.charCodeAt(0),0);return palettes[n%palettes.length];}
-function children(path){let prefix=path?path+"/":"",folders=new Map(),direct=[];files.forEach(f=>{if(!f.path.startsWith(prefix))return;let rest=f.path.slice(prefix.length),parts=rest.split("/");if(parts.length===1)direct.push(f);else folders.set(parts[0],(folders.get(parts[0])||0)+1)});return{folders:[...folders].map(([name,count])=>({name,path:prefix+name,count})).sort((a,b)=>a.name.localeCompare(b.name)),files:direct.sort((a,b)=>a.path.localeCompare(b.path))};}
-function deepCount(path){return files.filter(f=>f.path.startsWith(path+"/")).length;}
-function fileKind(p){let e=ext(p);if(e==="pdf")return"PDF";if(["docx","doc"].includes(e))return"DOCUMENT";if(["pptx","ppt"].includes(e))return"PRESENTATION";if(["jpg","jpeg","png","gif","webp","svg"].includes(e))return"IMAGE";if(["mp4","webm","mov"].includes(e))return"VIDEO";if(["mp3","wav","ogg","m4a"].includes(e))return"AUDIO";if(["txt","md"].includes(e))return"TEXT";if(["html","htm"].includes(e))return"WEB NOTE";return e.toUpperCase()+" FILE";}
-function fileGlyph(p){return({PDF:"▤",DOCUMENT:"▧",PRESENTATION:"▥",IMAGE:"▧",VIDEO:"▶",AUDIO:"♫",TEXT:"≡","WEB NOTE":"⌘"})[fileKind(p)]||"◫";}
-function folderCard(f){let c=deepCount(f.path);return `<button class="folder-card" data-folder="${esc(f.path)}"><span class="folder-arrow">↗</span><span class="folder-icon" style="background:${paletteFor(f.name)}">${iconFor(f.name)}</span><strong>${esc(title(f.name))}</strong><small>${c} ${c===1?"resource":"resources"}</small></button>`;}
-function fileCard(f){return `<button class="file-card" data-file="${esc(f.path)}"><div class="file-top"><span class="file-icon">${fileGlyph(f.path)}</span><span class="file-type">${fileKind(f.path)}</span></div><div class="file-name">${esc(nice(f.path))}</div><div class="file-meta"><span>${esc(title(f.path.split("/").slice(-2,-1)[0]||"Library"))}</span><span>Read ↗</span></div></button>`;}
-function shelfBlock(path,label,subtitle){let data=children(path);if(!data.folders.length&&!data.files.length)return"";let cards=data.folders.map(folderCard).join("");if(data.files.length)cards+=data.files.map(fileCard).join("");return `<section class="shelf-section"><div class="section-head"><div><h2>${esc(label)}</h2><p>${esc(subtitle)}</p></div><span class="section-count">${deepCount(path)} resources</span></div><div class="shelf">${cards}</div></section>`;}
-function empty(head,desc){return `<div class="empty"><div class="symbol">✦</div><b>${esc(head)}</b><p>${esc(desc)}</p></div>`;}
-function renderHome(){
- let root=CONFIG.libraryRoot;
- let notes=root+"/Notes",books=root+"/Textbooks";
- let notesBlock=shelfBlock(notes,"Notes","Your organised chapter-wise and subject-wise notes");
- let booksBlock=shelfBlock(books,"Textbooks","Browse your school textbooks and book divisions");
- let other=children(root).folders.filter(f=>!["notes","textbooks"].includes(f.name.toLowerCase()));
- let extra=other.map(f=>shelfBlock(f.path,title(f.name),"Explore this collection")).join("");
- let total=files.length;
- content.innerHTML=`<div class="hero"><div class="hero-copy"><div class="hero-kicker">YOUR PERSONAL STUDY SPACE</div><h1>Study smarter.<br>Learn better.</h1><p>Your notes, textbooks and study resources, thoughtfully organised in one place.</p><div class="hero-chip">✦ &nbsp;A library curated by Saidul Laskar</div></div><div class="books-art"><div class="book"></div><div class="book b2"></div><div class="book b3"></div></div></div>
- ${notesBlock}${booksBlock}${extra}
- ${!notesBlock&&!booksBlock&&!extra?empty("Your library is ready for resources","Add folders and study files inside library/Notes or library/Textbooks in your GitHub repository."):""}`;
- $("#topTitle").textContent="Your learning space";setPage("home");
+/* Notes by Saidul — update these values if your GitHub repository changes. */
+const CONFIG={owner:"kl733993-cmyk",repo:"notes-by-saidul",branch:"main",fallbackBranch:"master",root:"library/Notes"};
+const SUBJECTS=[
+ {name:"English",folder:"English",icon:"A",tint:"#edf0ff",accent:"#5368f5",books:["First Flight","Footprints Without Feet"]},
+ {name:"Maths",folder:"Maths",icon:"∑",tint:"#e9f8f2",accent:"#20a477",books:[]},
+ {name:"Science",folder:"Science",icon:"⚛",tint:"#fff3e8",accent:"#e58a35",books:[]},
+ {name:"Social Science",folder:"Social Science",icon:"◎",tint:"#f2edff",accent:"#8962d8",books:["History","Geography","Political Science","Economics"]},
+ {name:"Bengali",folder:"Bengali",icon:"অ",tint:"#fff0f2",accent:"#df6177",books:["বাংলা সাহিত্য চয়নিকা","বৈচিত্রময় অসম"]}
+];
+let tree=[],activeSubject=null,currentPath="",lastOpened="";
+const $=id=>document.getElementById(id);
+const encPath=p=>p.split("/").map(encodeURIComponent).join("/");
+const rawUrl=p=>`https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}/${encPath(p)}`;
+function iconFor(file){let e=file.split(".").pop().toLowerCase();return e==="pdf"?"▤":(["doc","docx"].includes(e)?"W":(["jpg","jpeg","png","webp"].includes(e)?"▧":"▣"))}
+function subjectCard(s,files){
+ let count=files.filter(f=>f.path.startsWith(CONFIG.root+"/"+s.folder+"/")).length;
+ return `<button class="subject" data-subject="${s.folder}" style="--tint:${s.tint};--accent:${s.accent}">
+ <div class="subject-top"><div class="subject-icon">${s.icon}</div><span class="arrow">↗</span></div>
+ <h3>${s.name}</h3><p>${count} ${count===1?"file":"files"} available</p><div class="accent-line"></div></button>`;
 }
-function renderFolder(path){
- currentPath=path;let d=children(path),parts=path.split("/"),crumb=`<div class="pathbar"><button data-folder="${CONFIG.libraryRoot}">Library</button>${parts.slice(1).map((p,i)=>`<span>›</span><button class="${i===parts.length-2?"current":""}" data-folder="${parts.slice(0,i+2).join("/")}">${esc(title(p))}</button>`).join("")}</div>`;
- content.innerHTML=`${crumb}<div class="view-head"><div><h2>${esc(title(parts[parts.length-1]))}</h2><div class="subtle">${d.folders.length} folders · ${d.files.length} files</div></div><button class="back" data-folder="${parts.slice(0,-1).join("/")}">← Back</button></div>
- ${d.folders.length?`<div class="shelf" style="margin-bottom:16px">${d.folders.map(folderCard).join("")}</div>`:""}
- ${d.files.length?`<div class="file-grid">${d.files.map(fileCard).join("")}</div>`:""}
- ${!d.folders.length&&!d.files.length?empty("No resources in this folder yet","Files added here will appear automatically."):""}`;
- $("#topTitle").textContent=title(parts[parts.length-1]);setPage("all");
+function renderSubjects(filter=""){
+ const grid=$("subjectGrid");const filtered=SUBJECTS.filter(s=>s.name.toLowerCase().includes(filter.toLowerCase())||s.books.some(b=>b.toLowerCase().includes(filter.toLowerCase())));
+ grid.innerHTML=filtered.map(s=>subjectCard(s,tree)).join("")||'<div class="empty" style="grid-column:1/-1">No matching subjects found.</div>';
+ $("subjectCount").textContent=`${filtered.length} SUBJECTS`;
+ grid.querySelectorAll("[data-subject]").forEach(b=>b.addEventListener("click",()=>openSubject(b.dataset.subject)));
 }
-function renderAll(){let d=children(CONFIG.libraryRoot);let cards=d.folders.map(f=>`<section class="shelf-section"><div class="section-head"><div><h2>${esc(title(f.name))}</h2><p>Browse this collection</p></div></div><div class="shelf">${children(f.path).folders.map(folderCard).join("")}${children(f.path).files.map(fileCard).join("")}</div></section>`).join("");content.innerHTML=`<div class="view-head"><div><h2>All materials</h2><div class="subtle">${files.length} resources in your library</div></div></div>${cards}${!cards?empty("Your library is empty","Add study materials to your GitHub library folder."):""}`;$("#topTitle").textContent="All materials";setPage("all");}
-function setPage(p){document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));}
-function renderSearch(q){let v=q.toLowerCase().trim(),m=files.filter(f=>f.path.toLowerCase().includes(v));content.innerHTML=`<div class="view-head"><div><h2>Search results</h2><div class="subtle">${m.length} matching resources</div></div></div>${m.length?`<div class="file-grid">${m.map(fileCard).join("")}</div>`:empty("No matching resources","Try another subject, book title or keyword.")}`;$("#topTitle").textContent="Search";}
-async function load(branchName){let url=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${branchName}?recursive=1`;let r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw Error("GitHub API "+r.status);let data=await r.json();return(data.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith(CONFIG.libraryRoot+"/")).map(x=>({path:x.path}));}
-async function init(){try{try{files=await load(branch)}catch(e){branch=CONFIG.fallbackBranch;files=await load(branch)}renderSide();renderHome()}catch(e){content.innerHTML=empty("Could not load the library","Check that your GitHub repository is public and the library folder exists.");console.error(e)}}
-function renderSide(){let roots=children(CONFIG.libraryRoot).folders;$("#sideCollectionsLabel").hidden=!roots.length;$("#sideCollections").innerHTML=roots.map(f=>`<button data-folder="${esc(f.path)}"><span class="ni">${iconFor(f.name)}</span>${esc(title(f.name))}</button>`).join("");}
-function openReader(path){
- let r=$("#reader"),page=$("#readerPage"),e=ext(path),url=raw(path);$("#readerTitle").textContent=nice(path);page.innerHTML='<div class="loading">Opening document…</div>';$("#pdfControls").hidden=true;hidePdfLoading();pdfDoc=null;pdfRenderToken++;r.classList.add("open");r.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
- if(e==="pdf"){loadPdf(url);return}
- if(["jpg","jpeg","png","gif","webp","svg"].includes(e)){page.innerHTML=`<img src="${url}" alt="${esc(nice(path))}" draggable="false">`;return}
- if(["mp4","webm","mov"].includes(e)){page.innerHTML=`<video controls controlsList="nodownload" disablePictureInPicture playsinline><source src="${url}"></video>`;return}
- if(["mp3","wav","ogg","m4a"].includes(e)){page.innerHTML=`<div style="padding:35px;color:#20263a"><h2>${esc(nice(path))}</h2><audio controls controlsList="nodownload" style="width:100%"><source src="${url}"></audio></div>`;return}
- if(["txt","md"].includes(e)){fetch(url).then(x=>x.text()).then(t=>page.innerHTML=`<article class="paper"><h1>${esc(nice(path))}</h1>${t.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("")}</article>`).catch(showUnsupported);return}
- if(e==="docx"){fetch(url).then(x=>x.arrayBuffer()).then(b=>mammoth.convertToHtml({arrayBuffer:b})).then(x=>page.innerHTML=`<article class="paper"><h1>${esc(nice(path))}</h1>${x.value}</article>`).catch(showUnsupported);return}
- if(["html","htm"].includes(e)){page.innerHTML=`<iframe title="${esc(nice(path))}" sandbox="" referrerpolicy="no-referrer" src="${url}"></iframe>`;return}
- if(["pptx","ppt","doc"].includes(e)){page.innerHTML=`<iframe title="${esc(nice(path))}" src="https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(url)}"></iframe>`;return}
- showUnsupported();
-}
-function showUnsupported(){ $("#readerPage").innerHTML=empty("Preview not available for this file type","For the most reliable in-site reading, upload PDF versions of your study materials.");}
-function showPdfLoading(title="Loading your PDF",subtitle="Downloading and preparing pages…"){
- const o=$("#loadOverlay");o.hidden=false;$("#loadTitle").textContent=title;$("#loadSubtitle").textContent=subtitle;setPdfProgress(0);
-}
-function setPdfProgress(value,subtitle){
- const n=Math.max(0,Math.min(100,Math.round(value)));$("#progressNumber").textContent=n+"%";$("#progressArc").style.strokeDashoffset=String(226.2*(1-n/100));if(subtitle)$("#loadSubtitle").textContent=subtitle;
-}
-function hidePdfLoading(){const o=$("#loadOverlay");if(o)o.hidden=true;}
-async function loadPdf(url){
- const token=++pdfRenderToken;try{
-  if(!window.pdfjsLib)throw Error("PDF.js unavailable");showPdfLoading("Loading your PDF","Connecting to the file…");
-  const task=pdfjsLib.getDocument({url});task.onProgress=({loaded,total})=>{if(token!==pdfRenderToken)return;const pct=total?Math.min(72,Math.round(loaded/total*72)):18;setPdfProgress(pct,total?`Downloading PDF… ${Math.round(loaded/total*100)}%`:"Downloading PDF…");};
-  pdfDoc=await task.promise;if(token!==pdfRenderToken)return;pdfScale=1.15;$("#pdfControls").hidden=false;await drawPdf();
- }catch(e){if(token!==pdfRenderToken)return;hidePdfLoading();$("#readerPage").innerHTML=empty("Could not open this PDF","Check that the PDF is publicly accessible in your GitHub repository.");console.error(e)}
-}
-async function drawPdf(){
- if(!pdfDoc)return;const token=pdfRenderToken,doc=pdfDoc,holder=$("#readerPage");showPdfLoading("Preparing your pages","Rendering page previews…");holder.innerHTML="";holder.style.width="100%";const total=doc.numPages;
+async function loadTree(){
+ const url=`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.branch}?recursive=1`;
  try{
-  for(let n=1;n<=total;n++){
-   if(token!==pdfRenderToken||doc!==pdfDoc)return;
-   const p=await doc.getPage(n),v=p.getViewport({scale:pdfScale}),ratio=Math.min(window.devicePixelRatio||1,2),c=document.createElement("canvas"),ctx=c.getContext("2d");
-   c.width=Math.floor(v.width*ratio);c.height=Math.floor(v.height*ratio);c.style.width=v.width+"px";c.style.height="auto";c.style.maxWidth="100%";ctx.setTransform(ratio,0,0,ratio,0,0);
-   const sheet=document.createElement("div");sheet.className="pdf-sheet";sheet.dataset.page=n;sheet.appendChild(c);holder.appendChild(sheet);
-   await p.render({canvasContext:ctx,viewport:v}).promise;
-   setPdfProgress(72+Math.round(n/total*28),`Rendering page ${n} of ${total}…`);
-  }
-  if(token!==pdfRenderToken)return;$("#pageLabel").textContent=`Scroll to read · ${total} pages`;setPdfProgress(100,"Your document is ready");setTimeout(()=>{if(token===pdfRenderToken)hidePdfLoading()},450);
- }catch(e){if(token!==pdfRenderToken)return;hidePdfLoading();holder.innerHTML=empty("This PDF could not be displayed","Try opening it again or uploading a smaller PDF.");console.error(e)}
+  let r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw Error("main branch");
+  let d=await r.json();tree=(d.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith(CONFIG.root+"/"));
+  renderSubjects();return;
+ }catch(e){
+  try{let r=await fetch(`https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/git/trees/${CONFIG.fallbackBranch}?recursive=1`);if(!r.ok)throw Error();let d=await r.json();tree=(d.tree||[]).filter(x=>x.type==="blob"&&x.path.startsWith(CONFIG.root+"/"));renderSubjects();}
+  catch(err){$("subjectGrid").innerHTML='<div class="empty" style="grid-column:1/-1">Could not load the notes library. Please check the GitHub repository settings and internet connection.</div>';}
+ }
 }
-function closeReader(){pdfRenderToken++;let media=$("#readerPage").querySelector("video,audio");if(media)media.pause();hidePdfLoading();$("#reader").classList.remove("open");$("#reader").setAttribute("aria-hidden","true");document.body.style.overflow="";pdfDoc=null;}
-document.addEventListener("click",e=>{let f=e.target.closest("[data-file]");if(f){openReader(f.dataset.file);return}let d=e.target.closest("[data-folder]");if(d){renderFolder(d.dataset.folder);return}let p=e.target.closest("[data-page]");if(p){if(p.dataset.page==="home")renderHome();else renderAll();return}if(e.target.closest('[data-action="search"]')){content.innerHTML=`<label class="search" style="width:100%;margin-bottom:18px"><span>⌕</span><input id="mobileSearch" placeholder="Search notes and textbooks..." type="search"></label><div id="searchResults">${empty("Search your library","Type a subject, book or file name.")}</div>`;let input=$("#mobileSearch");input.focus();input.addEventListener("input",()=>{let q=input.value.trim().toLowerCase(),m=files.filter(f=>f.path.toLowerCase().includes(q));$("#searchResults").innerHTML=q?(m.length?`<div class="file-grid">${m.map(fileCard).join("")}</div>`:empty("No matching resources","Try another keyword.")):empty("Search your library","Type a subject, book or file name.")});}});
-$("#desktopSearch").addEventListener("input",e=>{if(e.target.value.trim())renderSearch(e.target.value);else renderHome()});
-$("#closeReader").onclick=closeReader;$("#fullscreen").onclick=()=>{if(!document.fullscreenElement)$("#reader").requestFullscreen?.();else document.exitFullscreen?.()};
-$("#zoomIn").onclick=()=>{if(pdfDoc){pdfScale=Math.min(2.1,pdfScale+.15);pdfRenderToken++;drawPdf()}};$("#zoomOut").onclick=()=>{if(pdfDoc){pdfScale=Math.max(.65,pdfScale-.15);pdfRenderToken++;drawPdf()}};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#reader").classList.contains("open"))closeReader()});
-document.addEventListener("contextmenu",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
-document.addEventListener("copy",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
-document.addEventListener("selectstart",e=>{if($("#reader").classList.contains("open"))e.preventDefault()});
-init();
+function openSubject(folder){
+ activeSubject=SUBJECTS.find(s=>s.folder===folder);if(!activeSubject)return;
+ $("homePage").classList.remove("active");$("browsePage").classList.add("active");
+ $("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase();
+ $("browseTitle").textContent=activeSubject.name;
+ const files=tree.filter(f=>f.path.startsWith(CONFIG.root+"/"+folder+"/"));
+ const subfolders=[...new Set(files.map(f=>f.path.split("/")[3]).filter(Boolean))];
+ const hasBookFolders=activeSubject.books.length>0;
+ let items=[];
+ if(hasBookFolders){
+  activeSubject.books.forEach(book=>{
+   const prefix=CONFIG.root+"/"+folder+"/"+book+"/";
+   const matches=files.filter(f=>f.path.startsWith(prefix));
+   const direct=files.some(f=>f.path===CONFIG.root+"/"+folder+"/"+book);
+   if(matches.length||direct||!tree.length)items.push({type:"folder",name:book,path:prefix,count:matches.length});
+  });
+  // Also show any additional folders/files added later.
+  files.forEach(f=>{let rest=f.path.slice((CONFIG.root+"/"+folder+"/").length);let first=rest.split("/")[0];if(first&&!activeSubject.books.includes(first)&&rest.includes("/")){if(!items.some(i=>i.name===first))items.push({type:"folder",name:first,path:CONFIG.root+"/"+folder+"/"+first+"/",count:files.filter(x=>x.path.startsWith(CONFIG.root+"/"+folder+"/"+first+"/")).length})}});
+  files.filter(f=>!f.path.slice((CONFIG.root+"/"+folder+"/").length).includes("/")).forEach(f=>items.push({type:"file",name:f.path.split("/").pop(),path:f.path}));
+ }else{
+  files.forEach(f=>items.push({type:"file",name:f.path.slice((CONFIG.root+"/"+folder+"/").length),path:f.path}));
+ }
+ showItems(items,activeSubject.name);
+}
+function showItems(items,title){
+ $("browseSub").textContent=items.length? "Select a book section or open a note":"Notes will appear here as soon as you upload them.";
+ $("itemList").innerHTML=items.length?items.map((it,i)=>`<div class="item"><div class="fileicon">${it.type==="folder"?"▰":iconFor(it.name)}</div><div class="item-info"><strong>${escapeHtml(it.name)}</strong><small>${it.type==="folder"?`${it.count} notes · Open section`:"Study material · "+it.name.split(".").pop().toUpperCase()}</small></div><button class="openbtn" data-index="${i}">${it.type==="folder"?"OPEN":"READ"}</button></div>`).join(""):'<div class="empty">No notes uploaded in this section yet.<br><br>Add files to the matching folder in your GitHub repository.</div>';
+ $("itemList").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{let it=items[Number(b.dataset.index)];if(it.type==="folder")openFolder(it.path,it.name);else openFile(it.path,it.name)}));
+}
+function openFolder(path,name){
+ const files=tree.filter(f=>f.path.startsWith(path));
+ const folders=[...new Set(files.map(f=>{let r=f.path.slice(path.length);return r.includes("/")?r.split("/")[0]:null}).filter(Boolean))];
+ const items=[...folders.map(n=>({type:"folder",name:n,path:path+n+"/",count:files.filter(f=>f.path.startsWith(path+n+"/")).length})),...files.filter(f=>!f.path.slice(path.length).includes("/")).map(f=>({type:"file",name:f.path.slice(path.length),path:f.path}))];
+ $("breadcrumb").textContent="NOTES LIBRARY  /  "+activeSubject.name.toUpperCase()+"  /  "+name.toUpperCase();
+ $("browseTitle").textContent=name;showItems(items,name);
+}
+function openFile(path,name){
+ lastOpened=rawUrl(path);$("readerTitle").textContent=name;$("readerFrame").src=lastOpened;$("reader").classList.add("show");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function goHome(){$("browsePage").classList.remove("active");$("homePage").classList.add("active");$("homeNav").classList.add("active");$("subjectsNav").classList.remove("active")}
+$("backBtn").addEventListener("click",goHome);
+$("closeReader").addEventListener("click",()=>{$("reader").classList.remove("show");$("readerFrame").src="about:blank"});
+$("openExternal").addEventListener("click",()=>{if(lastOpened)window.open(lastOpened,"_blank","noopener")});
+$("searchInput").addEventListener("input",e=>renderSubjects(e.target.value));
+$("homeNav").addEventListener("click",goHome);
+$("subjectsNav").addEventListener("click",()=>{goHome();$("searchInput").scrollIntoView({behavior:"smooth",block:"center"})});
+$("searchNav").addEventListener("click",()=>{$("searchInput").focus();$("searchInput").scrollIntoView({behavior:"smooth",block:"center"})});
+loadTree();
 </script>
 </body>
 </html>
